@@ -92,7 +92,7 @@ section{padding-block:clamp(38px,5.2vw,62px); scroll-margin-top:8px}
 
 /* ---------- rows (work / research / experience) ---------- */
 .rows{display:grid; gap:0}
-.row{display:grid; grid-template-columns:104px minmax(0,1fr) 176px; gap:26px; padding:24px 12px; margin-inline:-12px; border-bottom:1px solid var(--line); transition:background-color .16s ease}
+.row{display:grid; grid-template-columns:136px minmax(0,1fr) 176px; gap:26px; padding:24px 12px; margin-inline:-12px; border-bottom:1px solid var(--line); transition:background-color .16s ease}
 .row:first-child{border-top:0}
 .row--lead{padding-block:30px}
 .row.row--lead h3{font-size:1.24rem; letter-spacing:-.026em}
@@ -104,6 +104,7 @@ section{padding-block:clamp(38px,5.2vw,62px); scroll-margin-top:8px}
 .row h3{font-size:1.03rem; letter-spacing:-.018em; font-weight:560; transition:color .16s ease; text-wrap:balance}
 .row:hover h3{color:var(--accent-ink)}
 .row p{margin-top:6px; font-size:.9rem; line-height:1.62; color:var(--body); max-width:58ch; text-wrap:pretty}
+.rows a.doi{color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(162,64,31,.5)}
 .row p em{font-style:normal; color:var(--ink)}
 .row .meta{font-size:.75rem; color:var(--muted); padding-top:2px; line-height:1.62; font-variant-numeric:tabular-nums}
 .row .status{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:4px}
@@ -209,7 +210,7 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
     <p class="kicker">AI/ML engineer at KSMS Technologies, on assignment at Bharat Forge · Pune · open to MS (Fall&nbsp;2028)</p>
     <h1>I build vision-language systems that hold&nbsp;up on a factory floor.</h1>
     <p class="lede">300+ industrial camera streams, an on-prem vision-language agent that answers questions about them, and a multi-model inference platform built for roughly 100× the throughput on the same GPUs. All of it deployed inside the plant, not in a demo notebook.</p>
-    <p class="hero-meta">Roshan Kumar Yadav · <a href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV (PDF)</a> · <a href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a> · <a href="https://github.com/Yadav-Roshan" rel="me">GitHub</a> · <a href="https://linkedin.com/in/yadavroshan" rel="me">LinkedIn</a> · <a href="https://orcid.org/0000-0002-3065-860X" rel="me">ORCID</a></p>
+    <p class="hero-meta">Roshan Kumar Yadav · <a href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV (PDF)</a> · <a href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a> · <a href="https://github.com/Yadav-Roshan" rel="me">GitHub</a> · <a href="https://www.linkedin.com/in/yadavroshan276" rel="me">LinkedIn</a> · <a href="https://orcid.org/0000-0002-3065-860X" rel="me">ORCID</a></p>
   </div>
 </section>
 
@@ -223,24 +224,6 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
 
     <div class="rows">
       <article class="row row--lead">
-        <div class="when">Apr — Jun 2025</div>
-        <div class="body">
-          <h3>Real-time vision-language agent</h3>
-          <p>An operator asks the plant a question in plain language — <em>“which furnace door was left open after the last shift?”</em> — and gets an answer grounded in a timestamped clip. RTSP frames are written to Redis with FFmpeg, the agent reasons across cameras with short-term temporal memory, and the serving stack (Ollama, llama.cpp, FastAPI, WebSockets) runs entirely on-premise behind Azure AD RBAC.</p>
-        </div>
-        <div class="meta"><span class="status">production</span>VLM · Ollama · llama.cpp<br>Redis · FFmpeg · Azure AD</div>
-      </article>
-
-      <article class="row">
-        <div class="when">Aug 2024 — Mar 2025</div>
-        <div class="body">
-          <h3>AI-enabled CCTV monitoring platform</h3>
-          <p>Multi-model inference across 300+ industrial RTSP streams, with ~100× resource and throughput gains from TensorRT and system-level optimisation. Alerting to WhatsApp and email, MinIO for evidence retention, Prometheus, Loki and Grafana watching GPU and database health.</p>
-        </div>
-        <div class="meta"><span class="status">production</span>TensorRT · PyTorch · FastAPI<br>MinIO · Prometheus · Grafana</div>
-      </article>
-
-      <article class="row">
         <div class="when">Mar 2026 — now</div>
         <div class="body">
           <h3>Smart industrial safety helmet</h3>
@@ -256,6 +239,24 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
           <p>Architecture consultant on the design that connects ThingWorx to a lakehouse: NiFi for ingest, MinIO as S3, Apache Iceberg for tables, Spark for analytics — one path for industrial data instead of per-team copies.</p>
         </div>
         <div class="meta"><span class="status">architecture</span>NiFi · MinIO · Iceberg<br>Spark · SQL</div>
+      </article>
+
+      <article class="row">
+        <div class="when">Apr — Jun 2025</div>
+        <div class="body">
+          <h3>Real-time vision-language agent</h3>
+          <p>An operator asks the plant a question in plain language — <em>“which furnace door was left open after the last shift?”</em> — and gets an answer grounded in a timestamped clip. FFmpeg writes sampled frames into a rolling Redis buffer; the question is narrowed to the cameras and time window it names, the matching clip is pulled into context, and recent turns stay resident so follow-ups resolve against what was just seen. Serving (Ollama, llama.cpp, FastAPI, WebSockets) runs entirely on-premise behind Azure AD RBAC.</p>
+        </div>
+        <div class="meta"><span class="status">production</span>VLM · Ollama · llama.cpp<br>Redis · FFmpeg · Azure AD</div>
+      </article>
+
+      <article class="row">
+        <div class="when">Aug 2024 — Mar 2025</div>
+        <div class="body">
+          <h3>AI-enabled CCTV monitoring platform</h3>
+          <p>Multi-model inference across 300+ industrial RTSP streams at roughly 100× the per-stream throughput on the same GPUs, before and after the TensorRT rewrite. Alerting to WhatsApp and email, MinIO for evidence retention, Prometheus, Loki and Grafana watching GPU and database health.</p>
+        </div>
+        <div class="meta"><span class="status">production</span>TensorRT · PyTorch · FastAPI<br>MinIO · Prometheus · Grafana</div>
       </article>
 
       <article class="row">
@@ -300,8 +301,8 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
       <article class="row">
         <div class="when">Mar 2024</div>
         <div class="body">
-          <h3>Cervical cancer diagnosis from cytology images</h3>
-          <p>Integrated feature extraction — deep features feeding classical classifiers — over 3,000 images, at 81% AUC.</p>
+          <h3>Cervical cancer stage prediction from cytology images</h3>
+          <p>Integrated feature extraction — deep features feeding classical classifiers — predicting stage rather than mere presence, at 81% AUC. <a class="doi" href="https://doi.org/10.1109/InC460750.2024.10649333">Paper, IEEE InC4 2024</a></p>
         </div>
         <div class="meta">IEEE Intl. Conf. on Contemporary Computing<br>patent published 202421096386 A</div>
       </article>
@@ -347,7 +348,7 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
         <div class="when">2023 — 2025</div>
         <div class="body">
           <h3>Research · SCAAI, Symbiosis</h3>
-          <p>Symbiosis Centre for Applied Artificial Intelligence. Led a four-person team on Wi-Fi indoor positioning; also contributed to the geriatric quality-of-life and cervical cancer work below.</p>
+          <p>Symbiosis Centre for Applied Artificial Intelligence. Led a four-person team on Wi-Fi indoor positioning; also contributed to the geriatric quality-of-life and cervical cancer work above.</p>
         </div>
       </article>
 
@@ -415,7 +416,7 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
     <h2>Applying to MS programs for Fall&nbsp;2028, in efficient multimodal inference and video understanding. Open to research collaborations before then.</h2>
     <p>Reviewing applications, or working on industrial vision and inference? Email me and I will send the CV, transcripts and paper PDFs.</p>
     <a class="mail" href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a>
-    <p class="contact-meta"><a href="assets/Roshan-Kumar-Yadav-Resume.pdf">Download CV (PDF)</a> · <a href="https://github.com/Yadav-Roshan">GitHub</a> · <a href="https://linkedin.com/in/yadavroshan">LinkedIn</a> · <a href="https://orcid.org/0000-0002-3065-860X">ORCID</a></p>
+    <p class="contact-meta"><a href="assets/Roshan-Kumar-Yadav-Resume.pdf">Download CV (PDF)</a> · <a href="https://github.com/Yadav-Roshan">GitHub</a> · <a href="https://www.linkedin.com/in/yadavroshan276">LinkedIn</a> · <a href="https://orcid.org/0000-0002-3065-860X">ORCID</a></p>
   </div>
 </section>
 </main>
