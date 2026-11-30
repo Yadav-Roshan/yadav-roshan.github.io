@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#f4f1ea" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 <link rel="canonical" href="https://yadavroshan.com.np/cube/" />
-<link rel="preload" href="../assets/ins-r.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 <title>Solving the 3x3 — a level-wise guide — Roshan Kumar Yadav</title>
 <meta name="description" content="How I went from two layers by feel to a finished cube: the nine algorithms that complete a first solve, why they work, then CFOP and the drills that take a solve under thirty seconds." />
@@ -17,30 +16,31 @@
 <meta name="twitter:card" content="summary" />
 <link rel="stylesheet" href="../assets/site.css" />
 <style>
-.toc{margin-top:var(--s6);columns:3 15rem;column-gap:var(--s6);border-top:1px solid var(--ink)}
+.toc{margin-top:var(--s6);columns:3 15rem;column-gap:var(--gap);border-top:var(--heavy)}
 .toc li{break-inside:avoid}
-.toc a{display:flex;align-items:baseline;gap:var(--s3);min-height:var(--tap);padding-block:var(--s2);border-bottom:1px solid var(--rule);font-size:var(--t-1);color:var(--ink)}
+.toc a{display:flex;align-items:baseline;gap:var(--s3);min-height:var(--tap);padding-block:var(--s2);border-bottom:var(--thin);font-size:var(--t-1);font-weight:500;color:var(--ink)}
 .toc a:hover{color:var(--accent)}
-.toc span,.sheet dt{font:500 var(--t-2)/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.toc span,.sheet dt{font:600 var(--t-1)/1.35 var(--sans);font-variant-numeric:tabular-nums;color:var(--grey)}
 .toc span{color:var(--accent)}
-.flow h3{margin-top:var(--s6);font-size:var(--t1);font-weight:600;letter-spacing:-.01em}
+.flow h3{margin-top:var(--s6);font-size:var(--t1);letter-spacing:-.02em}
 .flow .sec-head+p,.flow h3+p{margin-top:var(--s2)}
-.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:var(--s5) var(--s6);margin-block:var(--s5)}
-.case{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--s4);align-items:start;padding-top:var(--s4);border-top:1px solid var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:var(--s5) var(--gap);margin-block:var(--s5)}
+.case{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:var(--s4);align-items:start;padding-top:var(--s4);border-top:var(--heavy)}
 .case svg{width:5.5rem}
-.case figcaption{min-width:0;font-size:var(--t-1);line-height:1.45;color:var(--muted)}
+.case figcaption{min-width:0;font-size:var(--t-1);line-height:1.45;color:var(--grey)}
 .case figcaption>*{display:block}
-.case b{font:400 var(--t2)/1 var(--serif)}
+.case b{font:700 var(--t1)/1.05 var(--sans);letter-spacing:-.02em}
 .case code{margin-block:var(--s2);font-size:.95rem;overflow-wrap:anywhere}
-.alg{font-family:var(--mono);font-size:.88em;color:var(--ink);padding:.05em .4em;border:1px solid var(--rule);white-space:nowrap}
-.sheet{padding-block:var(--s4);border-block:2px solid var(--ink)}
+.alg{font-family:var(--mono);font-size:.88em;color:var(--ink);padding:.05em .4em;border:var(--thin);white-space:nowrap}
+.sheet{padding-block:var(--s4);border-block:var(--heavy)}
 .sheet>p{font-size:var(--t-1)}
 .sheet dl{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);margin-top:var(--s3)}
-.sheet dt,.sheet dd{padding-block:var(--s2);border-top:1px solid var(--rule)}
+.sheet dt,.sheet dd{padding-block:var(--s2);border-top:1px solid var(--grey)}
 .sheet code{font-size:var(--t0);overflow-wrap:anywhere}
-.refs{font-size:var(--t-1);color:var(--muted)}
+.refs{font-size:var(--t-1);color:var(--grey)}
+.brand span{margin-left:.35em}
 @media(max-width:36rem){.sheet dl{grid-template-columns:minmax(0,1fr)}.sheet dd{padding-top:0;border-top:0}}
-@media print{.toc,.foot{display:none}#sheet{break-before:page}.sheet{border-width:1px}.case,.sheet dt,.sheet dd{break-inside:avoid}}
+@media print{.toc,.foot{display:none}#sheet{break-before:page}.case,.sheet dt,.sheet dd{break-inside:avoid}}
 </style>
 </head>
 <body>
