@@ -95,9 +95,9 @@ section{padding-block:clamp(38px,5.2vw,62px); scroll-margin-top:8px}
 .row{display:grid; grid-template-columns:104px minmax(0,1fr) 176px; gap:26px; padding:24px 12px; margin-inline:-12px; border-bottom:1px solid var(--line); transition:background-color .16s ease}
 .row:first-child{border-top:0}
 .row--lead{padding-block:30px}
-.row--lead h3{font-size:1.24rem; letter-spacing:-.026em}
-.row--lead p{font-size:.97rem; max-width:64ch; margin-top:9px}
-.row--lead .when{font-size:.78rem}
+.row.row--lead h3{font-size:1.24rem; letter-spacing:-.026em}
+.row.row--lead p{font-size:.97rem; max-width:64ch; margin-top:9px; line-height:1.6}
+.row.row--lead .when{font-size:.78rem}
 :where(.row):not(:has(.meta)){grid-template-columns:104px minmax(0,1fr)}
 .row:hover{background:var(--hover)}
 .row .when{font-size:.75rem; letter-spacing:.005em; color:var(--muted); padding-top:4px; white-space:nowrap; font-variant-numeric:tabular-nums}
