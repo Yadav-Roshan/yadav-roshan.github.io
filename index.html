@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--line); padding-block:26px 40px}
         <div class="when">Apr — Jun 2025</div>
         <div class="body">
           <h3>Real-time vision-language agent</h3>
-          <p>An operator asks the plant a question in plain language — <em>“which furnace door was left open after the last shift?”</em> — and gets an answer grounded in a timestamped clip. FFmpeg writes sampled frames into a rolling Redis buffer; the question is narrowed to the cameras and time window it names, the matching clip is pulled into context, and recent turns stay resident so follow-ups resolve against what was just seen. Serving (Ollama, llama.cpp, FastAPI, WebSockets) runs entirely on-premise behind Azure AD RBAC.</p>
+          <p>An operator asks the plant a question in plain language — <em>“which furnace door was left open after the last shift?”</em> — and gets an answer grounded in a timestamped clip. FFmpeg writes sampled frames into a rolling Redis buffer; the question is narrowed to the cameras and time window it names, the matching clip is pulled into context, and recent turns stay resident, so a later question resolves against what was just seen. Serving (Ollama, llama.cpp, FastAPI, WebSockets) runs entirely on-premise behind Azure AD RBAC.</p>
         </div>
         <div class="meta"><span class="status">production</span>VLM · Ollama · llama.cpp<br>Redis · FFmpeg · Azure AD</div>
       </article>
