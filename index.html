@@ -114,6 +114,12 @@ h1 em{color:var(--accent)}
 .facts .f b{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.6vw,2rem);color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
 .facts .f span{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .facts .sep{color:var(--rule);font-size:.9rem}
+@media(max-width:720px){
+  .facts{display:grid;grid-template-columns:1fr;gap:9px;padding-top:16px}
+  .facts .sep{display:none}
+  .facts .f{justify-content:flex-start}
+  .facts .f b{font-size:1.5rem;min-width:74px}
+}
 
 
 /* ── section chrome ─────────────────────────────────── */
