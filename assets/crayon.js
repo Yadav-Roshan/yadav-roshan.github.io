@@ -358,13 +358,6 @@ window.CrayonDim = function (g, w, h, left, right) {
       const y0 = seam[i] * H, y1 = seam[i + 1] * H;
       band(g, y0, y1, cols[i], i % 2 ? C.light : C.mid, Math.round(30 * U));
     }
-    for (let i = 0; i < 5; i++) {                       // scribble the band seams
-      const y = seam[i + 1] * H;
-      const pts = [];
-      for (let x = 0; x <= W; x += 6) pts.push([x, y + Math.sin(x * 0.05 + i) * 1.6 + jit(1.2)]);
-      line(g, pts, i % 2 ? C.pale : C.light, 2.6, 0.6);
-    }
-
     // 2. one big swirl and two smaller ones, drawn as continuous wobbly lines
     spiral(g, W * 0.40, H * 0.34, 4 * U, 30 * U, 2.1, C.pale, 3.6, 0.9);
     spiral(g, W * 0.40, H * 0.34, 3 * U, 20 * U, 1.7, C.cream, 2.2, 0.5);

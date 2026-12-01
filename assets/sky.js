@@ -440,7 +440,7 @@
       const want = vh > vw * 1.08;
       portrait = want;
       const ov = window.SKY_RES;
-      BLOCK = ov ? 0 : 3;
+      BLOCK = ov ? 0 : 2;
       W = ov ? ov[0] : Math.round(vw / BLOCK);
       H = ov ? ov[1] : Math.round(vh / BLOCK);
       U = Math.min(W, H) / 300;

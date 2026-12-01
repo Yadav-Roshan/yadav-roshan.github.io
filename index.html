@@ -36,15 +36,15 @@
   .sheet{
     --ink:#f7f2e6; --text:#e4ded0; --mute:#b6ae9c; --rule:rgba(247,242,230,.14); --gold:#eec06a;
     position:relative; z-index:3;
-    max-width:50rem; margin:clamp(1.1rem,4.5vw,3.4rem) auto clamp(2rem,6vw,4rem); padding:0;
+    max-width:min(94vw,70rem); margin:clamp(.9rem,3vw,2.2rem) auto clamp(2rem,6vw,4rem); padding:0;
     background:none; border:0; box-shadow:none; color:var(--text);
   }
   @media (min-width:760px){
     .glance{grid-column:1/-1;display:grid;gap:.15rem}display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.3rem 2rem}
   }
-  @media (min-width:1200px){.sheet{margin-left:calc(50% - 29rem + 1.6rem)}}
+  @media (min-width:1200px){.sheet{margin-inline:auto}}
   @media (max-width:700px){
-    .sheet{margin:min(44vw,13.5rem) 0 0;border-radius:4px 4px 0 0;box-shadow:0 .8rem 0 -1px rgba(4,9,24,.45)}
+    .sheet{margin:min(44vw,13.5rem) auto 0;border-radius:14px 14px 0 0;box-shadow:0 .8rem 0 -1px rgba(4,9,24,.45)}
   }
   .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem 1.2rem;
          margin-top:1.15rem;padding-top:1.05rem;border-top:1px solid var(--rule)}
@@ -80,13 +80,14 @@
   .note p{font-size:.93rem;line-height:1.6;color:var(--mute)}
   .note .hud{margin-bottom:.45rem}
   @media (max-width:760px){
+    .dock{display:none}
     .note .hud{display:none}
     .note p{font-size:.9rem}
   }
   /* ---------- cards: dark liquid glass, the night showing through ---------- */
   .mast, section, footer{
     position:relative;
-    background:rgba(7,13,32,.965);
+    background:rgba(7,13,32,.84);
     -webkit-backdrop-filter:saturate(150%) brightness(.96);
     backdrop-filter:saturate(150%) brightness(.96);
     border:1px solid rgba(215,226,255,.18);
@@ -97,13 +98,27 @@
       0 -30px 40px -40px rgba(0,0,0,.75) inset,
       0 0 0 1px rgba(255,255,255,.04),
       0 26px 52px -24px rgba(0,2,10,.80);
-    padding:1.5rem clamp(1.05rem,3vw,1.9rem) 1.6rem;
-    margin-bottom:1.15rem;
+    padding:clamp(1.5rem,2.6vw,2.1rem) clamp(1.25rem,3.2vw,2.2rem) clamp(1.6rem,2.8vw,2.3rem);
+    margin-bottom:1.35rem;
     overflow:hidden;
   }
   /* the wet highlight along the top edge */
   .mast, .mast+section{border-top:1px solid rgba(215,226,255,.15)}
   section, section:first-of-type{border-top:1px solid rgba(215,226,255,.15)}
+  .dock{position:fixed;right:1.1rem;bottom:1.1rem;z-index:6;display:flex;gap:.12rem;
+        padding:.32rem .38rem;border-radius:999px;background:rgba(6,11,28,.97);
+        border:1px solid rgba(215,226,255,.16);box-shadow:0 18px 34px -18px rgba(0,2,10,.9)}
+  .dock a{font:600 .74rem/1 var(--sans);letter-spacing:.01em;text-decoration:none;color:#cfd7e6;
+          padding:.46rem .6rem;border-radius:999px}
+  .dock a:hover{background:rgba(240,196,115,.14);color:#ffdda0}
+  .dock a:first-child{color:#ffdda0}
+  .company{padding:0}
+  .co-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .7rem;padding-bottom:.7rem;border-bottom:1px solid rgba(215,226,255,.12)}
+  .roles{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:1.15rem}
+  .role-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.4rem}
+  .role-head h4{font:600 1.02rem/1.3 var(--sans);margin:0;color:var(--ink)}
+  .role-head .when{margin-left:auto}
+  body{padding-bottom:4.6rem}
   footer{border-top:1px solid rgba(215,226,255,.15)}
   /* light type on a busy painting needs a dark shadow, not a white one */
   .lede, .bullets li, .skillrows p, p.body, .paper i, .paper span, .note p, .edu-note{text-shadow:0 1px 3px rgba(0,3,14,.55)}
@@ -184,7 +199,7 @@
   h3{font:400 1.3rem/1.4 var(--sans);font-weight:600;color:var(--ink);letter-spacing:-.008em}
   .org{flex:1 1 auto;min-width:0;color:#c3cbda;font-size:1rem;letter-spacing:.005em}
   .when{margin-left:auto;font:700 .86rem/1.55 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#f7f2e6;white-space:nowrap}
-  .bullets{max-width:46rem;margin-top:.6rem;list-style:none;display:grid;gap:.34rem;max-width:45rem}
+  .bullets{margin-top:.6rem;list-style:none;display:grid;gap:.34rem;max-width:62ch}
   .bullets li{position:relative;padding-left:1.08rem;font-size:1.02rem;line-height:1.62}
   .bullets li::before{content:"–";position:absolute;left:0;color:var(--gold)}
 
@@ -208,25 +223,42 @@
          font:400 .95rem/1.66 var(--sans);color:#d3cbb9}
   footer p{text-wrap:pretty;max-width:42rem}
   a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media (max-width:760px){
+    .dock{display:none}
+    .role{font-size:.76rem;gap:.25rem .7rem}
+    .lab-mast{gap:.3rem}
+    .lab-mast span{white-space:normal}
+  }
+  @media (max-width:900px){
+    .role .u:not(:last-child)::after{content:none}
+    .role{gap:.35rem 1.15rem}
+  }
 </style>
 </head>
 <body>
 <div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas><div class="det" id="det" aria-hidden="true"></div></div>
 <div class="sheet">
 <div class="wrap">
+  <nav class="dock" aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Work</a>
+    <a href="#research">Research</a>
+    <a href="#skills">Tools</a>
+    <a href="#next">Next</a>
+  </nav>
 
   <div class="mast">
     <div>
       <p class="lab lab-mast">Profile <span>Pune · AI/ML engineer, 2 yrs</span></p>
       <h1>Roshan Kumar Yadav</h1>
-      <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u hide-sm">on&#8209;premise</span> <span class="u hide-sm">Pune</span></p>
+      <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u">on&#8209;premise</span> <span class="u">Pune</span></p>
       <p class="lede">I build vision systems that run on the factory floor, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
       <div class="stats">
           <div class="stat"><b>300+</b><span>streams in production</span></div>
           <div class="stat"><b>~100&times;</b><span>cheaper per stream</span></div>
           <div class="stat"><b>₹25 lakh</b><span>scrap kept from shipping</span></div>
           <div class="stat"><b>3 + 1</b><span>papers and a patent</span></div>
-          <div class="stat"><b>220</b><span>GATE DA 2024 AIR, of 52,493</span></div>
+          <div class="stat"><b>220</b><span>GATE DA 2024 rank, of 52,493</span></div>
         </div>
       <p class="contact">
         <a href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a>
@@ -241,35 +273,38 @@
     <div class="row">
       <p class="lab"><b>01</b>Experience</p>
       <div>
-        <div class="entry">
-          <div class="ent-head">
+        <div class="company">
+          <div class="co-head">
             <h3>KSMS Technologies Solutions</h3>
             <span class="org">Bharat Forge Ltd. · Pune</span>
-            <span class="when">Aug 2025 — now</span>
           </div>
-          <p class="org" style="margin-top:.15rem">AI/ML Engineer</p>
-          <ul class="bullets">
-            <li>Multi-camera inspection across <b>300+ RTSP streams</b> — rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
-            <li>Wrote the <b>DFQ converter</b> that pulls quality data out of a closed format into statistical analysis; used weekly, kept about <b>₹25 lakh</b> of scrap from shipping.</li>
-            <li>A <b>VLM agent</b> over live cameras: natural-language questions, cross-camera reasoning, short-term memory. On-prem stack — Ollama, llama.cpp, TensorRT, FastAPI, Redis, FFmpeg — with Azure AD roles.</li>
-            <li>Owned architecture through rollout: prototyping, secure on-prem deployment, and Prometheus/Loki/Grafana monitoring for GPU and database health.</li>
-          </ul>
-        </div>
-        <div class="entry">
-          <div class="ent-head">
-            <h3>KSMS Technologies Solutions</h3>
-            <span class="org">Bharat Forge Ltd. · Pune</span>
-            <span class="when">Aug 2024 — Jul 2025</span>
-          </div>
-          <p class="org" style="margin-top:.15rem">AI/ML Intern</p>
-          <ul class="bullets">
-            <li>Industrial IoT pipelines — compressing historical telemetry to free server resources — and the first prototype of the operator helmet assistant.</li>
-          </ul>
+          <ol class="roles">
+            <li>
+              <div class="role-head">
+                <h4>AI/ML Engineer</h4>
+                <span class="when">Aug 2025 — now</span>
+              </div>
+              <ul class="bullets">
+                <li>Multi-camera inspection across <b>300+ RTSP streams</b> — rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
+                <li>Wrote the <b>DFQ converter</b> that pulls quality data out of a closed format into statistical analysis; used weekly, kept about <b>₹25 lakh</b> of scrap from shipping.</li>
+                <li>A <b>VLM agent</b> over live cameras: natural-language questions, cross-camera reasoning, short-term memory. On-prem stack — Ollama, llama.cpp, TensorRT, FastAPI, Redis, FFmpeg — with Azure AD roles.</li>
+                <li>Owned architecture through rollout: prototyping, secure on-prem deployment, and Prometheus/Loki/Grafana monitoring for GPU and database health.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="role-head">
+                <h4>AI/ML Intern</h4>
+                <span class="when">Aug 2024 — Jul 2025</span>
+              </div>
+              <ul class="bullets">
+                <li>Industrial IoT pipelines — compressing historical telemetry to free server resources — and the first prototype of the operator helmet assistant.</li>
+              </ul>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
-
   <section id="projects">
     <div class="row">
       <p class="lab"><b>02</b>Selected work</p>
