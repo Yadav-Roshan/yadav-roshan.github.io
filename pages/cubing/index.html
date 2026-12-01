@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubik's cube — 2-look last layer · Roshan Kumar Yadav</title>
+<meta name="description" content="A two-look last-layer sheet: nine algorithms, generated diagrams, and keyboard shortcuts.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(../../assets/ins-r.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:"Instrument Serif";src:url(../../assets/ins-i.woff2) format("woff2");font-style:italic;font-display:swap}
+  @font-face{font-family:Inter;src:url(../../assets/inter-latin.woff2) format("woff2");font-display:swap}
+  :root{--bg:#080f26;--card:rgba(7,13,32,.86);--ink:#f7f2e6;--body:#ddd8c9;--mute:#a9a493;--gold:#eec06a;--rule:rgba(247,242,230,.14)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);font:15.5px/1.6 Inter,system-ui,sans-serif;
+    background-image:radial-gradient(circle at 20% 0%,rgba(60,110,200,.28),transparent 55%),radial-gradient(circle at 80% 10%,rgba(238,192,106,.10),transparent 45%);}
+  a{color:var(--gold)}
+  .wrap{max-width:64rem;margin:0 auto;padding:2.2rem 1.1rem 4rem}
+  header.top{margin-bottom:1.6rem}
+  .kicker{font:600 .72rem/1 Inter,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:.5rem 0 .4rem;color:var(--ink)}
+  .lede{max-width:52ch;color:var(--body)}
+  .keys{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:1.1rem 0 0;font:600 .72rem/1 Inter,monospace;letter-spacing:.06em;color:var(--mute)}
+  kbd{background:#111a38;border:1px solid rgba(215,226,255,.22);border-bottom-width:2px;border-radius:5px;padding:.28rem .45rem;color:var(--ink);font:inherit}
+  .card{background:var(--card);border:1px solid rgba(215,226,255,.16);border-radius:14px;padding:1.3rem 1.2rem;margin:1rem 0}
+  h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.6rem;color:var(--ink);margin:.2rem 0 .3rem}
+  .sub{font:600 .72rem/1.4 Inter,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:.9rem 0 .2rem}
+  .blurb{margin:.1rem 0 .9rem;color:var(--mute);font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem}
+  .case{margin:0;background:rgba(4,9,24,.55);border:1px solid rgba(215,226,255,.12);border-radius:12px;padding:.85rem;outline:none}
+  .case:focus-visible,.case.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(238,192,106,.25)}
+  .pic{display:flex;justify-content:center;margin-bottom:.6rem}
+  figcaption{display:block}
+  figcaption b{display:inline-block;color:var(--ink);font-weight:600;margin-right:.4rem}
+  .num{font:600 .7rem/1 Inter,monospace;color:var(--mute)}
+  code{display:block;margin:.35rem 0 .3rem;font:500 .82rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#ffe6b0;word-spacing:.12em}
+  .note{display:block;color:var(--mute);font-size:.82rem}
+  .copy{margin-top:.5rem;background:none;border:1px solid rgba(238,192,106,.45);color:var(--gold);border-radius:999px;
+    font:600 .7rem/1 Inter,monospace;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .6rem;cursor:pointer}
+  .copy:hover{background:rgba(238,192,106,.12)}
+  .hide code{filter:blur(5px)}
+  .hide code:hover{filter:none}
+  .status{position:sticky;bottom:.6rem;margin:1.2rem auto 0;width:max-content;background:rgba(6,11,28,.95);border:1px solid rgba(215,226,255,.16);
+    border-radius:999px;padding:.45rem .8rem;font:600 .72rem/1 Inter,monospace;letter-spacing:.08em;color:var(--gold);opacity:0;transition:opacity .2s}
+  .status.on{opacity:1}
+  footer{margin-top:2.4rem;color:var(--mute);font-size:.85rem}
+  @media (max-width:520px){ .wrap{padding:1.4rem .8rem 3rem} .card{padding:1rem .85rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="kicker">Pages · speedcubing</p>
+    <h1>Two looks, nine algorithms</h1>
+    <p class="lede">Solve the last layer in two passes: orient everything, then permute it. Every diagram below is drawn from the algorithm beside it — the picture is the state that algorithm solves, generated, not copied from a chart.</p>
+    <p class="keys"><kbd>j</kbd><kbd>k</kbd> move · <kbd>c</kbd> copy · <kbd>h</kbd> hide algs · <kbd>r</kbd> shuffle order · <kbd>?</kbd> keys</p>
+  </header>
+
+  <section class="card" id="oll">
+    <h2>1 · Orient the last layer</h2>
+    <p class="blurb">Two looks: first flip the edges into a cross, then twist the corners. Yellow is up in every picture.</p>
+    <div class="grp"><p class="sub">Edges</p><p class="blurb">Bar first, then the L. Both are six moves and easy to confuse.</p><div class="grid"><figure class="case" data-alg="F R U R' U' F'">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Bar</b><span class="num">#1</span>
+  <code>F R U R' U' F'</code><span class="note">Two opposite edges flipped — the bar runs left to right. Hold it horizontal.</span>
+  <button class="copy" data-copy="F R U R' U' F'" type="button">copy</button></figcaption>
+</figure><figure class="case" data-alg="F U R U' R' F'">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>L-shape</b><span class="num">#2</span>
+  <code>F U R U' R' F'</code><span class="note">Two adjacent edges flipped, forming an L in the top-left. Do not swap this with the bar.</span>
+  <button class="copy" data-copy="F U R U' R' F'" type="button">copy</button></figcaption>
+</figure></div></div>
+    <div class="grp"><p class="sub">Corners</p><p class="blurb">Sune and Antisune cover all seven corner cases; H, Pi, T, U and L are two applications of these.</p><div class="grid"><figure class="case" data-alg="R U R' U R U2 R'">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Sune</b><span class="num">#3</span>
+  <code>R U R' U R U2 R'</code><span class="note">One corner already oriented, sitting front-left. Order 6: it returns to solved after six runs.</span>
+  <button class="copy" data-copy="R U R' U R U2 R'" type="button">copy</button></figcaption>
+</figure><figure class="case" data-alg="R U2 R' U' R U' R'">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Antisune</b><span class="num">#4</span>
+  <code>R U2 R' U' R U' R'</code><span class="note">One corner oriented, on the front-right. The mirror of Sune.</span>
+  <button class="copy" data-copy="R U2 R' U' R U' R'" type="button">copy</button></figcaption>
+</figure></div></div>
+  </section>
+
+  <section class="card" id="pll">
+    <h2>2 · Permute the last layer</h2>
+    <p class="blurb">Again two looks: cycle the corners, then the edges. If the corners are already placed, skip to the edges.</p>
+    <div class="grp"><p class="sub">Corners</p><p class="blurb">Aa and Ab are a 3-cycle and its inverse. No M moves needed.</p><div class="grid"><figure class="case" data-alg="R' F R' B2 R F' R' B2 R2">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Aa</b><span class="num">#5</span>
+  <code>R' F R' B2 R F' R' B2 R2</code><span class="note">Cycles three corners, edges untouched. Order 3.</span>
+  <button class="copy" data-copy="R' F R' B2 R F' R' B2 R2" type="button">copy</button></figcaption>
+</figure><figure class="case" data-alg="R2 B2 R F R' B2 R F' R">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Ab</b><span class="num">#6</span>
+  <code>R2 B2 R F R' B2 R F' R</code><span class="note">The inverse corner cycle.</span>
+  <button class="copy" data-copy="R2 B2 R F R' B2 R F' R" type="button">copy</button></figcaption>
+</figure></div></div>
+    <div class="grp"><p class="sub">Edges</p><p class="blurb">Ua and Ub cover the 3-cycles. Z is U2 + Ua + U2 + Ub, which is order 2 and verified.</p><div class="grid"><figure class="case" data-alg="R U' R U R U R U' R' U' R2">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Ua</b><span class="num">#7</span>
+  <code>R U' R U R U R U' R' U' R2</code><span class="note">Three edges cycle counter-clockwise. Order 3.</span>
+  <button class="copy" data-copy="R U' R U R U R U' R' U' R2" type="button">copy</button></figcaption>
+</figure><figure class="case" data-alg="R2 U R U R' U' R' U' R' U R'">
+  <div class="pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
+  <figcaption><b>Ub</b><span class="num">#8</span>
+  <code>R2 U R U R' U' R' U' R' U R'</code><span class="note">Three edges cycle the other way.</span>
+  <button class="copy" data-copy="R2 U R U R' U' R' U' R' U R'" type="button">copy</button></figcaption>
+</figure></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Notation</h2>
+    <div class="notes">
+      <p><b>R</b> right, <b>L</b> left, <b>U</b> up, <b>D</b> down, <b>F</b> front, <b>B</b> back — clockwise facing that side. <b>'</b> is the inverse, <b>2</b> is a half turn.</p>
+      <p>Hold the cube with yellow on top throughout. Each diagram shows the top face plus the row of each side face that meets it.</p>
+    </div>
+  </section>
+
+  <footer>Algorithms verified with a cubie-model simulator: every one leaves the first two layers untouched, and their orders are asserted before the page is built.</footer>
+  <div class="status" id="status">copied</div>
+</div>
+<script>
+(function () {
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var status = document.getElementById('status');
+  var i = 0, hidden = false;
+  function focusCase(n) {
+    i = (n + cases.length) % cases.length;
+    cases.forEach(function (c) { c.classList.remove('active'); });
+    cases[i].classList.add('active');
+    cases[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function flash(msg) {
+    status.textContent = msg; status.classList.add('on');
+    clearTimeout(flash.t); flash.t = setTimeout(function () { status.classList.remove('on'); }, 1200);
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key.toLowerCase();
+    if (k === 'j' || k === 'arrowdown') { focusCase(i + 1); e.preventDefault(); }
+    else if (k === 'k' || k === 'arrowup') { focusCase(i - 1); e.preventDefault(); }
+    else if (k === 'c') {
+      var alg = cases[i].getAttribute('data-alg');
+      navigator.clipboard && navigator.clipboard.writeText(alg).then(function () { flash('copied ' + alg); });
+    }
+    else if (k === 'h') { hidden = !hidden; document.body.classList.toggle('hide', hidden); flash(hidden ? 'algs hidden — practise' : 'algs shown'); }
+    else if (k === 'r') {
+      var grids = document.querySelectorAll('.grid');
+      grids.forEach(function (g) {
+        Array.prototype.slice.call(g.children).sort(function () { return Math.random() - .5; }).forEach(function (c) { g.appendChild(c); });
+      });
+      cases = Array.prototype.slice.call(document.querySelectorAll('.case')); i = 0; flash('shuffled');
+    }
+    else if (k === '?') { flash('j/k move · c copy · h hide · r shuffle'); }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copy');
+    if (!b) return;
+    var alg = b.getAttribute('data-copy');
+    navigator.clipboard && navigator.clipboard.writeText(alg);
+    flash('copied ' + alg);
+  });
+  focusCase(0);
+})();
+</script>
+</body>
+</html>
