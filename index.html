@@ -306,9 +306,9 @@
   .brand{height:clamp(13px,1.4vw,18px);width:auto;display:inline-block;vertical-align:middle;margin-right:.5rem;user-select:none}
   .brand--plate{background:#f4efe3;padding:1px 4px;border-radius:3px;height:clamp(13px,1.35vw,17px)}
   @media (max-width:760px){
-    .brand{height:12px;margin-right:.4rem}
-    .brand--plate{height:11px;padding:1px 3px}
-    .brand--co{height:13px}
+    .brand{height:15px;margin-right:.45rem}
+    .brand--plate{height:15px;padding:1px 4px}
+    .brand--co{height:16px}
   }
   .paper a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(240,196,115,.35)}
   .paper a:hover{border-bottom-color:#f0c473;color:#ffe7bb}
@@ -341,6 +341,13 @@
     body{padding-bottom:3.4rem}
     .sheet > section:last-of-type{border-radius:0 0 14px 14px}
   }
+  /* section headings are real headings now */
+  h2.lab{margin:0 0 .95rem;font-family:var(--serif);font-weight:400;line-height:1.15;color:var(--cream)}
+  @media (min-width:820px){h2.lab{font-size:1.34rem}}
+  /* education: title + date on one line, degree on the next */
+  .edu-head{align-items:baseline}
+  .edu-when{margin-left:auto;white-space:nowrap}
+  .edu-org{flex:1 0 100%;margin-top:.15rem}
 </style>
 </head>
 <body id="top">
@@ -377,7 +384,7 @@
   </div>
   <section id="experience">
     <div class="row">
-      <p class="lab"><b>01</b>Experience</p>
+      <h2 class="lab"><b>01</b>Experience</h2>
       <div>
         <div class="company">
           <div class="co-head">
@@ -413,7 +420,7 @@
   </section>
   <section id="projects">
     <div class="row">
-      <p class="lab"><b>02</b>Selected work</p>
+      <h2 class="lab"><b>02</b>Selected work</h2>
       <div>
         <div class="proj">
           <div class="proj-h"><h3>Wearable assistant for the operator</h3><span class="when">2025 — 26</span></div>
@@ -438,7 +445,7 @@
   </section>
   <section id="research">
     <div class="row">
-      <p class="lab"><b>03</b>Research &amp; study</p>
+      <h2 class="lab"><b>03</b>Research &amp; study</h2>
       <div>
         <p class="sub-lab">Papers &amp; patent</p>
         <div class="paper">
@@ -459,11 +466,11 @@
         </div>
         <hr class="rule-soft">
         <p class="sub-lab">Education</p>
-        <div class="ent-head">
+        <div class="ent-head edu-head">
           <img class="brand brand--plate" src="brands/symbiosis.png" alt="Symbiosis Institute of Technology" width="922" height="146">
           <h3><a href="https://www.sitpune.edu.in/" target="_blank" rel="noopener">Symbiosis Institute of Technology</a></h3>
-          <span class="org">B.Tech, AI &amp; ML · CGPA 9.26 · full merit scholarship</span>
-          <span class="when">Jul 2025</span>
+          <span class="when edu-when">Jul 2025</span>
+          <span class="org edu-org">B.Tech, AI &amp; ML · CGPA 9.26 · full merit scholarship</span>
         </div>
         <p class="edu-note">Honors in Aerial Robotics and Drone Technology.</p>
         <hr class="rule-soft">
@@ -478,7 +485,7 @@
 
   <section id="skills">
     <div class="row">
-      <p class="lab"><b>04</b>Skills</p>
+      <h2 class="lab"><b>04</b>Skills</h2>
       <div>
         <div class="chips">
           <div class="chipgroup"><p class="sub-lab">AI / ML</p><p class="chipset"><span>LLM &amp; VLM</span><span>agentic systems</span><span>RAG</span><span>computer vision</span><span>NLP</span><span>MLOps</span></p></div>
@@ -493,7 +500,7 @@
 
   <section id="pages">
     <div class="row">
-      <p class="lab"><b>05</b>Pages</p>
+      <h2 class="lab"><b>05</b>Pages</h2>
       <div>
         <div class="proj">
           <div class="proj-h"><h3>2-look last layer</h3><span class="where">Rubik's cube</span></div>
