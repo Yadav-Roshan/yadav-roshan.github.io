@@ -230,12 +230,12 @@
     .lab-mast{gap:.3rem}
     .lab-mast span{white-space:normal}
     .lab-mast span.clockwrap{white-space:nowrap}
-    /* phones: the sheet runs edge to edge — no wasted gutter on a small screen */
+    /* phones: no sky gutter at the top — the sheet starts at the top of the screen */
     .wrap{padding:0}
-    .sheet{margin:min(30vw,9rem) 0 0;max-width:none;width:100%}
-    .mast, section{margin-bottom:.6rem;border-radius:0;border-left:0;border-right:0;
-      padding:1.15rem 1rem 1.3rem}
-    .mast{border-radius:14px 14px 0 0;border-left:0;border-right:0}
+    .sheet{margin:0;max-width:none;width:100%}
+    .mast, section{margin-bottom:.5rem;border-radius:0;border-left:0;border-right:0;
+      padding:1.05rem 1rem 1.25rem}
+    .mast{border-radius:0;padding-top:max(1rem,env(safe-area-inset-top))}
     .contact{gap:.45rem .9rem}
   }
   @media (max-width:900px){
