@@ -34,6 +34,9 @@ window.CrayonDim = function (g, w, h, left, right) {
     green: [30, 78, 62],
     navy: [26, 34, 66],
     plum: [62, 46, 84],
+    snow: [240, 244, 252],
+    rock: [96, 118, 158],
+    rockDark: [58, 76, 116],
     outline: [18, 28, 58]
   };
   const rgb = (c, a) => 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a === undefined ? 1 : a) + ')';
@@ -74,6 +77,83 @@ window.CrayonDim = function (g, w, h, left, right) {
       g.moveTo(x, y);
       g.lineTo(x + len, y + jit(2));
       g.stroke();
+    }
+  }
+
+  // soften the join between two bands: a dithered ramp instead of a drawn line,
+  // so the eye reads the colour changing rather than a border
+  function softenSeam(g, y0, top, bottom) {
+    const h = 10;
+    for (let x = 0; x < W; x++) {
+      const yc = y0 + Math.sin(x / W * 6.3 + 1.1) * 2.4 + jit(0.7);
+      for (let d = -h / 2; d < h / 2; d++) {
+        const p = (d + h / 2) / h;
+        const col = Math.random() < p ? bottom : top;
+        g.fillStyle = rgb(col, 1);
+        g.fillRect(x, Math.round(yc + d), 1, 1);
+      }
+    }
+  }
+
+  // the Himalaya: Everest and neighbours, drawn as crayon triangles with snow
+  function himalaya(g, baseY, topY, cx, halfW, U, tall) {
+    const peaks = 5;
+    for (let i = 0; i < peaks; i++) {
+      const t = i / (peaks - 1);
+      const px = cx - halfW + t * halfW * 2;
+      const isMain = tall && i === Math.floor(peaks / 2);
+      const hgt = (isMain ? topY : topY * (0.62 + Math.random() * 0.22));
+      const wd = (isMain ? 46 : 32 + Math.random() * 14) * U;
+      const summit = px + jit(4 * U);
+      const y = baseY - hgt;
+      // rock body
+      g.beginPath();
+      g.moveTo(px - wd, baseY);
+      g.lineTo(summit, y);
+      g.lineTo(px + wd, baseY);
+      g.closePath();
+      g.fillStyle = rgb(C.rockDark, 1); g.fill();
+      g.strokeStyle = rgb(C.outline, 0.55); g.lineWidth = 1.6; g.stroke();
+      // lit face
+      g.beginPath();
+      g.moveTo(summit, y);
+      g.lineTo(px + wd, baseY);
+      g.lineTo(px + wd * 0.18, baseY);
+      g.closePath();
+      g.fillStyle = rgb(C.rock, 0.75); g.fill();
+      // snow cap, a ragged horizon line across the top third
+      const snowY = y + hgt * 0.34;
+      g.beginPath();
+      g.moveTo(summit, y);
+      g.lineTo(summit + wd * 0.30, snowY + jit(2));
+      g.lineTo(summit + wd * 0.12, snowY - 2 + jit(2));
+      g.lineTo(summit - wd * 0.06, snowY + 1 + jit(2));
+      g.lineTo(summit - wd * 0.30, snowY - 2 + jit(2));
+      g.closePath();
+      g.fillStyle = rgb(C.snow, 1); g.fill();
+      // a couple of snow streaks down the ridges
+      for (let k = 0; k < 2; k++) {
+        const sx = summit + jit(wd * 0.18);
+        line(g, [[sx, snowY], [sx + jit(wd * 0.12), snowY + hgt * (0.18 + Math.random() * 0.2)]], C.snow, 1.6, 0.75);
+      }
+    }
+  }
+
+  // the sky as one continuous dithered ramp: no seam, no drawn border, just
+  // a halftone transition between neighbouring tones
+  function skyGradient(g, stops, yTop, yBot) {
+    const bay = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+    const B = 2;                                    // matches the final pixel block
+    for (let y = yTop; y < yBot; y += B) {
+      const t = (y - yTop) / (yBot - yTop);
+      let i = 0;
+      while (i < stops.length - 2 && t > stops[i + 1].y) i++;
+      const a = stops[i], b = stops[i + 1], f = b.y > a.y ? Math.min(1, Math.max(0, (t - a.y) / (b.y - a.y))) : 0;
+      for (let x = 0; x < W; x += B) {
+        const th = (bay[(y / B) & 3][(x / B) & 3] + 0.5) / 16;
+        g.fillStyle = rgb(f > th ? b.col : a.col, 1);
+        g.fillRect(x, y, B, B);
+      }
     }
   }
 
@@ -351,12 +431,16 @@ window.CrayonDim = function (g, w, h, left, right) {
     const inset = opts.sheet ? 4 : 0;
     if (opts.sheet) { g.save(); sheetPath(g, inset); g.clip(); }
 
-    // 1. flat sky bands with wobbly seams
+    // 1. one dithered sky — the tones change, nothing draws a line between them
     const seam = [0, 0.20, 0.40, 0.56, 0.68, 0.80, 1];
     const cols = [C.night, C.blue, C.mid, C.light, C.pale, C.pale];
-    for (let i = 0; i < cols.length; i++) {
-      const y0 = seam[i] * H, y1 = seam[i + 1] * H;
-      band(g, y0, y1, cols[i], i % 2 ? C.light : C.mid, Math.round(30 * U));
+    const stops = cols.map((c, i) => ({ y: seam[i] / 0.845, col: c }));
+    skyGradient(g, stops, 0, H * 0.845);
+    // a few flat crayon patches inside the ramp keep the hand-drawn feel
+    for (let i = 0; i < 5; i++) {
+      const y0 = (0.02 + Math.random() * 0.7) * H;
+      g.fillStyle = rgb(cols[Math.min(cols.length - 1, i % cols.length)], 0.10);
+      g.fillRect(0, y0, W, 6 + Math.random() * 10);
     }
     // 2. one big swirl and two smaller ones, drawn as continuous wobbly lines
     spiral(g, W * 0.40, H * 0.34, 4 * U, 30 * U, 2.1, C.pale, 3.6, 0.9);
@@ -387,6 +471,9 @@ window.CrayonDim = function (g, w, h, left, right) {
     crescent(g, mx, my, mr, cols[mi]);
     objs.moon = { x: mx, y: my, r: mr };
 
+    // 4b. the Himalaya behind the horizon — Everest tallest, snow catching the moon
+    himalaya(g, H * 0.845, H * (portrait ? 0.30 : 0.26), W * (portrait ? 0.52 : 0.44), W * 0.46, U, true);
+
     // 5. hills
     const hb = H * 0.83;
     const hillPts = [];
@@ -406,11 +493,13 @@ window.CrayonDim = function (g, w, h, left, right) {
     // 6. Nepal on the horizon: Janaki Temple, a pagoda, Boudhanath, Dharahara
     const groundY = H * 0.935;
     if (portrait) {
-      janakiTemple(g, W * 0.27, groundY, W * 0.40, H * 0.14, U);
-      stupa(g, W * 0.80, groundY, W * 0.30, H * 0.19, U);
+      janakiTemple(g, W * 0.24, groundY, W * 0.34, H * 0.13, U);
+      pagoda(g, W * 0.53, groundY, W * 0.11, H * 0.155, U, 3);
+      stupa(g, W * 0.82, groundY, W * 0.28, H * 0.18, U);
     } else {
-      janakiTemple(g, W * 0.115, groundY, W * 0.19, H * 0.16, U);
-      pagoda(g, W * 0.315, groundY, W * 0.12, H * 0.175, U, 4);
+      janakiTemple(g, W * 0.115, groundY, W * 0.17, H * 0.15, U);
+      pagoda(g, W * 0.285, groundY, W * 0.105, H * 0.16, U, 4);
+      pagoda(g, W * 0.60, groundY, W * 0.085, H * 0.125, U, 3);   // Patan-style triple roof
       stupa(g, W * 0.885, groundY, W * 0.15, H * 0.19, U);
       tower(g, W * 0.965, groundY, W * 0.026, H * 0.21, U);
     }
