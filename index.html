@@ -7,11 +7,11 @@
 <meta name="description" content="AI/ML engineer in Pune: computer vision that runs on the factory floor. Multi-camera inspection at 300+ streams, on-premise by constraint.">
 <meta name="theme-color" content="#0b1431">
 <style>
-  @font-face{font-family:"Instrument Serif";src:url(assets/ins-r.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"Instrument Serif";src:url(assets/ins-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-  @font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap;
+  @font-face{font-family:"Instrument Serif";src:url(assets/fonts/ins-r.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Instrument Serif";src:url(assets/fonts/ins-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:Inter;src:url(assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap;
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:InterSym;src:url(assets/inter-symbols.woff2) format("woff2");font-weight:100 700;font-display:swap}
+  @font-face{font-family:InterSym;src:url(assets/fonts/inter-symbols.woff2) format("woff2");font-weight:100 700;font-display:swap}
 
   :root{
     --bg:#0b1431; --ink:#f6eedb; --text:#e3dccb; --mute:#bdb6a4;
@@ -114,11 +114,11 @@
   .dock a:first-child{color:#ffdda0}
   .company{padding:0}
   .co-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .7rem;padding-bottom:.7rem;border-bottom:1px solid rgba(215,226,255,.12)}
+  .co-head h3{font:600 1.02rem/1.3 var(--serif);margin:0;color:var(--ink)}
   .roles{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:1.15rem}
   .role-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem;margin-bottom:.4rem}
   .role-head h4{font:600 1.02rem/1.3 var(--sans);margin:0;color:var(--ink)}
   .role-head .when{margin-left:auto}
-  body{padding-bottom:4.6rem}
   footer{border-top:1px solid rgba(215,226,255,.15)}
   /* light type on a busy painting needs a dark shadow, not a white one */
   .lede, .bullets li, .skillrows p, p.body, .paper i, .paper span, .note p, .edu-note{text-shadow:0 1px 3px rgba(0,3,14,.55)}
@@ -271,26 +271,41 @@
     background:rgba(255,255,255,.075);border:1px solid rgba(214,226,255,.19);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
   }
+  /* section headings read like headings, not labels */
+  .row > .lab{
+    font:600 1.06rem/1.25 var(--serif);letter-spacing:0;text-transform:none;
+    color:var(--cream);border-bottom:1px solid rgba(214,226,255,.14);padding-bottom:.5rem;
+  }
+  .row > .lab b{display:block;font:700 .72rem/1 var(--mono);letter-spacing:.2em;color:#f0c473;margin:0 0 .45rem}
+  @media (min-width:900px){
+    .row{grid-template-columns:11rem minmax(0,1fr)}
+    .row > .lab{font-size:1.36rem;line-height:1.15}
+  }
+  .recog{list-style:none;display:grid;gap:.4rem;margin:.15rem 0 0}
+  .recog li{position:relative;padding-left:1.05rem;font-size:.93rem;line-height:1.55;color:var(--body)}
+  .recog li::before{content:"";position:absolute;left:0;top:.62em;width:.42rem;height:.42rem;background:var(--gold);border-radius:50%}
+  .recog b{color:var(--cream);font-weight:600}
+  .menu{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin:.85rem 0 0}
+  .menu a{font:600 .72rem/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c6d1e6;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+  .menu a:hover{color:#ffdda0;border-bottom-color:rgba(240,196,115,.55)}
+  body{padding-bottom:2.2rem}
 </style>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas><div class="det" id="det" aria-hidden="true"></div></div>
 <div class="sheet">
 <div class="wrap">
-  <nav class="dock" aria-label="Sections">
-    <a href="#experience">Experience</a>
-    <a href="#projects">Work</a>
-    <a href="#research">Research</a>
-    <a href="#skills">Tools</a>
-    <a href="#next">Next</a>
-  </nav>
+
 
   <div class="mast">
     <div>
-      <p class="lab lab-mast">Profile <span>Pune · AI/ML engineer, 2 yrs</span></p>
+      <p class="lab lab-mast">Profile <span>Pune · AI/ML engineer, 2 yrs · <b id="clock" style="font:inherit;color:#eec06a">--:--</b> IST</span></p>
       <h1>Roshan Kumar Yadav</h1>
       <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u">on&#8209;premise</span> <span class="u">Pune</span></p>
+      <nav class="menu" aria-label="Sections">
+        <a href="#experience">Experience</a><a href="#projects">Work</a><a href="#research">Research</a><a href="#skills">Tools</a><a href="#next">Next</a>
+      </nav>
       <p class="lede">I build vision systems that run on the factory floor, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
       <div class="stats">
           <div class="stat"><b>300+</b><span>streams in production</span></div>
@@ -315,7 +330,7 @@
         <div class="company">
           <div class="co-head">
             <h3>KSMS Technologies Solutions</h3>
-            <span class="org">Bharat Forge Ltd. · Pune</span>
+            <span class="org">Client — Bharat Forge Ltd. · Pune</span>
           </div>
           <ol class="roles">
             <li>
@@ -391,7 +406,14 @@
           <span class="org">B.Tech, AI &amp; ML · CGPA 9.26 · full merit scholarship</span>
           <span class="when">Jul 2025</span>
         </div>
-        <p class="edu-note">Honors in Aerial Robotics and Drone Technology. <b>GATE DA 2024 AIR 220</b> of 52,493. HackScript 4.0 national winner.</p>
+        <p class="edu-note">Honors in Aerial Robotics and Drone Technology. CGPA 9.26 with a full merit scholarship.</p>
+        <hr class="rule-soft">
+        <p class="sub-lab">Recognition</p>
+        <ul class="recog">
+          <li><b>GATE DA 2024</b> — AIR 220 of 52,493</li>
+          <li><b>HackScript 4.0</b> — national winner</li>
+          <li><b>Patent</b> — 202421096386 A, published</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -487,6 +509,16 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sky = PixelSky.mount(document.getElementById('sky'), { seed: 20261201, dim: [0.22, 0.06], onPaint: place });
   document.getElementById('again').addEventListener('click', function () { frameNo++; sky.redraw(); });
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById("clock");
+  function tick(){
+    var t = new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});
+    if (el) el.textContent = t;
+  }
+  tick(); setInterval(tick, 15000);
 })();
 </script>
 </body>
