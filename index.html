@@ -236,7 +236,11 @@
     .sheet{margin:0;max-width:none;width:100%}
     .mast, section{margin-bottom:.5rem;border-radius:0;border-left:0;border-right:0;
       padding:1.05rem 1rem 1.25rem}
-    .mast{border-radius:0;padding-top:max(1rem,env(safe-area-inset-top))}
+    /* no bright hairline at the very top of the screen */
+    .mast{border-radius:0;border-top:0;padding-top:max(1rem,env(safe-area-inset-top));
+      box-shadow:0 -14px 30px -22px rgba(0,0,0,.8) inset, 0 16px 30px -18px rgba(0,2,10,.7)}
+    .lab-mast{display:block}
+    .meta-line{display:block;font-size:.72rem;letter-spacing:.06em;white-space:nowrap}
     .contact{gap:.45rem .9rem}
   }
   @media (max-width:900px){
@@ -327,6 +331,16 @@
     .hud{font-size:.72rem;letter-spacing:.06em}
     .colophon{font-size:.95rem;line-height:1.72}
   }
+  /* phones: the sheet sits flush at the top — no bright edge line */
+  @media (max-width:760px){
+    .sheet .mast{border-top:0;box-shadow:0 -18px 34px -24px rgba(0,0,0,.85) inset, 0 16px 30px -18px rgba(0,2,10,.7)}
+    .sheet .mast::after{display:none}
+  }
+  /* phones: the last card closes the sheet with a rounded bottom, sky under it */
+  @media (max-width:760px){
+    body{padding-bottom:3.4rem}
+    .sheet > section:last-of-type{border-radius:0 0 14px 14px}
+  }
 </style>
 </head>
 <body id="top">
@@ -337,11 +351,11 @@
 
   <div class="mast">
     <div>
-      <p class="lab lab-mast">Profile <span>Pune · AI/ML engineer, 2&nbsp;yrs&nbsp;·<span class="clockwrap"> <b id="clock" style="font:inherit;color:#eec06a">--:--</b> IST</span></span></p>
+      <p class="lab lab-mast"><span class="meta-line">Pune · AI/ML engineer · 2 yrs · <b id="clock" style="font:inherit;color:#eec06a">--:--</b> IST</span></p>
       <h1>Roshan Kumar Yadav</h1>
       <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u">on&#8209;premise</span> <span class="u">Pune</span></p>
       <nav class="menu" aria-label="Sections">
-        <a href="#experience">Experience</a><a href="#projects">Work</a><a href="#research">Research</a><a href="#skills">Tools</a><a href="#next">Next</a>
+        <a href="#experience">Experience</a><a href="#projects">Work</a><a href="#research">Research</a><a href="#skills">Tools</a>
       </nav>
       <p class="lede">I build vision systems that run on the factory floor, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
       <div class="stats">
@@ -476,15 +490,6 @@
     </div>
   </section>
 
-  <section id="next" class="next">
-    <div class="row">
-      <p class="lab"><b>05</b>Next</p>
-      <div>
-        <p>An MS in robotics and vision, autumn 2027. Inspection taught me how perception breaks outside a lab; I want the theory underneath it, and systems that act on what they see rather than only flagging it.</p>
-        <p>If you run a lab, a programme or a team in that space, write to <a href="mailto:roshan.yadav.dev@gmail.com" style="color:var(--ink);border-bottom:1px solid rgba(244,200,98,.45)">roshan.yadav.dev@gmail.com</a>.</p>
-      </div>
-    </div>
-  </section>
 
 </div>
 </div>
