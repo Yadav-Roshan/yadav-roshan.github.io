@@ -1,306 +1,434 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#ffffff" />
-<title>Roshan Kumar Yadav — AI/ML engineer in Pune</title>
-<meta name="description" content="I'm Roshan, 23, an AI/ML engineer in Pune, from Janakpur in Nepal. I build computer vision for factories: 300+ camera streams on one platform, an on-premise camera agent, a helmet that reads the SOP back." />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="canonical" href="https://yadavroshan.com.np/" />
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="assets/site.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roshan Kumar Yadav — AI/ML engineer</title>
+<meta name="description" content="AI/ML engineer in Pune: computer vision that runs on the factory floor. Multi-camera inspection at 300+ streams, on-premise by constraint.">
+<meta name="theme-color" content="#0b1431">
 <style>
-.bar .btn{margin-left:auto}
-/* hero: the name at poster size, everything else at reading size */
-.hero{padding-block:var(--s6) 0}
-.name{grid-column:1/-1;font-size:clamp(4.25rem,.6rem + 15.5vw,15.5rem);line-height:.82;letter-spacing:-.06em}
-.name span{display:block}
-.name span:last-child{color:var(--accent)}
-.hero .where{grid-column:1/5;align-self:end;margin-top:var(--s6);padding-top:var(--s3);border-top:var(--heavy);font-size:var(--t-1);color:var(--grey)}
-.hero .lede{grid-column:6/-1;max-width:30ch;margin-top:var(--s6);font-size:var(--t2);line-height:1.22;letter-spacing:-.025em;font-weight:500}
+  @font-face{font-family:"Instrument Serif";src:url(assets/ins-r.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Instrument Serif";src:url(assets/ins-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:InterSym;src:url(assets/inter-symbols.woff2) format("woff2");font-weight:100 700;font-display:swap}
 
-/* the three parts */
-.part{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:var(--s8);padding-top:var(--s4);border-top:var(--heavy)}
-.part>*{min-width:0}
-.part h2{grid-column:1/5;font-size:var(--t3);line-height:.98;letter-spacing:-.045em}
-.part .body{grid-column:6/-1}
-.body p{max-width:var(--measure);font-size:var(--t1);line-height:1.45;letter-spacing:-.01em}
-.body p+p{margin-top:var(--s4)}
-
-/* ranked work: number + title on one line, the evidence beside (desktop) or below (phone) */
-.proof>li,.cap>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);column-gap:var(--gap);padding-block:var(--s4);border-top:var(--thin)}
-.proof>li:first-child{border-top:0;padding-top:0}
-.proof h3{display:flex;align-items:baseline;gap:.55em;padding-top:.3em;font-size:var(--t0);letter-spacing:-.01em}
-.proof h3 .k{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
-.proof>li>div>p{font-size:var(--t1)}
-.body .proof>li>div>p+p{margin-top:var(--s3)}
-.n{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.papers{margin-top:var(--s3)}
-.papers li{padding-block:var(--s2);border-top:var(--thin);font-size:var(--t0);line-height:1.45}
-.papers li:last-child{padding-bottom:0}
-.papers .v{color:var(--grey)}
-
-/* capabilities: compact, each tied to where it shows up above */
-.caps{margin-top:var(--s7);padding-top:var(--s4);border-top:var(--heavy)}
-.caps h3{font-size:var(--t2);letter-spacing:-.035em;margin-bottom:var(--s5)}
-.cap>li:first-child{border-top:0;padding-top:0}
-.cap b{font-size:var(--t0);letter-spacing:-.01em}
-.cap p{font-size:var(--t0);line-height:1.45}
-.cap .ev{display:block;color:var(--grey);font-size:var(--t-1)}
-
-.go{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);margin-top:var(--s4);font-size:var(--t1);font-weight:650;letter-spacing:-.015em;border-bottom:3px solid var(--accent)}
-.go:hover{color:var(--accent)}
-
-/* contact: one line */
-.contact{margin-block:var(--s8) var(--s6);padding-top:var(--s4);border-top:var(--heavy)}
-.contact p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s5)}
-.mail{display:inline-flex;align-items:center;min-height:var(--tap);margin-right:auto;font-size:var(--t2);font-weight:700;letter-spacing:-.035em;text-decoration:underline 3px var(--accent);text-underline-offset:.18em;overflow-wrap:anywhere}
-.contact .x{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--t-1);font-weight:600}
-.mail:hover,.contact .x:hover{color:var(--accent)}
-
-@media(max-width:64rem){
-  .hero .where{grid-column:1/4}
-  .hero .lede{grid-column:5/-1}
-  .part h2{grid-column:1/4}
-  .part .body{grid-column:4/-1}
-}
-@media(max-width:48rem){
-  .hero .where,.hero .lede,.part h2,.part .body{grid-column:1/-1}
-  .hero .lede{margin-top:var(--s5)}
-  .nav{order:0;width:auto;border-top:0}
-  .hero .where{margin-top:var(--s5)}
-  .part .body{margin-top:var(--s5)}
-  .proof>li,.cap>li{grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
-}
-</style>
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="author" content="Roshan Kumar Yadav" />
-<meta property="og:site_name" content="Roshan Kumar Yadav" />
-<meta property="og:locale" content="en_IN" />
-<meta property="og:type" content="profile" />
-<meta property="og:url" content="https://yadavroshan.com.np/" />
-<meta property="og:title" content="Roshan Kumar Yadav — AI/ML engineer in Pune" />
-<meta property="og:description" content="23, from Janakpur, working in Pune. I build computer vision for factories, play badminton at weekends, and wrote up how I learned the 3×3 cube." />
-<meta property="og:image" content="https://yadavroshan.com.np/assets/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Roshan Kumar Yadav — AI/ML engineer" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Roshan Kumar Yadav — AI/ML engineer in Pune" />
-<meta name="twitter:description" content="23, from Janakpur, working in Pune. I build computer vision for factories, play badminton at weekends, and wrote up how I learned the 3×3 cube." />
-<meta name="twitter:image:alt" content="Roshan Kumar Yadav — AI/ML engineer" />
-<meta name="profile:first_name" content="Roshan" />
-<meta name="profile:last_name" content="Yadav" />
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "ProfilePage",
-   "@id": "https://yadavroshan.com.np/#page",
-   "url": "https://yadavroshan.com.np/",
-   "name": "Roshan Kumar Yadav — AI/ML engineer in Pune",
-   "inLanguage": "en",
-   "dateModified": "2026-11-30",
-   "isPartOf": {
-    "@id": "https://yadavroshan.com.np/#website"
-   },
-   "mainEntity": {
-    "@id": "https://yadavroshan.com.np/#person"
-   },
-   "about": {
-    "@id": "https://yadavroshan.com.np/#person"
-   },
-   "hasPart": {
-    "@type": "Article",
-    "@id": "https://yadavroshan.com.np/cube/#article",
-    "url": "https://yadavroshan.com.np/cube/",
-    "name": "The cube, in eight levels",
-    "author": {
-     "@id": "https://yadavroshan.com.np/#person"
-    }
-   }
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://yadavroshan.com.np/#website",
-   "url": "https://yadavroshan.com.np/",
-   "name": "Roshan Kumar Yadav",
-   "inLanguage": "en",
-   "publisher": {
-    "@id": "https://yadavroshan.com.np/#person"
-   }
-  },
-  {
-   "@type": "Person",
-   "@id": "https://yadavroshan.com.np/#person",
-   "name": "Roshan Kumar Yadav",
-   "alternateName": "Roshan Yadav",
-   "jobTitle": "AI/ML Engineer",
-   "description": "AI/ML engineer in Pune, from Janakpur, Nepal. Builds computer vision for factories: plant-wide camera inference, on-premise vision-language agents and hands-free edge assistants.",
-   "url": "https://yadavroshan.com.np/",
-   "image": "https://yadavroshan.com.np/assets/og.png",
-   "email": "mailto:roshan.yadav.dev@gmail.com",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Pune",
-    "addressRegion": "Maharashtra",
-    "addressCountry": "IN"
-   },
-   "worksFor": {
-    "@type": "Organization",
-    "name": "KSMS Technologies"
-   },
-   "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Symbiosis Institute of Technology, Pune"
-   },
-   "knowsAbout": [
-    "Computer vision",
-    "Vision-language models",
-    "Real-time inference",
-    "Edge AI",
-    "Retrieval-augmented generation"
-   ],
-   "award": [
-    "GATE Data Science and Artificial Intelligence — All India Rank 220",
-    "HackScript — winner"
-   ],
-   "sameAs": [
-    "https://github.com/Yadav-Roshan",
-    "https://www.linkedin.com/in/yadavroshan276",
-    "https://orcid.org/0000-0002-3065-860X"
-   ],
-   "hasOccupation": {
-    "@type": "Occupation",
-    "name": "AI/ML Engineer",
-    "occupationLocation": {
-     "@type": "City",
-     "name": "Pune"
-    },
-    "skills": "Computer vision, vision-language models, real-time inference, edge deployment"
-   },
-   "mainEntityOfPage": {
-    "@id": "https://yadavroshan.com.np/#page"
-   }
+  :root{
+    --bg:#0b1431; --ink:#f6eedb; --text:#e3dccb; --mute:#bdb6a4;
+    --rule:rgba(246,238,219,.15); --gold:#f2c14e; --reject:#e0442c;
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:Inter,InterSym,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --pad:clamp(1.15rem,.6rem + 2.6vw,2.6rem);
   }
- ]
-}
-</script>
-<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{position:relative;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  b{font-weight:600;color:var(--ink)}
+  .wrap{max-width:66rem;margin:0 auto;padding:0 var(--pad)}
+</style>
+<style>
+
+
+  /* ---------- the document is a sheet of paper on the night ---------- */
+  body{position:relative;background:#080f26}
+  .sheet{
+    --ink:#f7f2e6; --text:#e4ded0; --mute:#b6ae9c; --rule:rgba(247,242,230,.14); --gold:#eec06a;
+    position:relative; z-index:3;
+    max-width:50rem; margin:clamp(1.1rem,4.5vw,3.4rem) auto clamp(2rem,6vw,4rem); padding:0;
+    background:none; border:0; box-shadow:none; color:var(--text);
+  }
+  @media (min-width:760px){
+    .glance{grid-column:1/-1;display:grid;gap:.15rem}display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.3rem 2rem}
+  }
+  @media (min-width:1200px){.sheet{margin-left:calc(50% - 29rem + 1.6rem)}}
+  @media (max-width:700px){
+    .sheet{margin:min(44vw,13.5rem) 0 0;border-radius:4px 4px 0 0;box-shadow:0 .8rem 0 -1px rgba(4,9,24,.45)}
+  }
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.05rem 1.2rem;
+         margin-top:1.15rem;padding-top:1.05rem;border-top:1px solid var(--rule)}
+  @media (max-width:639px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1.1rem}
+    .stats .stat:last-child{grid-column:1 / -1}}
+  @media (min-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1040px){.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem 1.5rem}}
+  .stat b{display:block;font:700 1.34rem/1.12 var(--serif);color:var(--ink);letter-spacing:-.01em}
+  .stat span{display:block;margin-top:.3rem;font:500 .8rem/1.4 var(--sans);color:var(--mute)}
+  .wrap{position:relative;z-index:1}
+  .mast > *, section > *, footer > *{position:relative;z-index:1}
+  .mast::after, section::after, footer::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+    box-shadow:inset 0 1.5px 0 rgba(255,255,255,.30), inset 0 -1px 0 rgba(255,255,255,.06);
+  }
+
+  .sheet p, .sheet li, .sheet dd, .sheet dt, .sheet h1, .sheet h2, .sheet h3, .sheet .lab, .sheet .when{text-shadow:0 1px 2px rgba(3,7,20,.55)}
+  /* ---------- the crayon night, as the page itself ---------- */
+  #skywrap{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+  #sky{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
+  .v1{left:0;width:40%;background:rgba(11,20,49,.95)}
+  .v2{left:40%;width:18%;background:rgba(11,20,49,.88)}
+  .v3{left:58%;width:16%;background:rgba(11,20,49,.78)}
+  .v4{left:74%;width:26%;background:rgba(11,20,49,.64)}
+  .det{display:none}
+  .wrap{position:relative;z-index:1}
+  .sheet p, .sheet li, .sheet dd, .sheet dt, .sheet h1, .sheet h2, .sheet h3, .sheet .lab, .sheet .when{text-shadow:0 1px 2px rgba(3,7,20,.55)}
+  .det{position:absolute;pointer-events:none}
+  .net{position:fixed;inset:0;z-index:2}
+  .mast{grid-template-columns:minmax(0,1fr)}
+  .edu-note{font:400 .92rem/1.62 var(--sans);color:var(--mute);display:block;margin:.5rem 0 0;font:500 .85rem/1.7 var(--mono);color:#ddd8c9;letter-spacing:.01em}
+  .note{margin-top:1.5rem;max-width:33rem}
+  .note p{font-size:.93rem;line-height:1.6;color:var(--mute)}
+  .note .hud{margin-bottom:.45rem}
+  @media (max-width:760px){
+    .note .hud{display:none}
+    .note p{font-size:.9rem}
+  }
+  /* ---------- cards: dark liquid glass, the night showing through ---------- */
+  .mast, section, footer{
+    position:relative;
+    background:rgba(7,13,32,.965);
+    -webkit-backdrop-filter:saturate(150%) brightness(.96);
+    backdrop-filter:saturate(150%) brightness(.96);
+    border:1px solid rgba(215,226,255,.18);
+    border-radius:12px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.20) inset,
+      0 -1px 0 rgba(255,255,255,.05) inset,
+      0 -30px 40px -40px rgba(0,0,0,.75) inset,
+      0 0 0 1px rgba(255,255,255,.04),
+      0 26px 52px -24px rgba(0,2,10,.80);
+    padding:1.5rem clamp(1.05rem,3vw,1.9rem) 1.6rem;
+    margin-bottom:1.15rem;
+    overflow:hidden;
+  }
+  /* the wet highlight along the top edge */
+  .mast, .mast+section{border-top:1px solid rgba(215,226,255,.15)}
+  section, section:first-of-type{border-top:1px solid rgba(215,226,255,.15)}
+  footer{border-top:1px solid rgba(215,226,255,.15)}
+  /* light type on a busy painting needs a dark shadow, not a white one */
+  .lede, .bullets li, .skillrows p, p.body, .paper i, .paper span, .note p, .edu-note{text-shadow:0 1px 3px rgba(0,3,14,.55)}
+  .lab, .date, .when, .role, .contact a, .glance, .sub-lab, .hud, .org{text-shadow:0 1px 4px rgba(0,3,14,.6)}
+  /* ---------- masthead: resume header, not a hero ---------- */
+  .mast{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem}
+
+  h1{text-wrap:balance;font:400 clamp(2.15rem,1.4rem + 2.7vw,3.15rem)/1.05 var(--serif);letter-spacing:-.012em;color:var(--ink)}
+  .role{margin-top:.55rem;font:600 .9rem/1.5 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:#f0c473}
+  .contact{margin-top:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1.15rem;font:400 .97rem/1.6 var(--sans);color:var(--mute)}
+  .contact a{font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(244,200,98,.45);padding-bottom:1px}
+  .contact a:hover{border-color:var(--gold);color:#ffe3a0}
+  .contact .btn{display:inline-flex;align-items:center;padding:.14em .62em;border:1px solid rgba(240,196,115,.62);border-radius:6px;
+                background:rgba(240,196,115,.12);color:#ffdda0;font-weight:600;text-decoration:none}
+  .contact .btn:hover{background:rgba(240,196,115,.2);border-color:var(--gold)}
+  .contact i{font-style:normal;color:var(--mute)}
+  .lede{text-wrap:pretty;margin-top:1.05rem;max-width:36rem;font-size:clamp(1.09rem,1rem + .3vw,1.2rem);line-height:1.62;color:var(--text)}
+  .lede b{color:var(--ink)}
+  .glance{grid-column:1/-1;display:grid;gap:.15rem}margin-top:.95rem;font:500 .88rem/1.75 var(--mono);color:var(--ink);letter-spacing:.012em;
+          display:flex;flex-wrap:wrap;gap:.3rem 1.6rem}
+  .glance b{color:var(--gold);font-weight:500}
+  .glance span{white-space:nowrap}
+  .grow{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;margin:0}
+  .glance span+span::before{content:none}
+  .role .u{white-space:nowrap}
+  .role .u+.u::before{content:none}
+  @media (max-width:560px){
+    .hide-sm{display:none}
+    .role .u:last-child{display:none}
+    .glance span{display:block}
+    .glance span+span::before{content:none}
+    .glance span+span{margin-top:.2rem}
+  }
+  @media (max-width:600px){
+    .glance{grid-column:1/-1;display:grid;gap:.15rem}font-size:.84rem;line-height:1.95}
+    .contact{gap:.35rem 1.15rem;gap:.3rem 1rem}
+    .contact i{display:none}
+  }
+
+  /* ---------- the drawing, kept small ---------- */
+  figure{margin:0}
+  #sky{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
+  .det{position:absolute;pointer-events:none}
+  figcaption{margin-top:.55rem;font:400 .82rem/1.5 var(--sans);color:var(--mute)}
+  .hud{display:block;font:500 .78rem/1.5 var(--mono);letter-spacing:.045em;color:var(--gold)}
+  .again{appearance:none;background:none;border:0;cursor:pointer;margin-top:.35rem;padding:.25rem 0;
+         font:500 .72rem/1.4 var(--mono);color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+  .again:hover{color:#ffe3a0}
+  .box{position:absolute;border:1.5px solid rgba(246,238,219,.92);border-radius:1px;opacity:0}
+  .box i{position:absolute;left:-1.5px;bottom:100%;white-space:nowrap;font:600 .66rem/1 var(--mono);
+         letter-spacing:.02em;padding:.22rem .38rem;background:#f6eedb;color:#0b1431}
+  .box.r i{left:auto;right:-1.5px}
+  .box.below i{bottom:auto;top:100%}
+  .box.bad{border:1.5px solid rgba(255,90,61,.85)}
+  .box.bad i{background:rgba(190,48,28,.9);color:#fff6ec;left:-1.5px;letter-spacing:.02em}
+  @media (prefers-reduced-motion:reduce){.box{opacity:1!important}}
+</style>
+<style>
+  /* ---------- resume sections: fixed label column, one rhythm ---------- */
+
+
+  .row{display:block}
+  .lab{display:block;margin:0 0 .95rem;padding-bottom:.55rem;border-bottom:1px solid var(--rule)}
+  .lab b{display:inline-block;margin-right:.55rem}
+  .lab-mast{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  .lab-mast span{color:#d3dbea;letter-spacing:.05em;font-size:.79rem;text-transform:none;font-weight:600}
+  @media (min-width:820px){
+    .row{grid-template-columns:9.5rem minmax(0,1fr);gap:0 2.2rem}
+    .lab{color:#a9b5ca;padding-top:.15rem}
+  }
+  .lab{color:#efe9da;font:600 .87rem/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .lab b{color:var(--gold);margin-right:.55rem}
+  .lab b{font-weight:600;color:var(--gold);margin-right:.6em}
+
+  .entry+ .entry{margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed rgba(222,230,250,.24)}
+  .ent-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem}
+  h3{font:400 1.3rem/1.4 var(--sans);font-weight:600;color:var(--ink);letter-spacing:-.008em}
+  .org{flex:1 1 auto;min-width:0;color:#c3cbda;font-size:1rem;letter-spacing:.005em}
+  .when{margin-left:auto;font:700 .86rem/1.55 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#f7f2e6;white-space:nowrap}
+  .bullets{max-width:46rem;margin-top:.6rem;list-style:none;display:grid;gap:.34rem;max-width:45rem}
+  .bullets li{position:relative;padding-left:1.08rem;font-size:1.02rem;line-height:1.62}
+  .bullets li::before{content:"–";position:absolute;left:0;color:var(--gold)}
+
+  .paper{display:grid;gap:.15rem;padding:.6rem 0;max-width:44rem}
+  .paper+.paper{border-top:1px dashed rgba(222,230,250,.24)}
+  .paper i{font-style:italic;color:var(--ink);font-size:1.02rem;line-height:1.5}
+  .paper span{font:400 .9rem/1.55 var(--sans);color:var(--mute)}
+
+  .sub-lab{font:600 .72rem/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#c4cfe2;
+           margin-bottom:.55rem}
+  .sub-lab+.paper{margin-top:0}
+  .rule-soft{width:100%;border:0;border-top:1px dashed rgba(222,230,250,.24);margin:1.15rem 0 .95rem}
+  .skillrows{display:grid;gap:.5rem;max-width:46rem}
+  .skillrows p{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:.2rem .9rem;text-wrap:pretty;font-size:1rem;line-height:1.62}
+  .skillrows b{font-size:.8rem;letter-spacing:.1em;display:inline-block;min-width:5.6rem;font:500 .72rem/1.6 var(--mono);letter-spacing:.09em;
+    text-transform:uppercase;color:var(--gold);vertical-align:baseline}
+
+  .next p{max-width:40rem}
+  .next p+p{margin-top:.7rem}
+  footer{padding:1.2rem clamp(1.05rem,3vw,1.9rem) 1.35rem;
+         font:400 .95rem/1.66 var(--sans);color:#d3cbb9}
+  footer p{text-wrap:pretty;max-width:42rem}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas><div class="det" id="det" aria-hidden="true"></div></div>
+<div class="sheet">
+<div class="wrap">
 
-<header class="site">
-  <div class="wrap bar">
-    <nav class="nav" aria-label="Sections">
-      <a href="#me">About</a>
-      <a href="#work">Work</a>
-      <a href="#off">Off the clock</a>
-    </nav>
-    <a class="btn" href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV</a>
-  </div>
-</header>
-
-<main id="main" class="wrap">
-  <div class="hero grid">
-    <h1 class="name"><span>Roshan</span> <span>Kumar</span> <span>Yadav</span></h1>
-    <p class="where">23 · from Janakpur, Nepal · lives in Pune · AI/ML engineer at KSMS Technologies</p>
-    <p class="lede">I build computer vision for factories, and I like it best when it has to fit: a fixed GPU budget, a network that can’t leave the building, a Raspberry Pi on someone’s head.</p>
-  </div>
-
-  <section id="me" class="part" aria-labelledby="me-h">
-    <h2 id="me-h">Who I am</h2>
-    <div class="body">
-      <p>I grew up in Janakpur and came to Pune for engineering: a B.Tech in AI and machine learning at SIT Pune.</p>
-      <p>I joined KSMS Technologies as an intern in 2024 and stayed on as an engineer in 2025. I’m on assignment at Bharat Forge, so what I build runs in a working plant, not a notebook.</p>
-      <p>Most of my work sits at the unglamorous end of machine learning: batching, conversion, deployment, the part where a model meets a real camera and a real deadline.</p>
+  <div class="mast">
+    <div>
+      <p class="lab lab-mast">Profile <span>Pune · AI/ML engineer, 2 yrs</span></p>
+      <h1>Roshan Kumar Yadav</h1>
+      <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u hide-sm">on&#8209;premise</span> <span class="u">Pune</span></p>
+      <p class="lede">I build vision systems that run on the factory floor, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
+      <div class="stats">
+          <div class="stat"><b>300+</b><span>streams in production</span></div>
+          <div class="stat"><b>~100&times;</b><span>cheaper per stream</span></div>
+          <div class="stat"><b>₹25 lakh</b><span>scrap kept from shipping</span></div>
+          <div class="stat"><b>3 + 1</b><span>papers and a patent</span></div>
+          <div class="stat"><b>220</b><span>GATE DA 2024 AIR, of 52,493</span></div>
+        </div>
+      <p class="contact">
+        <a href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a>
+        <a href="https://github.com/Yadav-Roshan" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/yadavroshan276" rel="me">LinkedIn</a>
+        <a class="btn" href="assets/Roshan-Kumar-Yadav-Resume.pdf">Résumé (PDF)</a>
+      </p>
     </div>
-  </section>
 
-  <section id="work" class="part" aria-labelledby="work-h">
-    <h2 id="work-h">What I build</h2>
-    <div class="body">
-      <ol class="proof">
-        <li>
-          <h3><span class="k">01</span> <span>Plant-wide vision</span></h3>
-          <div>
-            <p><span class="n">300+</span> camera streams run through one inference platform at a plant in Pune, each at about <span class="n">100×</span> its old throughput on the same GPUs.</p>
-            <p>I moved the models to TensorRT and rebuilt pre- and post-processing around batches. No new hardware. Alerts go out on WhatsApp and email, evidence is kept in MinIO, and Prometheus, Loki and Grafana watch it all. Built as an intern, August 2024 to March 2025.</p>
+  </div>
+  <section id="experience">
+    <div class="row">
+      <p class="lab"><b>01</b>Experience</p>
+      <div>
+        <div class="entry">
+          <div class="ent-head">
+            <h3>KSMS Technologies Solutions</h3>
+            <span class="org">Bharat Forge Ltd. · Pune</span>
+            <span class="when">Aug 2025 — now</span>
           </div>
-        </li>
-        <li>
-          <h3><span class="k">02</span> <span>₹25 lakh recovered in a year</span></h3>
-          <div>
-            <p>Plant quality data reaches Q-DAS as DFQ files. I wrote the converter that produces them, during the internship: inspection results in, DFQ out. In a year it recovered <span class="n">₹25 lakh</span>.</p>
+          <p class="org" style="margin-top:.15rem">AI/ML Engineer</p>
+          <ul class="bullets">
+            <li>Multi-camera inspection across <b>300+ RTSP streams</b> — rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
+            <li>Wrote the <b>DFQ converter</b> that pulls quality data out of a closed format into statistical analysis; used weekly, kept about <b>₹25 lakh</b> of scrap from shipping.</li>
+            <li>A <b>VLM agent</b> over live cameras: natural-language questions, cross-camera reasoning, short-term memory. On-prem stack — Ollama, llama.cpp, TensorRT, FastAPI, Redis, FFmpeg — with Azure AD roles.</li>
+            <li>Owned architecture through rollout: prototyping, secure on-prem deployment, and Prometheus/Loki/Grafana monitoring for GPU and database health.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="ent-head">
+            <h3>KSMS Technologies Solutions</h3>
+            <span class="org">Bharat Forge Ltd. · Pune</span>
+            <span class="when">Aug 2024 — Jul 2025</span>
           </div>
-        </li>
-        <li>
-          <h3><span class="k">03</span> <span>Ask the cameras</span></h3>
-          <div>
-            <p>“Which furnace door was left open after the last shift?” A vision-language agent answers, with the clip attached.</p>
-            <p>FFmpeg samples every stream into a rolling Redis buffer. The question narrows to the cameras and time window it names, and recent turns stay in context so the next question lands. Ollama and llama.cpp serve it on-premise, and Azure AD roles decide who can ask. Nothing it sees leaves the building. Built April to June 2025, now in production.</p>
-          </div>
-        </li>
-        <li>
-          <h3><span class="k">04</span> <span>The SOP helmet</span></h3>
-          <div>
-            <p>A Raspberry Pi 4 in a hard hat. The operator asks in Hindi, Marathi or English, and it reads the right step of the standard operating procedure back. Hands-free, with no network round trip.</p>
-            <p>Whisper handles speech, PgVector does retrieval, TimescaleDB keeps telemetry, and k3s runs the fleet. In build since March 2026.</p>
-          </div>
-        </li>
-        <li>
-          <h3><span class="k">05</span> <span>Research</span></h3>
-          <div>
-            <p>Three papers and one patent, all machine learning on medical and health data.</p>
-            <ul class="papers">
-              <li>Cervical cancer staging from cytology: deep features feeding classical classifiers, <span class="n">81%</span> AUC. <span class="v">IEEE InC4, 2024.</span> Patent published, 202421096386 A. <a class="u" href="https://doi.org/10.1109/InC460750.2024.10649333">Read the cervical cancer paper</a></li>
-              <li>Pulmonary cancer risk prediction: classical estimators against modern machine learning on the same task. <span class="v">Asian Pac. J. Cancer Prev., 2026.</span></li>
-              <li>Quality of life in older populations: ensemble models over socio-economic, health and environmental survey data. <span class="v">Public Health Nursing, 2025.</span></li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3><span class="k">06</span> <span>Signals</span></h3>
-          <div>
-            <p>GATE DA 2024, All India Rank <span class="n">220</span>. HackScript 4.0 winner. B.Tech AI&amp;ML at SIT Pune, CGPA <span class="n">9.26</span>, full merit scholarship, honours in aerial robotics.</p>
-          </div>
-        </li>
-      </ol>
-
-      <div class="caps">
-        <h3>What I’m good at</h3>
-        <ul class="cap">
-          <li><b>Inference on a fixed GPU budget</b><p>TensorRT, ONNX, batched pre- and post-processing.<span class="ev">300+ streams, about 100× each, same GPUs.</span></p></li>
-          <li><b>Models that stay on-premise</b><p>Ollama, llama.cpp, vLLM, Docker, k3s, Azure AD roles.<span class="ev">The camera agent; nothing leaves the plant.</span></p></li>
-          <li><b>Vision, speech and retrieval together</b><p>OpenCV, FFmpeg, Whisper, PgVector.<span class="ev">The camera agent and the helmet.</span></p></li>
-          <li><b>Edge hardware</b><p>Raspberry Pi 4, Jetson.<span class="ev">The helmet runs on a Pi 4.</span></p></li>
-          <li><b>Inspection data into plant quality systems</b><p>Q-DAS DFQ output, Python, SQL.<span class="ev">The converter behind row 02.</span></p></li>
-          <li><b>The data path around a model</b><p>PostgreSQL, TimescaleDB, MinIO, Redis, Prometheus, Loki, Grafana.<span class="ev">Evidence storage, stream buffers, fleet telemetry.</span></p></li>
-          <li><b>Day to day</b><p>Python, PyTorch, FastAPI, SQL.<span class="ev">Everything above.</span></p></li>
-        </ul>
+          <p class="org" style="margin-top:.15rem">AI/ML Intern</p>
+          <ul class="bullets">
+            <li>Industrial IoT pipelines — compressing historical telemetry to free server resources — and the first prototype of the operator helmet assistant.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="off" class="part" aria-labelledby="off-h">
-    <h2 id="off-h">Off the clock</h2>
-    <div class="body">
-      <p>Weekends are badminton and swimming. The rest is films, music, and a beach whenever I can get to one. I read Krishnamurti, and I keep a Kindle.</p>
-      <p>Lately I’ve been learning the 3×3 cube properly, not just by feel, and I wrote the notes up as I went: nine algorithms to a first solve, then the long road to sub-30.</p>
-      <a class="go" href="cube/">The cube, in eight levels <span aria-hidden="true">→</span></a>
+  <section id="projects">
+    <div class="row">
+      <p class="lab"><b>02</b>Selected work</p>
+      <div>
+        <div class="entry">
+          <div class="ent-head">
+            <h3>Wearable assistant for the operator</h3>
+            <span class="when">2025 — 26</span>
+          </div>
+          <ul class="bullets">
+            <li>Raspberry Pi 4 wearable: speech in Hindi, Marathi and English on the device, intent routing, RAG over SOP documents; TimescaleDB telemetry and k3s across units.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="ent-head">
+            <h3>IoT to Lakehouse platform</h3>
+            <span class="when">2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Architecture consultant: ThingWorx ingestion through NiFi into MinIO and Iceberg, Spark for analytics and ML.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="ent-head">
+            <h3>Indoor positioning from Wi-Fi</h3>
+            <span class="org">Symbiosis Centre for Applied AI</span>
+            <span class="when">2023 — 25</span>
+          </div>
+          <ul class="bullets">
+            <li>Led four people on RSSI fingerprinting — weighted k-NN with trilateration — to <b>2.32 m</b> accuracy indoors.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="research">
+    <div class="row">
+      <p class="lab"><b>03</b>Research &amp; study</p>
+      <div>
+        <p class="sub-lab">Papers &amp; patent</p>
+        <div class="paper">
+          <i>Hybrid Modelling of Pulmonary Cancer Risk Prediction</i>
+          <span>Asian Pacific Journal of Cancer Prevention · 2026</span>
+        </div>
+        <div class="paper">
+          <i>Unveiling Quality of Life Factors for the Elderly</i>
+          <span>Public Health Nursing (Wiley) · 2025</span>
+        </div>
+        <div class="paper">
+          <i>Advancing Cervical Cancer Diagnosis</i>
+          <span>IEEE Intl. Conference on Contemporary Computing · 2024</span>
+        </div>
+        <div class="paper">
+          <i>Patent published — 202421096386 A</i>
+          <span>Two of the papers are public-health ML, one is vision. Said plainly, not rounded up.</span>
+        </div>
+        <hr class="rule-soft">
+        <p class="sub-lab">Education</p>
+        <div class="ent-head">
+          <h3>Symbiosis Institute of Technology</h3>
+          <span class="org">B.Tech, AI &amp; ML · CGPA 9.26 · full merit scholarship</span>
+          <span class="when">Jul 2025</span>
+        </div>
+        <p class="edu-note">Honors in Aerial Robotics and Drone Technology. <b>GATE DA 2024 AIR 220</b> of 52,493. HackScript 4.0 national winner.</p>
+      </div>
     </div>
   </section>
 
-  <footer id="contact" class="contact">
-    <p><a class="mail" href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a>
-      <a class="x" href="https://www.linkedin.com/in/yadavroshan276" rel="me">LinkedIn</a>
-      <a class="x" href="https://github.com/Yadav-Roshan" rel="me">GitHub</a>
-      <a class="x" href="https://orcid.org/0000-0002-3065-860X" rel="me">ORCID</a>
-      <a class="x" href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV, PDF</a></p>
+  <section id="skills">
+    <div class="row">
+      <p class="lab"><b>04</b>Skills</p>
+      <div>
+        <div class="skillrows">
+          <p><b>AI / ML</b> LLM &amp; VLM, agentic systems, RAG, computer vision, NLP, MLOps</p>
+          <p><b>Serving</b> PyTorch, TensorRT, Ollama, llama.cpp, FastAPI, Docker, Redis, k3s</p>
+          <p><b>Data</b> PostgreSQL, PgVector, TimescaleDB, Spark, NiFi, Iceberg, MinIO, Azure AD</p>
+          <p><b>Edge</b> Jetson, Raspberry Pi 4, Whisper, on-device inference</p>
+          <p><b>Language</b> Python (5★ HackerRank), SQL (5★), C (5★) · English, Hindi, Nepali, German (elementary)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="next">
+    <div class="row">
+      <p class="lab"><b>05</b>Next</p>
+      <div>
+        <p>An MS in robotics and vision, autumn 2027. Inspection taught me how perception breaks outside a lab; I want the theory underneath it, and systems that act on what they see rather than only flagging it.</p>
+        <p>If you run a lab, a programme or a team in that space, write to <a href="mailto:roshan.yadav.dev@gmail.com" style="color:var(--ink);border-bottom:1px solid rgba(244,200,98,.45)">roshan.yadav.dev@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="colophon"><span class="hud" id="hud">inspect · frame 0001 · 2 objects · <span>1 reject</span></span>The night behind this page is painted in code, and on a wide screen it gets an inspection pass — everything passes except the moon, which has a piece missing. <button class="again" id="again" type="button">Draw another</button></p>
+    <p>Hand-built: no framework, no tracking, no build step. The drawing above is repainted in code on every visit, and its boxes come from the same code that drew it — not from a model. <a href="#experience" style="color:var(--gold)">Back to the top of the record</a>.</p>
   </footer>
-</main>
+</div>
+</div>
+
+<script src="assets/crayon.js"></script>
+<script src="assets/sky.js"></script>
+<script>
+(function () {
+  var det = document.getElementById('det');
+  var hud = document.getElementById('hud');
+  var timers = [];
+
+  function overlap(a, b) {
+    return !(a.x + a.w + 5 < b.x || b.x + b.w + 5 < a.x || a.y + a.h + 10 < b.y || b.y + b.h + 10 < a.y);
+  }
+
+  function place(info) {
+    var o = window.CrayonObjects; if (!o) return;
+    var c = info.canvas, W = info.W, H = info.H;
+    det.style.left = c.style.left; det.style.top = c.style.top;
+    det.style.width = c.style.width; det.style.height = c.style.height;
+    det.innerHTML = ''; det.classList.remove('shown');
+    timers.forEach(clearTimeout); timers = [];
+
+    var picks = [];
+    function add(b, label, bad) {
+      b.x = Math.max(4, b.x); b.y = Math.max(12, b.y);
+      b.w = Math.min(W - 4 - b.x, b.w); b.h = Math.min(H - 4 - b.y, b.h);
+      for (var i = 0; i < picks.length; i++) if (overlap(b, picks[i].b)) return;
+      picks.push({ b: b, label: label, bad: bad });
+    }
+    var m = o.moon;
+    if (!info.portrait) add({ x: m.x - m.r * 1.3, y: m.y - m.r * 1.25, w: m.r * 2.5, h: m.r * 2.5 }, 'moon · REJECT: piece missing', true);
+    var stars = o.stars
+      .filter(function (s2) { return s2.x > W * 0.6 && s2.y < H * 0.42; })
+      .sort(function (a, b) { return b.r - a.r; });
+    var want = info.portrait ? 0 : 1;
+    for (var i = 0, n = 0; i < stars.length && n < want; i++) {
+      var st = stars[i], k = picks.length;
+      add({ x: st.x - st.r * 1.3, y: st.y - st.r * 1.3, w: st.r * 2.6, h: st.r * 2.6 }, 'star · ok');
+      if (picks.length > k) n++;
+    }
+
+    var sx = 100 / W, sy = 100 / H;
+    picks.forEach(function (p, idx) {
+      var d = document.createElement('div');
+      d.className = 'box' + (p.bad ? ' bad' : '');
+      if (p.b.x + p.b.w / 2 > W * 0.55) d.className += ' r';
+      if (p.b.y < 16) d.className += ' below';
+      d.style.left = (p.b.x * sx) + '%'; d.style.top = (p.b.y * sy) + '%';
+      d.style.width = (p.b.w * sx) + '%'; d.style.height = (p.b.h * sy) + '%';
+      var t = document.createElement('i'); t.textContent = p.label; d.appendChild(t);
+      det.appendChild(d);
+      if (!reduce) timers.push(setTimeout(function () { d.style.opacity = 1; }, 300 + idx * 150));
+    });
+    if (reduce) det.classList.add('shown');
+    hud.innerHTML = 'inspect · frame ' + ('000' + frameNo).slice(-4) + ' · ' + picks.length + ' objects · <span style="color:#ff8a72">1 reject</span>';
+  }
+
+  var frameNo = 1;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sky = PixelSky.mount(document.getElementById('sky'), { seed: 20261201, dim: [0.22, 0.06], onPaint: place });
+  document.getElementById('again').addEventListener('click', function () { frameNo++; sky.redraw(); });
+})();
+</script>
 </body>
 </html>

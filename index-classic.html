@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>Roshan Kumar Yadav — AI/ML engineer in Pune</title>
+<meta name="description" content="I'm Roshan, 23, an AI/ML engineer in Pune, from Janakpur in Nepal. I build computer vision for factories: 300+ camera streams on one platform, an on-premise camera agent, a helmet that reads the SOP back." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href="https://yadavroshan.com.np/" />
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/site.css" />
+<style>
+.bar .btn{margin-left:auto}
+/* hero: the name at poster size, everything else at reading size */
+.hero{padding-block:var(--s6) 0}
+.name{grid-column:1/-1;font-size:clamp(4.25rem,.6rem + 15.5vw,15.5rem);line-height:.82;letter-spacing:-.06em}
+.name span{display:block}
+.name span:last-child{color:var(--accent)}
+.hero .where{grid-column:1/5;align-self:end;margin-top:var(--s6);padding-top:var(--s3);border-top:var(--heavy);font-size:var(--t-1);color:var(--grey)}
+.hero .lede{grid-column:6/-1;max-width:30ch;margin-top:var(--s6);font-size:var(--t2);line-height:1.22;letter-spacing:-.025em;font-weight:500}
+
+/* the three parts */
+.part{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:var(--s8);padding-top:var(--s4);border-top:var(--heavy)}
+.part>*{min-width:0}
+.part h2{grid-column:1/5;font-size:var(--t3);line-height:.98;letter-spacing:-.045em}
+.part .body{grid-column:6/-1}
+.body p{max-width:var(--measure);font-size:var(--t1);line-height:1.45;letter-spacing:-.01em}
+.body p+p{margin-top:var(--s4)}
+
+/* ranked work: number + title on one line, the evidence beside (desktop) or below (phone) */
+.proof>li,.cap>li{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);column-gap:var(--gap);padding-block:var(--s4);border-top:var(--thin)}
+.proof>li:first-child{border-top:0;padding-top:0}
+.proof h3{display:flex;align-items:baseline;gap:.55em;padding-top:.3em;font-size:var(--t0);letter-spacing:-.01em}
+.proof h3 .k{flex:none;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.proof>li>div>p{font-size:var(--t1)}
+.body .proof>li>div>p+p{margin-top:var(--s3)}
+.n{color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.papers{margin-top:var(--s3)}
+.papers li{padding-block:var(--s2);border-top:var(--thin);font-size:var(--t0);line-height:1.45}
+.papers li:last-child{padding-bottom:0}
+.papers .v{color:var(--grey)}
+
+/* capabilities: compact, each tied to where it shows up above */
+.caps{margin-top:var(--s7);padding-top:var(--s4);border-top:var(--heavy)}
+.caps h3{font-size:var(--t2);letter-spacing:-.035em;margin-bottom:var(--s5)}
+.cap>li:first-child{border-top:0;padding-top:0}
+.cap b{font-size:var(--t0);letter-spacing:-.01em}
+.cap p{font-size:var(--t0);line-height:1.45}
+.cap .ev{display:block;color:var(--grey);font-size:var(--t-1)}
+
+.go{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);margin-top:var(--s4);font-size:var(--t1);font-weight:650;letter-spacing:-.015em;border-bottom:3px solid var(--accent)}
+.go:hover{color:var(--accent)}
+
+/* contact: one line */
+.contact{margin-block:var(--s8) var(--s6);padding-top:var(--s4);border-top:var(--heavy)}
+.contact p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--s5)}
+.mail{display:inline-flex;align-items:center;min-height:var(--tap);margin-right:auto;font-size:var(--t2);font-weight:700;letter-spacing:-.035em;text-decoration:underline 3px var(--accent);text-underline-offset:.18em;overflow-wrap:anywhere}
+.contact .x{display:inline-flex;align-items:center;min-height:var(--tap);font-size:var(--t-1);font-weight:600}
+.mail:hover,.contact .x:hover{color:var(--accent)}
+
+@media(max-width:64rem){
+  .hero .where{grid-column:1/4}
+  .hero .lede{grid-column:5/-1}
+  .part h2{grid-column:1/4}
+  .part .body{grid-column:4/-1}
+}
+@media(max-width:48rem){
+  .hero .where,.hero .lede,.part h2,.part .body{grid-column:1/-1}
+  .hero .lede{margin-top:var(--s5)}
+  .nav{order:0;width:auto;border-top:0}
+  .hero .where{margin-top:var(--s5)}
+  .part .body{margin-top:var(--s5)}
+  .proof>li,.cap>li{grid-template-columns:minmax(0,1fr);row-gap:var(--s2)}
+}
+</style>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="Roshan Kumar Yadav" />
+<meta property="og:site_name" content="Roshan Kumar Yadav" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://yadavroshan.com.np/" />
+<meta property="og:title" content="Roshan Kumar Yadav — AI/ML engineer in Pune" />
+<meta property="og:description" content="23, from Janakpur, working in Pune. I build computer vision for factories, play badminton at weekends, and wrote up how I learned the 3×3 cube." />
+<meta property="og:image" content="https://yadavroshan.com.np/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Roshan Kumar Yadav — AI/ML engineer" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Roshan Kumar Yadav — AI/ML engineer in Pune" />
+<meta name="twitter:description" content="23, from Janakpur, working in Pune. I build computer vision for factories, play badminton at weekends, and wrote up how I learned the 3×3 cube." />
+<meta name="twitter:image:alt" content="Roshan Kumar Yadav — AI/ML engineer" />
+<meta name="profile:first_name" content="Roshan" />
+<meta name="profile:last_name" content="Yadav" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://yadavroshan.com.np/#page",
+   "url": "https://yadavroshan.com.np/",
+   "name": "Roshan Kumar Yadav — AI/ML engineer in Pune",
+   "inLanguage": "en",
+   "dateModified": "2026-11-30",
+   "isPartOf": {
+    "@id": "https://yadavroshan.com.np/#website"
+   },
+   "mainEntity": {
+    "@id": "https://yadavroshan.com.np/#person"
+   },
+   "about": {
+    "@id": "https://yadavroshan.com.np/#person"
+   },
+   "hasPart": {
+    "@type": "Article",
+    "@id": "https://yadavroshan.com.np/cube/#article",
+    "url": "https://yadavroshan.com.np/cube/",
+    "name": "The cube, in eight levels",
+    "author": {
+     "@id": "https://yadavroshan.com.np/#person"
+    }
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://yadavroshan.com.np/#website",
+   "url": "https://yadavroshan.com.np/",
+   "name": "Roshan Kumar Yadav",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://yadavroshan.com.np/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://yadavroshan.com.np/#person",
+   "name": "Roshan Kumar Yadav",
+   "alternateName": "Roshan Yadav",
+   "jobTitle": "AI/ML Engineer",
+   "description": "AI/ML engineer in Pune, from Janakpur, Nepal. Builds computer vision for factories: plant-wide camera inference, on-premise vision-language agents and hands-free edge assistants.",
+   "url": "https://yadavroshan.com.np/",
+   "image": "https://yadavroshan.com.np/assets/og.png",
+   "email": "mailto:roshan.yadav.dev@gmail.com",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+   },
+   "worksFor": {
+    "@type": "Organization",
+    "name": "KSMS Technologies"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Symbiosis Institute of Technology, Pune"
+   },
+   "knowsAbout": [
+    "Computer vision",
+    "Vision-language models",
+    "Real-time inference",
+    "Edge AI",
+    "Retrieval-augmented generation"
+   ],
+   "award": [
+    "GATE Data Science and Artificial Intelligence — All India Rank 220",
+    "HackScript — winner"
+   ],
+   "sameAs": [
+    "https://github.com/Yadav-Roshan",
+    "https://www.linkedin.com/in/yadavroshan276",
+    "https://orcid.org/0000-0002-3065-860X"
+   ],
+   "hasOccupation": {
+    "@type": "Occupation",
+    "name": "AI/ML Engineer",
+    "occupationLocation": {
+     "@type": "City",
+     "name": "Pune"
+    },
+    "skills": "Computer vision, vision-language models, real-time inference, edge deployment"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://yadavroshan.com.np/#page"
+   }
+  }
+ ]
+}
+</script>
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <nav class="nav" aria-label="Sections">
+      <a href="#me">About</a>
+      <a href="#work">Work</a>
+      <a href="#off">Off the clock</a>
+    </nav>
+    <a class="btn" href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero grid">
+    <h1 class="name"><span>Roshan</span> <span>Kumar</span> <span>Yadav</span></h1>
+    <p class="where">23 · from Janakpur, Nepal · lives in Pune · AI/ML engineer at KSMS Technologies</p>
+    <p class="lede">I build computer vision for factories, and I like it best when it has to fit: a fixed GPU budget, a network that can’t leave the building, a Raspberry Pi on someone’s head.</p>
+  </div>
+
+  <section id="me" class="part" aria-labelledby="me-h">
+    <h2 id="me-h">Who I am</h2>
+    <div class="body">
+      <p>I grew up in Janakpur and came to Pune for engineering: a B.Tech in AI and machine learning at SIT Pune.</p>
+      <p>I joined KSMS Technologies as an intern in 2024 and stayed on as an engineer in 2025. I’m on assignment at Bharat Forge, so what I build runs in a working plant, not a notebook.</p>
+      <p>Most of my work sits at the unglamorous end of machine learning: batching, conversion, deployment, the part where a model meets a real camera and a real deadline.</p>
+    </div>
+  </section>
+
+  <section id="work" class="part" aria-labelledby="work-h">
+    <h2 id="work-h">What I build</h2>
+    <div class="body">
+      <ol class="proof">
+        <li>
+          <h3><span class="k">01</span> <span>Plant-wide vision</span></h3>
+          <div>
+            <p><span class="n">300+</span> camera streams run through one inference platform at a plant in Pune, each at about <span class="n">100×</span> its old throughput on the same GPUs.</p>
+            <p>I moved the models to TensorRT and rebuilt pre- and post-processing around batches. No new hardware. Alerts go out on WhatsApp and email, evidence is kept in MinIO, and Prometheus, Loki and Grafana watch it all. Built as an intern, August 2024 to March 2025.</p>
+          </div>
+        </li>
+        <li>
+          <h3><span class="k">02</span> <span>₹25 lakh recovered in a year</span></h3>
+          <div>
+            <p>Plant quality data reaches Q-DAS as DFQ files. I wrote the converter that produces them, during the internship: inspection results in, DFQ out. In a year it recovered <span class="n">₹25 lakh</span>.</p>
+          </div>
+        </li>
+        <li>
+          <h3><span class="k">03</span> <span>Ask the cameras</span></h3>
+          <div>
+            <p>“Which furnace door was left open after the last shift?” A vision-language agent answers, with the clip attached.</p>
+            <p>FFmpeg samples every stream into a rolling Redis buffer. The question narrows to the cameras and time window it names, and recent turns stay in context so the next question lands. Ollama and llama.cpp serve it on-premise, and Azure AD roles decide who can ask. Nothing it sees leaves the building. Built April to June 2025, now in production.</p>
+          </div>
+        </li>
+        <li>
+          <h3><span class="k">04</span> <span>The SOP helmet</span></h3>
+          <div>
+            <p>A Raspberry Pi 4 in a hard hat. The operator asks in Hindi, Marathi or English, and it reads the right step of the standard operating procedure back. Hands-free, with no network round trip.</p>
+            <p>Whisper handles speech, PgVector does retrieval, TimescaleDB keeps telemetry, and k3s runs the fleet. In build since March 2026.</p>
+          </div>
+        </li>
+        <li>
+          <h3><span class="k">05</span> <span>Research</span></h3>
+          <div>
+            <p>Three papers and one patent, all machine learning on medical and health data.</p>
+            <ul class="papers">
+              <li>Cervical cancer staging from cytology: deep features feeding classical classifiers, <span class="n">81%</span> AUC. <span class="v">IEEE InC4, 2024.</span> Patent published, 202421096386 A. <a class="u" href="https://doi.org/10.1109/InC460750.2024.10649333">Read the cervical cancer paper</a></li>
+              <li>Pulmonary cancer risk prediction: classical estimators against modern machine learning on the same task. <span class="v">Asian Pac. J. Cancer Prev., 2026.</span></li>
+              <li>Quality of life in older populations: ensemble models over socio-economic, health and environmental survey data. <span class="v">Public Health Nursing, 2025.</span></li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3><span class="k">06</span> <span>Signals</span></h3>
+          <div>
+            <p>GATE DA 2024, All India Rank <span class="n">220</span>. HackScript 4.0 winner. B.Tech AI&amp;ML at SIT Pune, CGPA <span class="n">9.26</span>, full merit scholarship, honours in aerial robotics.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="caps">
+        <h3>What I’m good at</h3>
+        <ul class="cap">
+          <li><b>Inference on a fixed GPU budget</b><p>TensorRT, ONNX, batched pre- and post-processing.<span class="ev">300+ streams, about 100× each, same GPUs.</span></p></li>
+          <li><b>Models that stay on-premise</b><p>Ollama, llama.cpp, vLLM, Docker, k3s, Azure AD roles.<span class="ev">The camera agent; nothing leaves the plant.</span></p></li>
+          <li><b>Vision, speech and retrieval together</b><p>OpenCV, FFmpeg, Whisper, PgVector.<span class="ev">The camera agent and the helmet.</span></p></li>
+          <li><b>Edge hardware</b><p>Raspberry Pi 4, Jetson.<span class="ev">The helmet runs on a Pi 4.</span></p></li>
+          <li><b>Inspection data into plant quality systems</b><p>Q-DAS DFQ output, Python, SQL.<span class="ev">The converter behind row 02.</span></p></li>
+          <li><b>The data path around a model</b><p>PostgreSQL, TimescaleDB, MinIO, Redis, Prometheus, Loki, Grafana.<span class="ev">Evidence storage, stream buffers, fleet telemetry.</span></p></li>
+          <li><b>Day to day</b><p>Python, PyTorch, FastAPI, SQL.<span class="ev">Everything above.</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="off" class="part" aria-labelledby="off-h">
+    <h2 id="off-h">Off the clock</h2>
+    <div class="body">
+      <p>Weekends are badminton and swimming. The rest is films, music, and a beach whenever I can get to one. I read Krishnamurti, and I keep a Kindle.</p>
+      <p>Lately I’ve been learning the 3×3 cube properly, not just by feel, and I wrote the notes up as I went: nine algorithms to a first solve, then the long road to sub-30.</p>
+      <a class="go" href="cube/">The cube, in eight levels <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <footer id="contact" class="contact">
+    <p><a class="mail" href="mailto:roshan.yadav.dev@gmail.com">roshan.yadav.dev@gmail.com</a>
+      <a class="x" href="https://www.linkedin.com/in/yadavroshan276" rel="me">LinkedIn</a>
+      <a class="x" href="https://github.com/Yadav-Roshan" rel="me">GitHub</a>
+      <a class="x" href="https://orcid.org/0000-0002-3065-860X" rel="me">ORCID</a>
+      <a class="x" href="assets/Roshan-Kumar-Yadav-Resume.pdf">CV, PDF</a></p>
+  </footer>
+</main>
+</body>
+</html>
