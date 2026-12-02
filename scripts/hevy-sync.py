@@ -358,7 +358,18 @@ def main() -> int:
     data = build(profile, rows)
     out = ROOT / "pages" / "training"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "data.json").write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
+    target = out / "data.json"
+    # keep the old "generated" stamp when nothing else moved, so a quiet week
+    # does not produce a commit that only changes a timestamp
+    if target.exists():
+        try:
+            old = json.loads(target.read_text(encoding="utf-8"))
+            if {k: v for k, v in old.items() if k != "generated"} == \
+               {k: v for k, v in json.loads(json.dumps(data, default=str)).items() if k != "generated"}:
+                data["generated"] = old.get("generated", data["generated"])
+        except (ValueError, TypeError):
+            pass
+    target.write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
 
     print(f"workouts {data['workouts']} · hours {data['hours']} · median {data['median_minutes']} min · "
           f"last7 {data['last7']} · weeks {len(data['weeks'])} (streak {data['week_streak']})")
