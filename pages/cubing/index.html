@@ -73,7 +73,18 @@
   .pro li b{display:block;color:var(--ink);font-weight:600}
   .pro li{color:var(--mute);font-size:.9rem}
   footer{margin-top:2rem;color:var(--mute);font-size:.85rem}
-  @media (max-width:520px){ .wrap{padding:1.2rem .8rem 3rem} .card{padding:1rem .85rem} code{font-size:.84rem} }
+  /* phones: same full-bleed cards as the main site, so the two pages line up */
+  @media (max-width:760px){
+    .wrap{padding:0;max-width:none;width:100%}
+    .head, .card{margin:0 0 .5rem;border-radius:0;border-left:0;border-right:0;padding:1.05rem 1rem 1.25rem}
+    .head{border-top:0;padding-top:max(1rem,env(safe-area-inset-top))}
+    .card:last-of-type{margin-bottom:0}
+    h1{font-size:clamp(1.9rem,8.6vw,2.4rem)}
+    .bar{margin:.85rem 0 1rem;border-radius:10px;padding:.6rem .7rem}
+    .step{padding:1rem .9rem}
+    code{font-size:.82rem}
+    .status{bottom:.7rem}
+  }
 </style>
 </head>
 <body>
