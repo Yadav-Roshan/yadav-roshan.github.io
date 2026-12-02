@@ -238,10 +238,11 @@ def block_home(d: dict) -> str:
                             f"{fmt_int(last.get('volume', 0))} kg moved" if last.get("volume") else "") if b]
         last_line = (f'<p class="tlast">Last logged: <b>{last.get("name")}</b> · '
                      f'{fmt_date(last.get("date"))}' + (" · " + " · ".join(bits) if bits else "") + "</p>")
+    thru = fmt_date(d["generated"][:10])
     return f"""<div class="tstrip">
           <div><b>{d['workouts']}</b><span>sessions logged</span></div>
           <div><b>{d['hours']:.0f} h</b><span>under the bar</span></div>
-          <div><b>{d['last7']}</b><span>in the last 7 days</span></div>
+          <div><b>{d['last7']}</b><span>in the 7 days to {thru}</span></div>
         </div>
         {last_line}"""
 
