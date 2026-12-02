@@ -199,7 +199,8 @@
     .legend{display:none;font-size:.86rem}
     /* sticky progress sits at page level now, so it stays while you scroll */
     .bar{position:sticky;top:0;margin:0 0 .5rem;border-radius:0;border-left:0;border-right:0;
-      padding:.55rem 1rem;gap:.55rem;min-height:48px;background:rgba(6,11,28,.96)}
+      padding:.32rem 1rem;gap:.5rem;min-height:52px;background:rgba(6,11,28,.97);flex-wrap:nowrap}
+    .bar .resume{flex:0 0 auto;white-space:nowrap}
     .bar .count{font-size:.72rem}
     .bar .track{min-width:70px}
     .resume{display:inline-flex}
@@ -286,8 +287,7 @@
   <div class="bar">
     <span class="count" id="count">0 / 19 learnt</span>
     <div class="track"><div class="fill" id="fill"></div></div>
-    <a class="resume" id="resume" href="#cross">&darr; resume</a>
-    <button class="reset" id="reset" type="button">reset</button>
+    <a class="resume" id="resume" href="#cross">resume &middot; 01</a>
   </div>
 
   <nav class="idx" aria-label="steps"><a href="#cross" data-idx="cross" title="The white cross">01</a><a href="#corners1" data-idx="corners1" title="The four white corners">02</a><a href="#mid-right" data-idx="mid-right" title="Middle edge — insert to the right">03</a><a href="#mid-left" data-idx="mid-left" title="Middle edge — insert to the left">04</a><a href="#cross-last" data-idx="cross-last" title="Last-layer cross — the bar">05</a><a href="#cross-last-l" data-idx="cross-last-l" title="Last-layer cross — the L">06</a><a href="#face-sune" data-idx="face-sune" title="Yellow face — Sune">07</a><a href="#face-antisune" data-idx="face-antisune" title="Yellow face — Antisune">08</a><a href="#perm-corners" data-idx="perm-corners" title="Corner permutation">09</a><a href="#perm-edges" data-idx="perm-edges" title="Edge permutation">10</a></nav>
@@ -515,7 +515,7 @@
     <p class="blurb">The white cross and the white corners are solved by looking, not reciting. Everything after them is one of the nine sequences on this page.</p>
   </section>
 
-  <footer>Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.<br><a class="back back-foot" href="/">&larr; back to the portfolio</a></footer>
+  <footer><button class="reset" id="reset" type="button">clear my progress</button><br>Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.<br><a class="back back-foot" href="/">&larr; back to the portfolio</a></footer>
   <div class="status" id="status">copied</div>
 </div>
 <script>
