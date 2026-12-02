@@ -452,6 +452,7 @@
   /* ---- filters over the full case sets ---- */
   Array.prototype.forEach.call(document.querySelectorAll('.setcard'), function (set) {
     var q = set.querySelector('.q');
+    if (!q) return;
     var cards = Array.prototype.slice.call(set.querySelectorAll('.cc'));
     var chips = Array.prototype.slice.call(set.querySelectorAll('.chip'));
     var active = '';
