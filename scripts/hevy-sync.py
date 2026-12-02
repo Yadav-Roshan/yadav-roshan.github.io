@@ -251,7 +251,7 @@ def block_strip(d: dict) -> str:
         <div><b>{d['workouts']}</b><span>sessions in the log</span></div>
         <div><b>{d['hours']:.0f} h</b><span>under the bar</span></div>
         <div><b>{d['median_minutes']} min</b><span>median session</span></div>
-        <div><b>{d['volume_kg'] / 1000:,.0f} t</b><span>moved in total</span></div>
+        <div><b>{d['volume_kg'] / 1000:,.0f} t</b><span>moved, all sets</span></div>
       </div>"""
 
 
@@ -275,7 +275,7 @@ def block_chart(d: dict) -> str:
     trained = [w["hours"] for w in weeks if w["hours"]]
     avg = sum(trained) / len(trained) if trained else 0
     streak = d["week_streak"]
-    tail = f" {streak} weeks in a row at the end of that run." if streak >= 2 else ""
+    tail = f" The last {streak} weeks both had sessions in them." if streak == 2 else (f" The last {streak} weeks all had sessions in them." if streak > 2 else "")
     return f"""<div class="chart" role="img" aria-label="Hours trained per week over the last {len(weeks)} weeks">{
         ''.join(bars)}</div>
     <p class="cap">Hours under the bar, week by week, straight out of Hevy. Best week {d['peak_week_hours']:g} h; weeks I train average
