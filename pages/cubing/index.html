@@ -30,6 +30,8 @@
     font:600 .68rem/1 Inter,monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:32px}
   .keys{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:.2rem 0 1.1rem;font:600 .72rem/1 Inter,monospace;letter-spacing:.06em;color:var(--mute)}
   kbd{background:#111a38;border:1px solid rgba(215,226,255,.22);border-bottom-width:2px;border-radius:5px;padding:.28rem .45rem;color:var(--ink);font:inherit}
+  .head{background:var(--card);border:1px solid rgba(215,226,255,.16);border-radius:16px;padding:1.6rem 1.4rem 1.4rem;margin:.9rem 0 1.1rem}
+  .head h1{margin:.2rem 0 .5rem}
   .card{background:var(--card);border:1px solid rgba(215,226,255,.16);border-radius:14px;padding:1.3rem 1.2rem;margin:1rem 0}
   h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.55rem;color:var(--ink);margin:.1rem 0 .3rem}
   .blurb{margin:.1rem 0 1rem;color:var(--mute);font-size:.92rem}
@@ -77,6 +79,7 @@
 <body>
 <div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas></div>
 <div class="wrap">
+  <header class="head">
   <p class="kicker">Pages · speedcubing</p>
   <h1>From scrambled to solved</h1>
   <p class="lede">Ten steps in the order that actually works: white cross, white corners, middle edges, then the last layer in two looks. Every algorithm below is verified by a simulator and drawn from its own before-state — the picture is the case, not a redrawing of it.</p>
@@ -90,6 +93,7 @@
   <p class="keys"><kbd>j</kbd><kbd>k</kbd> step · <kbd>x</kbd> mark learnt · <kbd>c</kbd> copy · <kbd>h</kbd> hide algs · <kbd>?</kbd> keys</p>
 
   <div class="legend"><span class="dot"></span>yellow = top face · the strip around it is the row of each side face that meets it · hold the cube yellow-up, white down</div>
+  </header>
 
   <section class="card"><h2>1 · First layer</h2><p class="blurb">Two steps, both by eye. No formulas yet — this is the part that teaches you the cube.</p><article class="step" id="cross" data-step="cross">
     <div class="step-head">
