@@ -18,6 +18,18 @@
   body{margin:0;background:var(--bg);color:var(--body);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;position:relative;}
   a{color:var(--gold)}
   .wrap{max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2.2rem) var(--pad) clamp(2rem,6vw,4rem)}
+  .lede.short{display:none}
+  .resume{display:none;align-items:center;text-decoration:none;color:var(--gold);
+    border:1px solid rgba(238,192,106,.45);border-radius:999px;padding:.4rem .7rem;
+    font:600 .72rem/1 var(--mono);letter-spacing:.06em}
+  .resume:hover{background:rgba(238,192,106,.14)}
+  .idx{display:flex;gap:.32rem;flex-wrap:wrap;margin:-.4rem 0 1.1rem;padding:.5rem .6rem;
+    border:1px solid rgba(215,226,255,.14);border-radius:12px;background:rgba(7,13,32,.72)}
+  .idx a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;
+    border-radius:8px;border:1px solid rgba(215,226,255,.18);color:var(--body);text-decoration:none;
+    font:600 .72rem/1 var(--mono)}
+  .idx a:hover{border-color:rgba(238,192,106,.6);color:var(--ink)}
+  .idx a.done{background:rgba(127,216,164,.16);border-color:rgba(127,216,164,.6);color:#d9fbe7}
   .kicker{font:600 .72rem/1 Inter,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
     display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   .kicker .sep{opacity:.45}
@@ -45,7 +57,7 @@
   .blurb{margin:.1rem 0 1rem;color:var(--mute);font-size:.92rem}
   .step{border-top:1px solid rgba(247,242,230,.12);padding:1.1rem 0 .4rem}
   .step:first-of-type{border-top:0;padding-top:.2rem}
-  .step.active{background:rgba(238,192,106,.06);box-shadow:-2px 0 0 var(--gold)}
+  .step.active{background:rgba(238,192,106,.05);box-shadow:inset 3px 0 0 var(--gold)}
   .step-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
   .no{font:600 .72rem/1 Inter,monospace;letter-spacing:.14em;color:var(--gold)}
   .step h3{font:600 1.12rem/1.3 Inter,sans-serif;color:var(--ink);margin:0}
@@ -119,14 +131,19 @@
   .burst[data-part="3"]::after{background:linear-gradient(90deg,#a0b4ff,rgba(160,180,255,.05))}
   .stepcard{padding:0;overflow:hidden}
   /* cards inside cards: each block inside a step gets its own surface */
-  .card-in{background:rgba(4,9,24,.40);border:1px solid rgba(215,226,255,.13);
-    border-radius:12px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
-  .step-head.card-in{padding:.62rem .8rem;gap:.7rem;margin-bottom:.7rem}
+  .card-in{background:rgba(9,16,34,.72);border:1px solid transparent;
+    border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .step-head.card-in{padding:.62rem .8rem;gap:.7rem;margin-bottom:.7rem;align-items:flex-start}
+  .step-titles{flex:1 1 auto;min-width:0}
+  .step-titles h3{margin:0}
+  .step-titles .sub2{margin:.18rem 0 0}
   .step-head .no{font-size:.78rem}
   .step-head h3{font-size:1.1rem}
-  .step .tips.card-in{padding:.7rem .85rem .75rem;margin-top:.8rem}
+  .step .tips.card-in{padding:.15rem 0 .1rem .95rem;margin-top:.9rem;background:none;border:0;
+    border-radius:0;border-left:2px solid rgba(238,192,106,.35);box-shadow:none}
   .step .tips.card-in li{padding-left:1.05rem}
-  .step-body .algs .alg.card-in{padding:.7rem .8rem .75rem}
+  .step-body .algs .alg.card-in{padding:.7rem .8rem .75rem;width:100%}
+  .step-body .algs{justify-content:center;padding-right:0;min-width:0}
   .step .look{color:var(--body)}
   .step-body{display:grid;gap:1rem}
   @media (min-width:760px){
@@ -136,7 +153,7 @@
     .step-body{grid-template-columns:196px minmax(0,1fr);gap:.8rem;align-items:stretch}
     .step-body .pics{margin:0;padding:.9rem .8rem;align-items:flex-start;justify-content:center}
     .step-body .pics figure{margin:0}
-    .step-body .algs{margin:0;padding:.95rem 1.1rem 1rem;gap:.6rem;background:none;border:0;
+    .step-body .algs{margin:0;padding:.95rem 0 1rem 1.1rem;gap:.6rem;background:none;border:0;
       display:flex;flex-direction:column;justify-content:center}
     .step-body .pics{justify-content:flex-start}
   }
@@ -158,7 +175,8 @@
   .chip i{font-style:normal;opacity:.55;margin-left:.2rem}
   .chip:hover{border-color:rgba(238,192,106,.55);color:var(--ink)}
   .chip.on{background:rgba(238,192,106,.16);border-color:rgba(238,192,106,.7);color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.85rem}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  @media (min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .cc{background:rgba(4,9,24,.42);border:1px solid rgba(215,226,255,.14);border-radius:12px;
     padding:.8rem .8rem .85rem;display:flex;flex-direction:column;gap:.55rem}
   .cc.hide{display:none}
@@ -170,8 +188,50 @@
   .cc .alg{padding:.5rem .55rem;gap:.35rem}
   .cc .alg code{font-size:.86rem;line-height:1.5}
   .cc .copy{min-height:30px;padding:.3rem .55rem;font-size:.66rem}
+  .pics:empty,.algs:empty{display:none}
   .cc-group{font:500 .68rem/1 var(--mono);letter-spacing:.05em;color:var(--mute);text-transform:uppercase}
   body.hide .cc .alg code{filter:blur(4px);user-select:none}
+  /* ---------- phones ---------- */
+  @media (max-width:760px){
+    .lede.long{display:none}
+    .lede.short{display:block;margin:0 0 .6rem}
+    .keys{display:none}
+    .legend{display:none;font-size:.86rem}
+    /* sticky progress sits at page level now, so it stays while you scroll */
+    .bar{position:sticky;top:0;margin:0 0 .5rem;border-radius:0;border-left:0;border-right:0;
+      padding:.55rem 1rem;gap:.55rem;min-height:48px;background:rgba(6,11,28,.96)}
+    .bar .count{font-size:.72rem}
+    .bar .track{min-width:70px}
+    .resume{display:inline-flex}
+    .reset,.resume,.copy,.learnt,.back{min-height:44px}
+    .reset{padding:.6rem .8rem}
+    .idx{display:flex;gap:.28rem;overflow-x:auto;padding:.45rem 1rem;margin:0 0 .5rem;
+      border-radius:0;border-left:0;border-right:0;-webkit-overflow-scrolling:touch}
+    .idx{flex-wrap:nowrap}
+    .idx a{min-width:34px;min-height:40px;flex:0 0 auto}
+    /* inner cards drop their chrome on a phone: no box-in-box shimmer */
+    .step-head.card-in,.step-body .pics.card-in{background:none;border:0;box-shadow:none;padding:0}
+    .step-head.card-in{padding:.1rem 0 .2rem;margin-bottom:.55rem}
+    .step-body{gap:.7rem}
+    .algs .alg.card-in{background:rgba(9,16,34,.72)}
+    .burst{grid-template-columns:auto minmax(0,1fr);gap:.7rem;
+      margin:1.1rem 0 .45rem;padding:.7rem 1rem .75rem;border-radius:0;border-left:0;border-right:0}
+    .burst-fig{font-size:1.9rem;padding-right:.7rem}
+    .burst-body .blurb{display:none}
+    .burst-meta{grid-column:1 / -1;flex-direction:row;width:100%;justify-content:flex-end}
+    /* case cards become rows: thumb, name, algorithm */
+    .grid{grid-template-columns:minmax(0,1fr);gap:.5rem}
+    .cc{flex-direction:row;align-items:center;gap:.7rem;padding:.5rem .6rem;border-radius:10px}
+    .cc-head{flex-direction:column;align-items:flex-start;gap:.25rem;min-width:74px}
+    .cc-pic{flex:0 0 62px}
+    .cc-pic svg{width:62px;height:62px}
+    .cc .alg{flex:1 1 auto;min-width:0;margin:0;padding:.35rem .45rem;background:none;border:0}
+    .cc .alg code{overflow-wrap:anywhere;white-space:normal}
+    .cc .alg .note{display:none}
+    .cc .alg code{font-size:.82rem}
+    .cc .copy{min-width:44px;min-height:44px;padding:0;font-size:.6rem}
+    .cc-group{display:none}
+  }
   /* phones: same full-bleed cards as the main site, so the two pages line up */
   @media (max-width:760px){
     .wrap{padding:0;max-width:none;width:100%}
@@ -192,6 +252,21 @@
     code{font-size:.82rem}
     .status{bottom:.7rem}
   }
+  /* ---- phone overrides, last so they win ---- */
+  @media (max-width:760px){
+    .grid{grid-template-columns:minmax(0,1fr);gap:.5rem}
+    .cc{flex-direction:row;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:10px}
+    .cc-head{flex:0 0 62px;min-width:0;flex-direction:column;align-items:flex-start;gap:.15rem}
+    .cc-head .learnt span{display:none}
+    .cc-head .learnt{min-width:44px;justify-content:flex-start}
+    .cc-pic{flex:0 0 58px}
+    .cc-pic svg{width:58px;height:58px}
+    .cc .alg{flex:1 1 auto;min-width:0;margin:0;padding:.3rem .4rem;background:none;border:0;display:flex;flex-direction:row;align-items:center;gap:.4rem}
+    .cc .alg code{flex:1 1 auto;min-width:0;font-size:.82rem;overflow-wrap:anywhere;white-space:normal}
+    .cc .alg .note{display:none}
+    .cc .copy{min-width:44px;min-height:44px;padding:0;font-size:.58rem}
+    .cc-group{display:none}
+  }
 </style>
 </head>
 <body>
@@ -200,36 +275,38 @@
   <header class="head">
   <p class="kicker"><a class="back" href="/">&larr; Roshan Kumar Yadav</a> <span class="sep">/</span> Pages · speedcubing</p>
   <h1>From scrambled to solved</h1>
-  <p class="lede">Ten steps in the order that actually works — white cross, white corners, middle edges, then the last layer in two looks. Below that, the nine extra cases that finish two looks — no 57-algorithm mountain, just what actually comes up. Every algorithm below is verified by a simulator and drawn from its own before-state — the picture is the case, not a redrawing of it.</p>
-
-  <div class="bar">
-    <span class="count" id="count">0 / 19 learnt</span>
-    <div class="track"><div class="fill" id="fill"></div></div>
-    <button class="reset" id="reset" type="button">reset</button>
-  </div>
+  <p class="lede long">Ten steps in the order that actually works — white cross, white corners, middle edges, then the last layer in two looks. Below that, the nine extra cases that finish two looks — no 57-algorithm mountain, just what actually comes up. Every algorithm below is verified by a simulator and drawn from its own before-state — the picture is the case, not a redrawing of it.</p>
+  <p class="lede short">Ten steps, white cross first. Notation starts at step 3.</p>
 
   <p class="keys"><kbd>j</kbd><kbd>k</kbd> step · <kbd>x</kbd> mark learnt · <kbd>c</kbd> copy · <kbd>h</kbd> hide algs · <kbd>?</kbd> keys</p>
 
   <div class="legend"><span class="dot"></span>yellow = top face · the strip around it is the row of each side face that meets it · hold the cube yellow-up, white down</div>
   </header>
 
+  <div class="bar">
+    <span class="count" id="count">0 / 19 learnt</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <a class="resume" id="resume" href="#cross">&darr; resume</a>
+    <button class="reset" id="reset" type="button">reset</button>
+  </div>
+
+  <nav class="idx" aria-label="steps"><a href="#cross" data-idx="cross" title="The white cross">01</a><a href="#corners1" data-idx="corners1" title="The four white corners">02</a><a href="#mid-right" data-idx="mid-right" title="Middle edge — insert to the right">03</a><a href="#mid-left" data-idx="mid-left" title="Middle edge — insert to the left">04</a><a href="#cross-last" data-idx="cross-last" title="Last-layer cross — the bar">05</a><a href="#cross-last-l" data-idx="cross-last-l" title="Last-layer cross — the L">06</a><a href="#face-sune" data-idx="face-sune" title="Yellow face — Sune">07</a><a href="#face-antisune" data-idx="face-antisune" title="Yellow face — Antisune">08</a><a href="#perm-corners" data-idx="perm-corners" title="Corner permutation">09</a><a href="#perm-edges" data-idx="perm-edges" title="Edge permutation">10</a></nav>
+
   <div class="burst" data-part="1"><div class="burst-fig"><span>part</span>I</div><div class="burst-body"><h2>First layer</h2><p class="blurb">Two steps, both by eye. No formulas yet — this is the part that teaches you the cube.</p></div><div class="burst-meta"><span class="burst-n">2 steps</span><span class="burst-count" data-part="1">0 / 2</span></div></div><section class="card stepcard" data-part="1"><article class="step" id="cross" data-step="cross">
     <div class="step-head card-in">
       <span class="no">01</span>
-      <h3>The white cross</h3>
+      <div class="step-titles"><h3>The white cross</h3><p class="sub2">Four edges around the white centre</p></div>
       <label class="learnt"><input type="checkbox" data-learn="cross"><span>learnt</span></label>
     </div>
-    <p class="sub2">Four edges around the white centre</p>
     <p class="look">Find the four white edges and bring each one down beside the white centre, matching the side colour to its centre. Do not use a formula — this step is solved by looking.</p>
     <div class="step-body solo"><div class="pics card-in"></div><div class="algs"></div></div>
     <ul class="tips card-in"><li>White on the bottom from the first move. Every later step assumes it.</li><li>Get the edge to the top layer first, spin U until it sits above the centre it matches, then turn that face twice to drop it in.</li><li>The cross is the whole game: if it takes you more than eight moves, you are hunting instead of planning. Count them.</li></ul>
   </article></section><section class="card stepcard" data-part="1"><article class="step" id="corners1" data-step="corners1">
     <div class="step-head card-in">
       <span class="no">02</span>
-      <h3>The four white corners</h3>
+      <div class="step-titles"><h3>The four white corners</h3><p class="sub2">Repeat one trigger until the corner drops in</p></div>
       <label class="learnt"><input type="checkbox" data-learn="corners1"><span>learnt</span></label>
     </div>
-    <p class="sub2">Repeat one trigger until the corner drops in</p>
     <p class="look">Put the corner you want directly above its slot — white facing you, right or up — then run the trigger until it is seated.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#f2ecdc" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Right-hand trigger</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="R U R' U'">
       <div class="alg-head"><b>Right-hand trigger</b><button class="copy" data-copy="R U R' U'" type="button" aria-label="Copy Right-hand trigger">copy</button></div>
@@ -238,10 +315,9 @@
   </article></section><div class="burst" data-part="2"><div class="burst-fig"><span>part</span>II</div><div class="burst-body"><h2>Middle layer</h2><p class="blurb">Two mirrored inserts. Once these are automatic, half the cube is done in under twenty moves.</p></div><div class="burst-meta"><span class="burst-n">2 steps</span><span class="burst-count" data-part="2">0 / 2</span></div></div><section class="card stepcard" data-part="2"><article class="step" id="mid-right" data-step="mid-right">
     <div class="step-head card-in">
       <span class="no">03</span>
-      <h3>Middle edge — insert to the right</h3>
+      <div class="step-titles"><h3>Middle edge — insert to the right</h3><p class="sub2">Edge goes from the top layer into the front-right slot</p></div>
       <label class="learnt"><input type="checkbox" data-learn="mid-right"><span>learnt</span></label>
     </div>
-    <p class="sub2">Edge goes from the top layer into the front-right slot</p>
     <p class="look">The top edge that belongs front-right sits in the U layer with its front colour facing you. Run the insert.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Right insert</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="U R U' R' U' F' U F">
       <div class="alg-head"><b>Right insert</b><button class="copy" data-copy="U R U' R' U' F' U F" type="button" aria-label="Copy Right insert">copy</button></div>
@@ -250,10 +326,9 @@
   </article></section><section class="card stepcard" data-part="2"><article class="step" id="mid-left" data-step="mid-left">
     <div class="step-head card-in">
       <span class="no">04</span>
-      <h3>Middle edge — insert to the left</h3>
+      <div class="step-titles"><h3>Middle edge — insert to the left</h3><p class="sub2">Same idea, mirrored</p></div>
       <label class="learnt"><input type="checkbox" data-learn="mid-left"><span>learnt</span></label>
     </div>
-    <p class="sub2">Same idea, mirrored</p>
     <p class="look">The top edge belongs front-left, with its front colour facing you.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Left insert</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="U' L' U L U F U' F'">
       <div class="alg-head"><b>Left insert</b><button class="copy" data-copy="U' L' U L U F U' F'" type="button" aria-label="Copy Left insert">copy</button></div>
@@ -262,10 +337,9 @@
   </article></section><div class="burst" data-part="3"><div class="burst-fig"><span>part</span>III</div><div class="burst-body"><h2>Last layer</h2><p class="blurb">The two-look system: cross, face, corners, edges. Nine algorithms cover everything.</p></div><div class="burst-meta"><span class="burst-n">6 steps</span><span class="burst-count" data-part="3">0 / 6</span></div></div><section class="card stepcard" data-part="3"><article class="step" id="cross-last" data-step="cross-last">
     <div class="step-head card-in">
       <span class="no">05</span>
-      <h3>Last-layer cross — the bar</h3>
+      <div class="step-titles"><h3>Last-layer cross — the bar</h3><p class="sub2">Two opposite edges flipped</p></div>
       <label class="learnt"><input type="checkbox" data-learn="cross-last"><span>learnt</span></label>
     </div>
-    <p class="sub2">Two opposite edges flipped</p>
     <p class="look">Look at the top face: a horizontal line of yellow through the middle. Hold it left-to-right.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Bar</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="F R U R' U' F'">
       <div class="alg-head"><b>Bar</b><button class="copy" data-copy="F R U R' U' F'" type="button" aria-label="Copy Bar">copy</button></div>
@@ -274,10 +348,9 @@
   </article></section><section class="card stepcard" data-part="3"><article class="step" id="cross-last-l" data-step="cross-last-l">
     <div class="step-head card-in">
       <span class="no">06</span>
-      <h3>Last-layer cross — the L</h3>
+      <div class="step-titles"><h3>Last-layer cross — the L</h3><p class="sub2">Two adjacent edges flipped</p></div>
       <label class="learnt"><input type="checkbox" data-learn="cross-last-l"><span>learnt</span></label>
     </div>
-    <p class="sub2">Two adjacent edges flipped</p>
     <p class="look">Two yellow edges meeting at a corner, forming an L in the top-left.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>L</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="F U R U' R' F'">
       <div class="alg-head"><b>L</b><button class="copy" data-copy="F U R U' R' F'" type="button" aria-label="Copy L">copy</button></div>
@@ -286,10 +359,9 @@
   </article></section><section class="card stepcard" data-part="3"><article class="step" id="face-sune" data-step="face-sune">
     <div class="step-head card-in">
       <span class="no">07</span>
-      <h3>Yellow face — Sune</h3>
+      <div class="step-titles"><h3>Yellow face — Sune</h3><p class="sub2">One corner already oriented</p></div>
       <label class="learnt"><input type="checkbox" data-learn="face-sune"><span>learnt</span></label>
     </div>
-    <p class="sub2">One corner already oriented</p>
     <p class="look">Exactly one top corner is yellow on top. Hold it front-left.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Sune</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="R U R' U R U2 R'">
       <div class="alg-head"><b>Sune</b><button class="copy" data-copy="R U R' U R U2 R'" type="button" aria-label="Copy Sune">copy</button></div>
@@ -298,10 +370,9 @@
   </article></section><section class="card stepcard" data-part="3"><article class="step" id="face-antisune" data-step="face-antisune">
     <div class="step-head card-in">
       <span class="no">08</span>
-      <h3>Yellow face — Antisune</h3>
+      <div class="step-titles"><h3>Yellow face — Antisune</h3><p class="sub2">The mirror of Sune</p></div>
       <label class="learnt"><input type="checkbox" data-learn="face-antisune"><span>learnt</span></label>
     </div>
-    <p class="sub2">The mirror of Sune</p>
     <p class="look">Exactly one top corner is yellow, held front-right.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Antisune</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="R U2 R' U' R U' R'">
       <div class="alg-head"><b>Antisune</b><button class="copy" data-copy="R U2 R' U' R U' R'" type="button" aria-label="Copy Antisune">copy</button></div>
@@ -310,10 +381,9 @@
   </article></section><section class="card stepcard" data-part="3"><article class="step" id="perm-corners" data-step="perm-corners">
     <div class="step-head card-in">
       <span class="no">09</span>
-      <h3>Corner permutation</h3>
+      <div class="step-titles"><h3>Corner permutation</h3><p class="sub2">Three corners cycle, edges stay</p></div>
       <label class="learnt"><input type="checkbox" data-learn="perm-corners"><span>learnt</span></label>
     </div>
-    <p class="sub2">Three corners cycle, edges stay</p>
     <p class="look">Find two corners already in the right spot (same side colours) and hold the pair on the back.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Aa</figcaption></figure><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Ab</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="R' F R' B2 R F' R' B2 R2">
       <div class="alg-head"><b>Aa</b><button class="copy" data-copy="R' F R' B2 R F' R' B2 R2" type="button" aria-label="Copy Aa">copy</button></div>
@@ -324,10 +394,9 @@
   </article></section><section class="card stepcard" data-part="3"><article class="step" id="perm-edges" data-step="perm-edges">
     <div class="step-head card-in">
       <span class="no">10</span>
-      <h3>Edge permutation</h3>
+      <div class="step-titles"><h3>Edge permutation</h3><p class="sub2">Last three edges, done</p></div>
       <label class="learnt"><input type="checkbox" data-learn="perm-edges"><span>learnt</span></label>
     </div>
-    <p class="sub2">Last three edges, done</p>
     <p class="look">One edge already correct — hold it at the back and read which way the other three need to travel.</p>
     <div class="step-body "><div class="pics card-in"><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Ua</figcaption></figure><figure class="pic"><div><svg viewBox="0 0 150 150" width="150" height="150" role="img"><rect x="30.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="30.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="60.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="90.0" width="30.0" height="30.0" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="2.0" width="30.0" height="26.0" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="30.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="60.0" y="118.0" width="30.0" height="26.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="90.0" y="118.0" width="30.0" height="26.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="30.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="60.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="90.0" width="26.0" height="30.0" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="30.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="60.0" width="26.0" height="30.0" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="118.0" y="90.0" width="26.0" height="30.0" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div><figcaption>Ub</figcaption></figure></div><div class="algs"><div class="alg card-in" data-alg="R U' R U R U R U' R' U' R2">
       <div class="alg-head"><b>Ua</b><button class="copy" data-copy="R U' R U R U R U' R' U' R2" type="button" aria-label="Copy Ua">copy</button></div>
@@ -500,6 +569,23 @@
       var burst = document.querySelector('.burst[data-part="' + k + '"]');
       if (burst) burst.classList.toggle('done', parts[k][1] > 0 && parts[k][0] === parts[k][1]);
     });
+    var first = null;
+    Array.prototype.forEach.call(document.querySelectorAll('.step'), function (card) {
+      var box = card.querySelector('[data-learn]');
+      var link = document.querySelector('.idx a[data-idx="' + card.getAttribute('data-step') + '"]');
+      if (link && box) link.classList.toggle('done', box.checked);
+      if (box && !box.checked && !first) first = card;
+    });
+    var res = document.getElementById('resume');
+    if (res) {
+      if (first) {
+        res.setAttribute('href', '#' + first.getAttribute('data-step'));
+        res.textContent = 'resume \u00b7 ' + first.querySelector('.no').textContent.trim();
+        res.style.display = '';
+      } else {
+        res.style.display = 'none';
+      }
+    }
     var st = document.getElementById('steps-done');
     if (st) {
       var stepBoxes = boxes.filter(function (b) { return !b.closest('.cc'); });
@@ -558,7 +644,25 @@
     });
   });
 
-  document.getElementById('reset').addEventListener('click', function () {
+  var resetBtn = document.getElementById('reset');
+  var armed = false;
+  resetBtn.addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      resetBtn.textContent = 'sure?';
+      resetBtn.classList.add('armed');
+      flash('tap again to clear all progress');
+      setTimeout(function () {
+        if (!armed) return;
+        armed = false;
+        resetBtn.textContent = 'reset';
+        resetBtn.classList.remove('armed');
+      }, 4000);
+      return;
+    }
+    armed = false;
+    resetBtn.textContent = 'reset';
+    resetBtn.classList.remove('armed');
     save({}); paint(); flash('progress cleared');
   });
 
