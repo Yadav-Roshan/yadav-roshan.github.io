@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training log &middot; Roshan Kumar Yadav</title>
+<meta name="description" content="My Hevy log, unedited: sessions, hours under the bar, weekly consistency, barbell bests and the notes I write between sets.">
+<link rel="canonical" href="https://yadavroshan.com.np/pages/training/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/ins-r.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(../../assets/ins-r.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Inter;src:url(../../assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap}
+  :root{
+    --bg:#080f26;--card:rgba(7,13,32,.86);
+    --ink:#f7f2e6;--body:#ded8ca;--mute:#a9a493;--gold:#eec06a;
+    --rule:rgba(247,242,230,.14);--rule-soft:rgba(215,226,255,.12);
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --pad:clamp(1.1rem,.5rem + 3vw,2.4rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--body);font:400 1.0625rem/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+  #skywrap{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+  #sky{position:absolute;image-rendering:pixelated;filter:blur(.45px) saturate(1.06)}
+  #skywrap::after{content:"";position:absolute;inset:0;z-index:1;
+    background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.2) .55px,rgba(255,255,255,0) .95px);
+    background-size:3px 3px;mix-blend-mode:soft-light;opacity:.85}
+  a{color:var(--gold)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+  .wrap{position:relative;z-index:2;max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2rem) var(--pad) clamp(2rem,6vw,4rem)}
+  .card{background:var(--card);border:1px solid rgba(215,226,255,.18);border-radius:12px;
+    box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 26px 52px -24px rgba(0,2,10,.8);
+    padding:clamp(1.3rem,2.5vw,2rem) clamp(1.1rem,3vw,2.1rem) clamp(1.4rem,2.6vw,2rem);margin:0 0 1.1rem}
+  .card p,.card li,.card span{text-shadow:0 1px 3px rgba(0,3,14,.55)}
+
+  .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font:600 .72rem/1 var(--mono);
+    letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+  .kicker .back{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .7rem;border-radius:999px;
+    text-decoration:none;color:var(--ink);background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);letter-spacing:.08em}
+  .kicker .back:hover{background:rgba(238,192,106,.22);color:#fff}
+  .kicker .dot{opacity:.45}
+  h1{font:400 clamp(2rem,1.3rem + 2.6vw,3rem)/1.05 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:.7rem 0 .5rem}
+  .lede{max-width:56ch;font-size:clamp(1.04rem,.98rem + .25vw,1.16rem);line-height:1.62;color:var(--body);text-wrap:pretty}
+  .lede b{color:var(--ink)}
+  h2{font:400 1.35rem/1.2 var(--serif);color:var(--ink);margin:1.6rem 0 .55rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule-soft)}
+  h2:first-of-type{margin-top:1.5rem}
+  .note{font-size:.88rem;line-height:1.6;color:var(--mute);max-width:60ch;margin-top:.6rem}
+
+  /* the four numbers */
+  .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1rem;margin-top:1.35rem;
+    padding-top:1.15rem;border-top:1px solid var(--rule)}
+  .nums div{display:grid;gap:.15rem;align-content:start}
+  .nums b{font:400 1.7rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+  .nums span{font:600 .64rem/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  @media (min-width:640px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+  /* the twelve weeks */
+  .chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.28rem;margin-top:1.5rem}
+  .bar{display:grid;grid-template-rows:1.1rem 104px auto;justify-items:center;row-gap:.22rem;min-width:0}
+  .bar .h{font:600 .6rem/1 var(--mono);color:var(--gold);opacity:.9}
+  .bar .fill{align-self:end;width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#f0c473,rgba(238,192,106,.28));
+    box-shadow:0 0 0 1px rgba(238,192,106,.22) inset}
+  .bar.zero .fill{background:rgba(215,226,255,.12);box-shadow:none}
+  .bar.zero .h{color:var(--mute);opacity:.5}
+  .bar .lb{font:500 .56rem/1.2 var(--mono);letter-spacing:.02em;color:var(--mute);white-space:nowrap;
+    transform:rotate(-90deg) translateX(-2px);width:100%;text-align:center;height:2.4rem;overflow:hidden}
+  .bar:hover .fill{background:linear-gradient(180deg,#ffe3a0,#f0c473)}
+  .cap{margin-top:.5rem;font-size:.86rem;line-height:1.6;color:var(--mute);max-width:62ch}
+  @media (max-width:560px){
+    .bar .lb{display:none}
+    .bar:nth-child(odd) .lb{display:none}
+    .chart{gap:.2rem}
+  }
+
+  /* tables as lists, so they read on a phone */
+  .bests,.sessions{list-style:none}
+  .bests li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;
+    padding:.62rem 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+  .bests .lift{color:var(--ink);font-size:.98rem}
+  .bests .set{font-variant-numeric:tabular-nums}
+  .bests .set b{font:600 1rem/1 var(--mono);color:#ffe2ab}
+  .bests .cnt{font:500 .72rem/1 var(--mono);letter-spacing:.04em;color:var(--mute);grid-column:1/2}
+  .bests .d{font:500 .72rem/1 var(--mono);color:var(--mute);grid-column:2/3;grid-row:2;text-align:right}
+  @media (min-width:620px){
+    .bests li{grid-template-columns:minmax(0,1fr) 7rem 8rem 6rem;gap:.3rem 1rem}
+    .bests .cnt,.bests .d{grid-column:auto;grid-row:auto}
+    .bests .cnt{text-align:right}
+    .bests .set{text-align:right}
+  }
+
+  .sessions li{display:grid;grid-template-columns:6.6rem minmax(0,1fr) auto;gap:.1rem .7rem;
+    padding:.6rem 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+  .sessions .d{font:500 .72rem/1.4 var(--mono);color:var(--mute);letter-spacing:.02em;white-space:nowrap}
+  .sessions .nm{color:var(--ink);font-size:.95rem}
+  .sessions .vol{font:500 .72rem/1.4 var(--mono);color:var(--mute);white-space:nowrap;text-align:right}
+  .sessions .q{grid-column:2/-1;font-size:.85rem;line-height:1.5;font-style:italic;color:#c9c1ad}
+  .sessions .q:empty{display:none}
+
+  .split{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+  .split span{font:500 .8rem/1 var(--sans);color:#f4efe2;padding:.45rem .6rem;border-radius:7px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(214,226,255,.18)}
+  .split i{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}
+
+  footer{color:var(--mute);font-size:.86rem;line-height:1.7}
+  footer p{max-width:60ch}
+  footer p+p{margin-top:.6rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.35rem;font:500 .72rem/1.5 var(--mono);letter-spacing:.04em;color:#c9c1ad;margin-bottom:.7rem}
+  .meta .dot{opacity:.45}
+  .hevy{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.9rem;padding:.5rem .9rem;border-radius:999px;
+    text-decoration:none;font:600 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(238,192,106,.5)}
+  .hevy:hover{background:rgba(238,192,106,.14)}
+  @media (max-width:760px){
+    .wrap{padding:1rem .8rem 2.4rem}
+    .card{border-radius:10px;padding:1.15rem 1rem 1.3rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas></div>
+<div class="wrap">
+
+  <section class="card">
+    <p class="kicker">
+      <a class="back" href="../../">&larr; Roshan</a>
+      <span>Training log</span><span class="dot">&middot;</span><span>Hevy</span><span class="dot">&middot;</span><span>@yadavroshan</span>
+    </p>
+    <h1>Four sessions a week, written down</h1>
+    <p class="lede">Every set I have done since <b>June 2026</b> is in Hevy, because I forget what I lifted otherwise. This page is that log — the numbers come straight from the app, including the weeks I skipped. Nothing is picked to look good.</p>
+
+    <!--HEVY:STRIP--><div class="nums">
+        <div><b>94</b><span>sessions in the log</span></div>
+        <div><b>158 h</b><span>under the bar</span></div>
+        <div><b>102 min</b><span>median session</span></div>
+        <div><b>745 t</b><span>moved in total</span></div>
+      </div><!--/HEVY:STRIP-->
+
+    <!--HEVY:CHART--><div class="chart" role="img" aria-label="Hours trained per week over the last 12 weeks"><div class="bar" title="week of 13 Sep: 10.2 h"><span class="h">10.2</span><span class="fill" style="height:100%"></span><span class="lb">13 Sep</span></div><div class="bar" title="week of 20 Sep: 9.8 h"><span class="h">9.8</span><span class="fill" style="height:96%"></span><span class="lb">20 Sep</span></div><div class="bar zero" title="week of 27 Sep: 0 h"><span class="h">0</span><span class="fill" style="height:2%"></span><span class="lb">27 Sep</span></div><div class="bar zero" title="week of 4 Oct: 0 h"><span class="h">0</span><span class="fill" style="height:2%"></span><span class="lb">4 Oct</span></div><div class="bar" title="week of 11 Oct: 4.7 h"><span class="h">4.7</span><span class="fill" style="height:46%"></span><span class="lb">11 Oct</span></div><div class="bar" title="week of 18 Oct: 5.2 h"><span class="h">5.2</span><span class="fill" style="height:51%"></span><span class="lb">18 Oct</span></div><div class="bar" title="week of 25 Oct: 7.6 h"><span class="h">7.6</span><span class="fill" style="height:75%"></span><span class="lb">25 Oct</span></div><div class="bar" title="week of 1 Nov: 1.7 h"><span class="h">1.7</span><span class="fill" style="height:17%"></span><span class="lb">1 Nov</span></div><div class="bar" title="week of 8 Nov: 0.6 h"><span class="h">0.6</span><span class="fill" style="height:6%"></span><span class="lb">8 Nov</span></div><div class="bar zero" title="week of 15 Nov: 0 h"><span class="h">0</span><span class="fill" style="height:2%"></span><span class="lb">15 Nov</span></div><div class="bar" title="week of 22 Nov: 7.4 h"><span class="h">7.4</span><span class="fill" style="height:73%"></span><span class="lb">22 Nov</span></div><div class="bar" title="week of 29 Nov: 3.2 h"><span class="h">3.2</span><span class="fill" style="height:31%"></span><span class="lb">29 Nov</span></div></div>
+    <p class="cap">Hours under the bar, week by week, straight out of Hevy. Best week 10.2 h; weeks I train average
+    5.6 h; the empty bars are trips and gaps I did not work around. 2 weeks in a row at the end of that run.</p><!--/HEVY:CHART-->
+  </section>
+
+  <section class="card">
+    <h2>What I actually run</h2>
+    <p class="lede" style="font-size:1rem">A four-day split — chest and shoulders, back, legs, arms — which is what the session names in the log say I turn up for, rather than what a program says I should.</p>
+    <div class="split" id="split">
+      <!--HEVY:SPLIT--><span>Legs - Wednesday <i>&times;14</i></span><span>Back - Monday <i>&times;12</i></span><span>Shoulder - Tuesday <i>&times;11</i></span><span>Arms - Saturday <i>&times;9</i></span><span>Chest n Triceps <i>&times;6</i></span><span>Chest <i>&times;4</i></span><!--/HEVY:SPLIT-->
+    </div>
+
+    <h2>Barbell bests</h2>
+    <p class="note">Barbell and dumbbell work only. Machine loads depend on which machine was free that day, and assisted machines log the weight they took <em>off</em>, so neither belongs in a table like this.</p>
+    <!--HEVY:BESTS--><ol class="bests"><li><span class="lift">Squat (Barbell)</span><span class="set"><b>70 × 5</b></span><span class="cnt">46 sets logged</span><span class="d">14 Oct 2026</span></li><li><span class="lift">Deadlift (Barbell)</span><span class="set"><b>60 × 10</b></span><span class="cnt">37 sets logged</span><span class="d">19 Oct 2026</span></li><li><span class="lift">Bench Press (Barbell)</span><span class="set"><b>50 × 10</b></span><span class="cnt">70 sets logged</span><span class="d">25 Sep 2026</span></li><li><span class="lift">Overhead Press (Barbell)</span><span class="set"><b>30 × 5</b></span><span class="cnt">63 sets logged</span><span class="d">21 Oct 2026</span></li><li><span class="lift">Bent Over Row (Barbell)</span><span class="set"><b>35 × 15</b></span><span class="cnt">60 sets logged</span><span class="d">15 Oct 2026</span></li><li><span class="lift">Incline Bench Press (Barbell)</span><span class="set"><b>40 × 8</b></span><span class="cnt">36 sets logged</span><span class="d">17 Sep 2026</span></li></ol><!--/HEVY:BESTS-->
+    <p class="note">Effort is not logged: I do not record RPE, so none of these say how close to failure they were.</p>
+  </section>
+
+  <section class="card">
+    <h2>The last twelve sessions</h2>
+    <p class="note">Including the note I type between sets, unedited — that column is the honest one.</p>
+    <!--HEVY:RECENT--><ol class="sessions"><li><span class="d">1 Dec 2026</span><span class="nm">Back</span><span class="vol">20 sets · 8,298 kg</span><span class="q">Had fun</span></li><li><span class="d">27 Nov 2026</span><span class="nm">Back n Biceps</span><span class="vol">30 sets · 6,805 kg</span><span class="q">Biceps not up to marks. Couldn't lift as per expectations</span></li><li><span class="d">26 Nov 2026</span><span class="nm">Chest n Triceps</span><span class="vol">19 sets · 5,200 kg</span><span class="q"></span></li><li><span class="d">24 Nov 2026</span><span class="nm">Lower</span><span class="vol">22 sets · 10,985 kg</span><span class="q">Had Fun</span></li><li><span class="d">23 Nov 2026</span><span class="nm">Upper Body (Strength)</span><span class="vol">31 sets · 7,725 kg</span><span class="q">After a long gap</span></li><li><span class="d">8 Nov 2026</span><span class="nm">Home Workout 3</span><span class="vol">9 sets</span><span class="q">Get lazy everytime</span></li><li><span class="d">7 Nov 2026</span><span class="nm">Home</span><span class="vol">10 sets</span><span class="q"></span></li><li><span class="d">6 Nov 2026</span><span class="nm">Home Workout Day 1</span><span class="vol">7 sets</span><span class="q"></span></li><li><span class="d">31 Oct 2026</span><span class="nm">Arms - Saturday</span><span class="vol">37 sets · 6,722 kg</span><span class="q"></span></li><li><span class="d">29 Oct 2026</span><span class="nm">Chest</span><span class="vol">22 sets · 7,020 kg</span><span class="q">Lightweight</span></li><li><span class="d">28 Oct 2026</span><span class="nm">Legs - Wednesday</span><span class="vol">23 sets · 10,575 kg</span><span class="q">Knee pain, left Shoulder pain</span></li><li><span class="d">27 Oct 2026</span><span class="nm">Shoulder - Tuesday</span><span class="vol">28 sets · 6,855 kg</span><span class="q">A little sleepy</span></li></ol><!--/HEVY:RECENT-->
+  </section>
+
+  <footer class="card">
+    <p class="meta"><!--HEVY:META--><span>Generated from Hevy on 2 Dec 2026</span><span class="dot">·</span><span>94 workouts</span><span class="dot">·</span><span>history through 27 Nov 2026</span><!--/HEVY:META--></p>
+    <p>Built by a small script in this repo: it reads my Hevy export for the history and Hevy's public profile for the newest session, then writes these numbers into the page. It runs again every Monday, so the log stays current without me touching it.</p>
+    <p>The sessions, sets and notes themselves live in Hevy, not here.</p>
+    <a class="hevy" href="https://hevy.com/user/yadavroshan" target="_blank" rel="noopener">Follow the log on Hevy &rarr;</a>
+  </footer>
+
+</div>
+
+<script src="../../assets/crayon.js"></script>
+<script src="../../assets/sky.js"></script>
+<script>
+(function () {
+  var sky = document.getElementById('sky');
+  if (window.PixelSky && sky) PixelSky.mount(sky, { seed: 20261202, dim: [0.3, 0.08] });
+})();
+</script>
+</body>
+</html>
