@@ -211,7 +211,15 @@
     .mast{padding-top:max(1.1rem,env(safe-area-inset-top));border-top:0}
     .sheet > footer:last-child,.sheet > section:last-of-type{border-radius:0 0 14px 14px}
     body{padding-bottom:2.6rem}
-    .nav{margin-inline:-.62rem;padding-inline:.62rem}
+  }
+  /* Six sections never fit one scrolling row on a phone, and two of them hid
+     off the edge. Three by two, every target 44px, nothing off-screen. */
+  @media (max-width:619px){
+    .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;
+         overflow:visible;scroll-snap-type:none}
+    .nav a{justify-content:center;padding:.35rem .25rem;border:1px solid rgba(198,209,230,.16);
+           background:rgba(255,255,255,.035);border-radius:8px}
+    .nav a b{margin-right:.32rem}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -228,8 +236,8 @@
     <p class="lede">I build vision systems that run on the plant's own hardware, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
 
     <ul class="proof">
-      <li><b>300+</b><span>live camera streams on a single on-prem GPU box</span></li>
-      <li><b>₹25 lakh</b><span>of scrap kept from shipping, through a tool I wrote</span></li>
+      <li><b>300+</b><span>live camera streams on one GPU box</span></li>
+      <li><b>₹25 lakh</b><span>of scrap kept from shipping — a tool I wrote</span></li>
       <li><b>~100×</b><span>cheaper per stream than the cloud stack it replaced</span></li>
     </ul>
 
