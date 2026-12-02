@@ -18,7 +18,13 @@
   body{margin:0;background:var(--bg);color:var(--body);font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;position:relative;}
   a{color:var(--gold)}
   .wrap{max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2.2rem) var(--pad) clamp(2rem,6vw,4rem)}
-  .kicker{font:600 .72rem/1 Inter,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .kicker{font:600 .72rem/1 Inter,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .kicker .sep{opacity:.45}
+  .kicker .back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;color:var(--ink);
+    background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);border-radius:999px;
+    padding:.42rem .7rem;letter-spacing:.08em;min-height:32px}
+  .kicker .back:hover{background:rgba(238,192,106,.22);color:#fff}
   h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.15rem,1.4rem + 2.7vw,3.15rem);line-height:1.05;letter-spacing:-.012em;margin:.5rem 0 .55rem;color:var(--ink)}
   .lede{max-width:58ch;color:var(--body);margin:0 0 1rem;font-size:clamp(1.09rem,1rem + .3vw,1.2rem);line-height:1.62;text-wrap:pretty}
   .bar{position:sticky;top:0;z-index:5;background:rgba(6,11,28,.92);border:1px solid rgba(215,226,255,.16);border-radius:12px;
@@ -73,12 +79,23 @@
   .pro li b{display:block;color:var(--ink);font-weight:600}
   .pro li{color:var(--mute);font-size:.9rem}
   footer{margin-top:2rem;color:var(--mute);font-size:.85rem}
+  .back-foot{display:inline-flex;align-items:center;margin-top:.9rem;min-height:34px;padding:.45rem .8rem}
+  .back-foot{color:var(--ink);text-decoration:none;background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);border-radius:999px;letter-spacing:.06em;font-size:.8rem}
+  /* each step gets its own card; the part headers are separate bursts */
+  .burst{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin:2rem 0 .7rem;padding:0 .2rem}
+  .burst-no{font:700 .72rem/1 var(--mono);letter-spacing:.14em;color:var(--gold);
+    border:1px solid rgba(238,192,106,.45);border-radius:999px;padding:.3rem .55rem}
+  .burst h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3.2vw,2rem);margin:0;color:var(--ink)}
+  .burst .blurb{margin:0;flex-basis:100%;color:var(--mute);font-size:.95rem;max-width:58ch}
+  .stepcard{padding:0;overflow:hidden}
+  .stepcard .step{padding:1.15rem clamp(1.25rem,3.2vw,2.2rem) 1.3rem;background:none;border:0;border-radius:0;margin:0}
   /* phones: same full-bleed cards as the main site, so the two pages line up */
   @media (max-width:760px){
     .wrap{padding:0;max-width:none;width:100%}
     .head, .card{margin:0 0 .5rem;border-radius:0;border-left:0;border-right:0;padding:1.05rem 1rem 1.25rem}
     .head{border-top:0;padding-top:max(1rem,env(safe-area-inset-top))}
     .card:last-of-type{margin-bottom:0}
+    .burst{margin:1.4rem 0 .5rem;padding:0 1rem}
     .bar{margin:.85rem 0 1rem;border-radius:10px;padding:.6rem .7rem}
     .step{padding:1rem .9rem}
     code{font-size:.82rem}
@@ -90,7 +107,7 @@
 <div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas></div>
 <div class="wrap">
   <header class="head">
-  <p class="kicker">Pages · speedcubing</p>
+  <p class="kicker"><a class="back" href="/">&larr; Roshan Kumar Yadav</a> <span class="sep">/</span> Pages · speedcubing</p>
   <h1>From scrambled to solved</h1>
   <p class="lede">Ten steps in the order that actually works: white cross, white corners, middle edges, then the last layer in two looks. Every algorithm below is verified by a simulator and drawn from its own before-state — the picture is the case, not a redrawing of it.</p>
 
@@ -105,7 +122,7 @@
   <div class="legend"><span class="dot"></span>yellow = top face · the strip around it is the row of each side face that meets it · hold the cube yellow-up, white down</div>
   </header>
 
-  <section class="card"><h2>1 · First layer</h2><p class="blurb">Two steps, both by eye. No formulas yet — this is the part that teaches you the cube.</p><article class="step" id="cross" data-step="cross">
+  <div class="burst"><span class="burst-no">1</span><h2>First layer</h2><p class="blurb">Two steps, both by eye. No formulas yet — this is the part that teaches you the cube.</p></div><section class="card stepcard"><article class="step" id="cross" data-step="cross">
     <div class="step-head">
       <span class="no">01</span>
       <h3>The white cross</h3>
@@ -116,7 +133,7 @@
     <div class="pics"></div>
     <div class="algs"></div>
     <ul class="tips"><li>White on the bottom from the first move. Every later step assumes it.</li><li>Get the edge to the top layer first, spin U until it sits above the centre it matches, then turn that face twice to drop it in.</li><li>The cross is the whole game: if it takes you more than eight moves, you are hunting instead of planning. Count them.</li></ul>
-  </article><article class="step" id="corners1" data-step="corners1">
+  </article></section><section class="card stepcard"><article class="step" id="corners1" data-step="corners1">
     <div class="step-head">
       <span class="no">02</span>
       <h3>The four white corners</h3>
@@ -129,7 +146,7 @@
       <div class="alg-head"><b>Right-hand trigger</b><button class="copy" data-copy="R U R' U'" type="button" aria-label="Copy Right-hand trigger">copy</button></div>
       <code>R U R' U'</code><span class="note">Repeat 1–5 times. The corner drops in and the piece that comes up is the next one you want.</span></div></div>
     <ul class="tips"><li>Learn to recognise when the corner will need 1, 3 or 5 repeats — that is what turns this step from slow to fast.</li><li>Never rotate the whole cube mid-trigger. If the corner is on the wrong side, turn U until it is above the right slot.</li></ul>
-  </article></section><section class="card"><h2>2 · Middle layer</h2><p class="blurb">Two mirrored inserts. Once these are automatic, half the cube is done in under twenty moves.</p><article class="step" id="mid-right" data-step="mid-right">
+  </article></section><div class="burst"><span class="burst-no">2</span><h2>Middle layer</h2><p class="blurb">Two mirrored inserts. Once these are automatic, half the cube is done in under twenty moves.</p></div><section class="card stepcard"><article class="step" id="mid-right" data-step="mid-right">
     <div class="step-head">
       <span class="no">03</span>
       <h3>Middle edge — insert to the right</h3>
@@ -142,7 +159,7 @@
       <div class="alg-head"><b>Right insert</b><button class="copy" data-copy="U R U' R' U' F' U F" type="button" aria-label="Copy Right insert">copy</button></div>
       <code>U R U' R' U' F' U F</code><span class="note">Eight moves: a U-turn to line the edge up, then six that slot it. No pause between them — one fluid run.</span></div></div>
     <ul class="tips"><li>If the edge is already in the slot but flipped, run any insert to knock it out, then insert it properly.</li><li>This is the last step where you follow a recipe instead of thinking.</li></ul>
-  </article><article class="step" id="mid-left" data-step="mid-left">
+  </article></section><section class="card stepcard"><article class="step" id="mid-left" data-step="mid-left">
     <div class="step-head">
       <span class="no">04</span>
       <h3>Middle edge — insert to the left</h3>
@@ -155,7 +172,7 @@
       <div class="alg-head"><b>Left insert</b><button class="copy" data-copy="U' L' U L U F U' F'" type="button" aria-label="Copy Left insert">copy</button></div>
       <code>U' L' U L U F U' F'</code><span class="note">The mirror of the right insert. Turning the cube instead of learning both is slower than it looks.</span></div></div>
     <ul class="tips"><li>Pick one side and always start there; consistency beats cleverness at this stage.</li></ul>
-  </article></section><section class="card"><h2>3 · Last layer</h2><p class="blurb">The two-look system: cross, face, corners, edges. Nine algorithms cover everything.</p><article class="step" id="cross-last" data-step="cross-last">
+  </article></section><div class="burst"><span class="burst-no">3</span><h2>Last layer</h2><p class="blurb">The two-look system: cross, face, corners, edges. Nine algorithms cover everything.</p></div><section class="card stepcard"><article class="step" id="cross-last" data-step="cross-last">
     <div class="step-head">
       <span class="no">05</span>
       <h3>Last-layer cross — the bar</h3>
@@ -168,7 +185,7 @@
       <div class="alg-head"><b>Bar</b><button class="copy" data-copy="F R U R' U' F'" type="button" aria-label="Copy Bar">copy</button></div>
       <code>F R U R' U' F'</code><span class="note">Two opposite edges flipped, corners untouched.</span></div></div>
     <ul class="tips"><li>A vertical bar is the same case rotated — turn U, never the whole cube.</li></ul>
-  </article><article class="step" id="cross-last-l" data-step="cross-last-l">
+  </article></section><section class="card stepcard"><article class="step" id="cross-last-l" data-step="cross-last-l">
     <div class="step-head">
       <span class="no">06</span>
       <h3>Last-layer cross — the L</h3>
@@ -181,7 +198,7 @@
       <div class="alg-head"><b>L</b><button class="copy" data-copy="F U R U' R' F'" type="button" aria-label="Copy L">copy</button></div>
       <code>F U R U' R' F'</code><span class="note">Two adjacent edges flipped. Same length as the bar, different order — the commonest mix-up.</span></div></div>
     <ul class="tips"><li>No yellow edges at all? Run the bar alg once: it always creates the bar or the L.</li></ul>
-  </article><article class="step" id="face-sune" data-step="face-sune">
+  </article></section><section class="card stepcard"><article class="step" id="face-sune" data-step="face-sune">
     <div class="step-head">
       <span class="no">07</span>
       <h3>Yellow face — Sune</h3>
@@ -194,7 +211,7 @@
       <div class="alg-head"><b>Sune</b><button class="copy" data-copy="R U R' U R U2 R'" type="button" aria-label="Copy Sune">copy</button></div>
       <code>R U R' U R U2 R'</code><span class="note">Order 6: six runs return the cube to where it started.</span></div></div>
     <ul class="tips"><li>Two corners oriented and diagonal? That is a double-Sune case — run Sune, look again, run it once more.</li></ul>
-  </article><article class="step" id="face-antisune" data-step="face-antisune">
+  </article></section><section class="card stepcard"><article class="step" id="face-antisune" data-step="face-antisune">
     <div class="step-head">
       <span class="no">08</span>
       <h3>Yellow face — Antisune</h3>
@@ -207,7 +224,7 @@
       <div class="alg-head"><b>Antisune</b><button class="copy" data-copy="R U2 R' U' R U' R'" type="button" aria-label="Copy Antisune">copy</button></div>
       <code>R U2 R' U' R U' R'</code><span class="note">If Sune made the case worse, you held the wrong corner: rotate the top and try again.</span></div></div>
     <ul class="tips"><li>Every one of the seven corner cases is Sune or Antisune applied at most twice. Nothing else is needed.</li></ul>
-  </article><article class="step" id="perm-corners" data-step="perm-corners">
+  </article></section><section class="card stepcard"><article class="step" id="perm-corners" data-step="perm-corners">
     <div class="step-head">
       <span class="no">09</span>
       <h3>Corner permutation</h3>
@@ -222,7 +239,7 @@
       <div class="alg-head"><b>Ab</b><button class="copy" data-copy="R2 B2 R F R' B2 R F' R" type="button" aria-label="Copy Ab">copy</button></div>
       <code>R2 B2 R F R' B2 R F' R</code><span class="note">The inverse cycle — try Aa first, then the other if the corners go the wrong way.</span></div></div>
     <ul class="tips"><li>In the beginner method this step is often called 'headlights': two matching stickers facing you.</li></ul>
-  </article><article class="step" id="perm-edges" data-step="perm-edges">
+  </article></section><section class="card stepcard"><article class="step" id="perm-edges" data-step="perm-edges">
     <div class="step-head">
       <span class="no">10</span>
       <h3>Edge permutation</h3>
@@ -251,7 +268,7 @@
     <p class="blurb">The white cross and the white corners are solved by looking, not reciting. Everything after them is one of the nine sequences on this page.</p>
   </section>
 
-  <footer>Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.</footer>
+  <footer>Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.<br><a class="back back-foot" href="/">&larr; back to the portfolio</a></footer>
   <div class="status" id="status">copied</div>
 </div>
 <script>
