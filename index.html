@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0b1431">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  @font-face{font-family:"Instrument Serif";src:url(fonts/ins-r.woff2) format("woff2");font-weight:400;font-display:swap}
-  @font-face{font-family:"Instrument Serif";src:url(fonts/ins-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-  @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap;
+  @font-face{font-family:"Instrument Serif";src:url(assets/ins-r.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Instrument Serif";src:url(assets/ins-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:Inter;src:url(assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap;
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-  @font-face{font-family:InterSym;src:url(fonts/inter-symbols.woff2) format("woff2");font-weight:100 700;font-display:swap}
+  @font-face{font-family:InterSym;src:url(assets/inter-symbols.woff2) format("woff2");font-weight:100 700;font-display:swap}
 
   :root{
     --bg:#0b1431; --ink:#f6eedb; --text:#e3dccb; --mute:#bdb6a4;
@@ -28,6 +28,7 @@
   a{color:inherit}
   b{font-weight:600;color:var(--ink)}
   .wrap{max-width:66rem;margin:0 auto;padding:0 var(--pad)}
+  .sky-note{margin:1.1rem 0 0;font:500 .82rem/1.65 var(--mono);letter-spacing:.01em;color:#c9c1ad;max-width:52ch}
 </style>
 <style>
 
@@ -177,6 +178,7 @@
   .box.bad{border:1.5px solid rgba(255,90,61,.85)}
   .box.bad i{background:rgba(190,48,28,.9);color:#fff6ec;left:-1.5px;letter-spacing:.02em}
   @media (prefers-reduced-motion:reduce){.box{opacity:1!important}}
+  .sky-note{margin:1.1rem 0 0;font:500 .82rem/1.65 var(--mono);letter-spacing:.01em;color:#c9c1ad;max-width:52ch}
 </style>
 <style>
   /* ---------- resume sections: fixed label column, one rhythm ---------- */
@@ -348,6 +350,7 @@
   .edu-head{align-items:baseline}
   .edu-when{margin-left:auto;white-space:nowrap}
   .edu-org{flex:1 0 100%;margin-top:.15rem}
+  .sky-note{margin:1.1rem 0 0;font:500 .82rem/1.65 var(--mono);letter-spacing:.01em;color:#c9c1ad;max-width:52ch}
 </style>
 </head>
 <body id="top">
@@ -358,11 +361,10 @@
 
   <div class="mast">
     <div>
-      <p class="lab lab-mast"><span class="meta-line">Pune · AI/ML engineer · 2 yrs · <b id="clock" style="font:inherit;color:#eec06a">--:--</b> IST</span></p>
+      <p class="lab lab-mast"><span class="meta-line">Pune · from Janakpur, Nepal · 2 yrs · <b id="clock" style="font:inherit;color:#eec06a">--:--</b> IST</span></p>
       <h1>Roshan Kumar Yadav</h1>
-      <p class="role"><span class="u">AI/ML engineer</span> <span class="u">computer vision</span> <span class="u">on&#8209;premise</span> <span class="u">Pune</span></p>
       <nav class="menu" aria-label="Sections">
-        <a href="#experience">Experience</a><a href="#projects">Work</a><a href="#research">Research</a><a href="#skills">Tools</a>
+        <a href="#experience">Experience</a><a href="#projects">Work</a><a href="#research">Research</a><a href="#skills">Skills</a>
         <a href="#pages">Pages</a>
       </nav>
       <p class="lede">I build vision systems that run on the factory floor, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
@@ -389,7 +391,7 @@
         <div class="company">
           <div class="co-head">
             <h3>KSMS Technologies Solutions</h3>
-            <span class="org"><img class="brand brand--co" src="brands/bharatforge.webp" alt="Bharat Forge" width="490" height="137">Client — <a href="https://www.bharatforge.com/" target="_blank" rel="noopener">Bharat Forge Ltd.</a> · Pune</span>
+            <span class="org"><img class="brand brand--co" src="brands/bharatforge.webp" alt="Bharat Forge" width="490" height="137">for <a href="https://www.bharatforge.com/" target="_blank" rel="noopener">Bharat Forge Ltd.</a>, Pune</span>
           </div>
           <ol class="roles">
             <li>
@@ -462,7 +464,7 @@
         </div>
         <div class="paper">
           <a href="https://patents.google.com/?q=202421096386" target="_blank" rel="noopener"><i>Patent published — 202421096386 A</i></a>
-          <span>Two of the papers are public-health ML, one is vision. Said plainly, not rounded up.</span>
+          <span>Two public-health ML papers, one vision paper.</span>
         </div>
         <hr class="rule-soft">
         <p class="sub-lab">Education</p>
@@ -492,7 +494,8 @@
           <div class="chipgroup"><p class="sub-lab">Serving</p><p class="chipset"><span>PyTorch</span><span>TensorRT</span><span>Ollama</span><span>llama.cpp</span><span>FastAPI</span><span>Docker</span><span>Redis</span><span>k3s</span></p></div>
           <div class="chipgroup"><p class="sub-lab">Data</p><p class="chipset"><span>PostgreSQL</span><span>PgVector</span><span>TimescaleDB</span><span>Spark</span><span>NiFi</span><span>Iceberg</span><span>MinIO</span><span>Azure AD</span></p></div>
           <div class="chipgroup"><p class="sub-lab">Edge</p><p class="chipset"><span>Jetson</span><span>Raspberry Pi 4</span><span>Whisper</span><span>on-device inference</span></p></div>
-          <div class="chipgroup"><p class="sub-lab">Languages</p><p class="chipset"><span>Python 5★</span><span>SQL 5★</span><span>C 5★</span><span>English</span><span>Hindi</span><span>Nepali</span><span>German (elementary)</span></p></div>
+          <div class="chipgroup"><p class="sub-lab">Code</p><p class="chipset"><span>Python</span><span>SQL</span><span>C</span></p></div>
+          <div class="chipgroup"><p class="sub-lab">Spoken</p><p class="chipset"><span>Nepali</span><span>Hindi</span><span>English</span><span>German (elementary)</span></p></div>
         </div>
       </div>
     </div>
@@ -588,3 +591,5 @@
 </script>
 </body>
 </html>
+        <p class="sky-note">The sky behind this page is Janakpur at night, drawn in code — the temple, the stupa, the pagodas and Everest on the horizon.</p>
+      

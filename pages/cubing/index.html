@@ -23,13 +23,14 @@
     border:1px solid rgba(238,192,106,.45);border-radius:999px;padding:.4rem .7rem;
     font:600 .72rem/1 var(--mono);letter-spacing:.06em}
   .resume:hover{background:rgba(238,192,106,.14)}
+  @media (min-width:761px){.idx{display:grid;grid-template-columns:repeat(10,1fr);gap:.35rem}}
   .idx{display:flex;gap:.32rem;flex-wrap:wrap;margin:-.4rem 0 1.1rem;padding:.5rem .6rem;
     border:1px solid rgba(215,226,255,.14);border-radius:12px;background:rgba(7,13,32,.72)}
   .idx a{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;
     border-radius:8px;border:1px solid rgba(215,226,255,.18);color:var(--body);text-decoration:none;
     font:600 .72rem/1 var(--mono)}
   .idx a:hover{border-color:rgba(238,192,106,.6);color:var(--ink)}
-  .idx a.done{background:rgba(127,216,164,.16);border-color:rgba(127,216,164,.6);color:#d9fbe7}
+  .idx a.done{background:rgba(238,192,106,.18);border-color:rgba(238,192,106,.62);color:#ffe7bb}
   .kicker{font:600 .72rem/1 Inter,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
     display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   .kicker .sep{opacity:.45}
@@ -93,6 +94,14 @@
   .pro li b{display:block;color:var(--ink);font-weight:600}
   .pro li{color:var(--mute);font-size:.9rem}
   footer{margin-top:2rem;color:var(--mute);font-size:.85rem}
+  .footcard{display:flex;align-items:center;gap:.9rem 1.1rem;flex-wrap:wrap;
+    padding:1.05rem clamp(1rem,2.6vw,1.5rem) 1.1rem}
+  .footcard .back-foot{margin:0;color:var(--ink);text-decoration:none;
+    background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);
+    border-radius:999px;padding:.5rem .85rem;font:600 .78rem/1 var(--mono);min-height:44px;
+    display:inline-flex;align-items:center}
+  .footcard .footnote{flex:1 1 20rem;margin:0;font-size:.8rem;line-height:1.6}
+  .footcard .reset{order:3;margin-left:auto;min-height:44px}
   .back-foot{display:inline-flex;align-items:center;margin-top:.9rem;min-height:34px;padding:.45rem .8rem}
   .back-foot{color:var(--ink);text-decoration:none;background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);border-radius:999px;letter-spacing:.06em;font-size:.8rem}
   /* ---- bursts: the three parts of the method ---- */
@@ -111,7 +120,8 @@
     line-height:.86;color:rgba(238,192,106,.62);letter-spacing:.02em;display:flex;
     flex-direction:column;gap:.15rem;padding-right:1.1rem;border-right:1px solid rgba(238,192,106,.3)}
   .burst-fig span{font:600 .58rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
-    color:rgba(238,192,106,.55)}
+    color:rgba(238,192,106,.55);white-space:nowrap}
+  .burst-fig{white-space:nowrap}
   .burst-body h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;
     font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.05;margin:0;color:var(--ink)}
   .burst-body .blurb{margin:.4rem 0 0;color:var(--mute);font-size:.95rem;line-height:1.55;max-width:56ch}
@@ -199,7 +209,8 @@
     .legend{display:none;font-size:.86rem}
     /* sticky progress sits at page level now, so it stays while you scroll */
     .bar{position:sticky;top:0;margin:0 0 .5rem;border-radius:0;border-left:0;border-right:0;
-      padding:.32rem 1rem;gap:.5rem;min-height:52px;background:rgba(6,11,28,.97);flex-wrap:nowrap}
+      padding:.32rem 1rem;gap:.5rem;min-height:52px;flex-wrap:nowrap;
+      background:rgba(8,14,40,.97);box-shadow:0 10px 18px -10px rgba(0,0,0,.75);z-index:20}
     .bar .resume{flex:0 0 auto;white-space:nowrap}
     .bar .count{font-size:.72rem}
     .bar .track{min-width:70px}
@@ -208,8 +219,8 @@
     .reset{padding:.6rem .8rem}
     .idx{display:flex;gap:.28rem;overflow-x:auto;padding:.45rem 1rem;margin:0 0 .5rem;
       border-radius:0;border-left:0;border-right:0;-webkit-overflow-scrolling:touch}
-    .idx{flex-wrap:nowrap}
-    .idx a{min-width:34px;min-height:40px;flex:0 0 auto}
+    .idx{flex-wrap:nowrap;display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;overflow:visible}
+    .idx a{min-width:0;min-height:40px}
     /* inner cards drop their chrome on a phone: no box-in-box shimmer */
     .step-head.card-in,.step-body .pics.card-in{background:none;border:0;box-shadow:none;padding:0}
     .step-head.card-in{padding:.1rem 0 .2rem;margin-bottom:.55rem}
@@ -277,7 +288,7 @@
   <p class="kicker"><a class="back" href="/">&larr; Roshan Kumar Yadav</a> <span class="sep">/</span> Pages · speedcubing</p>
   <h1>From scrambled to solved</h1>
   <p class="lede long">Ten steps in the order that actually works — white cross, white corners, middle edges, then the last layer in two looks. Below that, the nine extra cases that finish two looks — no 57-algorithm mountain, just what actually comes up. Every algorithm below is verified by a simulator and drawn from its own before-state — the picture is the case, not a redrawing of it.</p>
-  <p class="lede short">Ten steps, white cross first. Notation starts at step 3.</p>
+  <p class="lede short">Ten steps, white cross first. Notation is just below.</p>
 
   <p class="keys"><kbd>j</kbd><kbd>k</kbd> step · <kbd>x</kbd> mark learnt · <kbd>c</kbd> copy · <kbd>h</kbd> hide algs · <kbd>?</kbd> keys</p>
 
@@ -291,6 +302,12 @@
   </div>
 
   <nav class="idx" aria-label="steps"><a href="#cross" data-idx="cross" title="The white cross">01</a><a href="#corners1" data-idx="corners1" title="The four white corners">02</a><a href="#mid-right" data-idx="mid-right" title="Middle edge — insert to the right">03</a><a href="#mid-left" data-idx="mid-left" title="Middle edge — insert to the left">04</a><a href="#cross-last" data-idx="cross-last" title="Last-layer cross — the bar">05</a><a href="#cross-last-l" data-idx="cross-last-l" title="Last-layer cross — the L">06</a><a href="#face-sune" data-idx="face-sune" title="Yellow face — Sune">07</a><a href="#face-antisune" data-idx="face-antisune" title="Yellow face — Antisune">08</a><a href="#perm-corners" data-idx="perm-corners" title="Corner permutation">09</a><a href="#perm-edges" data-idx="perm-edges" title="Edge permutation">10</a></nav>
+
+  <section class="card">
+    <h2>Notation</h2>
+    <p class="blurb"><b>R</b> right, <b>L</b> left, <b>U</b> up, <b>D</b> down, <b>F</b> front, <b>B</b> back — clockwise facing that side. <b>&#39;</b> is the inverse, <b>2</b> is a half turn. Algorithms are written left to right, so <code>R U R'</code> means R, then U, then R prime.</p>
+    <p class="blurb">The white cross and the white corners are solved by looking, not reciting. Everything after them is one of the nine sequences on this page.</p>
+  </section>
 
   <div class="burst" data-part="1"><div class="burst-fig"><span>part</span>I</div><div class="burst-body"><h2>First layer</h2><p class="blurb">Two steps, both by eye. No formulas yet — this is the part that teaches you the cube.</p></div><div class="burst-meta"><span class="burst-n">2 steps</span><span class="burst-count" data-part="1">0 / 2</span></div></div><section class="card stepcard" data-part="1"><article class="step" id="cross" data-step="cross">
     <div class="step-head card-in">
@@ -408,10 +425,10 @@
     <div class="sethead">
       <h2>The other nine</h2>
       <span class="setcount" data-set="extra">0 / 9</span>
-      <p class="blurb">The steps above already cover the line, the L, Sune, antisune, Aa and Ua. These nine finish two looks: five more corner twists and the four remaining edge and corner swaps. Nothing else is needed to solve any cube.</p>
+      <p class="blurb">The steps cover the line, the L, Sune, antisune, Aa and Ua. These finish two looks: five more corner twists, then Ab and Ub — the mirrored halves of Aa and Ua, needed when a cycle runs the other way — plus H and Z for edges that are in place but swapped.</p>
     </div>
-    <div class="grid"><article class="cc" id="extra-oll-21" data-kind="EXTRA" data-group="OCLL"
-      data-text="OLL 21 (R U R' U) (R U' R' U) (R U2 R') OCLL" data-algtext="(R U R' U) (R U' R' U) (R U2 R')">
+    <div class="grid"><article class="cc" id="extra-oll-21" data-kind="EXTRA" data-group="corner twist"
+      data-text="OLL 21 (R U R' U) (R U' R' U) (R U2 R') corner twist" data-algtext="(R U R' U) (R U' R' U) (R U2 R')">
       <div class="cc-head"><span class="cc-name">OLL 21</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-oll-21"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -419,9 +436,9 @@
         <code>(R U R' U) (R U' R' U) (R U2 R')</code>
         <button class="copy" data-copy="(R U R' U) (R U' R' U) (R U2 R')" type="button" aria-label="Copy OLL 21">copy</button>
       </div>
-      <span class="cc-group">OCLL</span>
-    </article><article class="cc" id="extra-oll-22" data-kind="EXTRA" data-group="OCLL"
-      data-text="OLL 22 R U2 (R2' U') (R2 U') (R2' U') U' R OCLL" data-algtext="R U2 (R2' U') (R2 U') (R2' U') U' R">
+      <span class="cc-group">corner twist</span>
+    </article><article class="cc" id="extra-oll-22" data-kind="EXTRA" data-group="corner twist"
+      data-text="OLL 22 R U2 (R2' U') (R2 U') (R2' U') U' R corner twist" data-algtext="R U2 (R2' U') (R2 U') (R2' U') U' R">
       <div class="cc-head"><span class="cc-name">OLL 22</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-oll-22"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -429,9 +446,9 @@
         <code>R U2 (R2' U') (R2 U') (R2' U') U' R</code>
         <button class="copy" data-copy="R U2 (R2' U') (R2 U') (R2' U') U' R" type="button" aria-label="Copy OLL 22">copy</button>
       </div>
-      <span class="cc-group">OCLL</span>
-    </article><article class="cc" id="extra-oll-23" data-kind="EXTRA" data-group="OCLL"
-      data-text="OLL 23 R2 D (R' U2 R) D' (R' U2 R') OCLL" data-algtext="R2 D (R' U2 R) D' (R' U2 R')">
+      <span class="cc-group">corner twist</span>
+    </article><article class="cc" id="extra-oll-23" data-kind="EXTRA" data-group="corner twist"
+      data-text="OLL 23 R2 D (R' U2 R) D' (R' U2 R') corner twist" data-algtext="R2 D (R' U2 R) D' (R' U2 R')">
       <div class="cc-head"><span class="cc-name">OLL 23</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-oll-23"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -439,9 +456,9 @@
         <code>R2 D (R' U2 R) D' (R' U2 R')</code>
         <button class="copy" data-copy="R2 D (R' U2 R) D' (R' U2 R')" type="button" aria-label="Copy OLL 23">copy</button>
       </div>
-      <span class="cc-group">OCLL</span>
-    </article><article class="cc" id="extra-oll-24" data-kind="EXTRA" data-group="OCLL"
-      data-text="OLL 24 (r U R' U') (r' F R F') OCLL" data-algtext="(r U R' U') (r' F R F')">
+      <span class="cc-group">corner twist</span>
+    </article><article class="cc" id="extra-oll-24" data-kind="EXTRA" data-group="corner twist"
+      data-text="OLL 24 (r U R' U') (r' F R F') corner twist" data-algtext="(r U R' U') (r' F R F')">
       <div class="cc-head"><span class="cc-name">OLL 24</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-oll-24"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -449,9 +466,9 @@
         <code>(r U R' U') (r' F R F')</code>
         <button class="copy" data-copy="(r U R' U') (r' F R F')" type="button" aria-label="Copy OLL 24">copy</button>
       </div>
-      <span class="cc-group">OCLL</span>
-    </article><article class="cc" id="extra-oll-25" data-kind="EXTRA" data-group="OCLL"
-      data-text="OLL 25 y (F' r U R') (U' r' F R) OCLL" data-algtext="y (F' r U R') (U' r' F R)">
+      <span class="cc-group">corner twist</span>
+    </article><article class="cc" id="extra-oll-25" data-kind="EXTRA" data-group="corner twist"
+      data-text="OLL 25 y (F' r U R') (U' r' F R) corner twist" data-algtext="y (F' r U R') (U' r' F R)">
       <div class="cc-head"><span class="cc-name">OLL 25</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-oll-25"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -459,9 +476,9 @@
         <code>y (F' r U R') (U' r' F R)</code>
         <button class="copy" data-copy="y (F' r U R') (U' r' F R)" type="button" aria-label="Copy OLL 25">copy</button>
       </div>
-      <span class="cc-group">OCLL</span>
-    </article><article class="cc" id="extra-ab" data-kind="EXTRA" data-group="Adj Swap"
-      data-text="Ab x R2 D2 (R U R') D2 (R U' R) x' Adj Swap" data-algtext="x R2 D2 (R U R') D2 (R U' R) x'">
+      <span class="cc-group">corner twist</span>
+    </article><article class="cc" id="extra-ab" data-kind="EXTRA" data-group="corner cycle"
+      data-text="Ab x R2 D2 (R U R') D2 (R U' R) x' corner cycle" data-algtext="x R2 D2 (R U R') D2 (R U' R) x'">
       <div class="cc-head"><span class="cc-name">Ab</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-ab"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -469,9 +486,9 @@
         <code>x R2 D2 (R U R') D2 (R U' R) x'</code>
         <button class="copy" data-copy="x R2 D2 (R U R') D2 (R U' R) x'" type="button" aria-label="Copy Ab">copy</button>
       </div>
-      <span class="cc-group">Adj Swap</span>
-    </article><article class="cc" id="extra-h" data-kind="EXTRA" data-group="EPLL"
-      data-text="H (M2 U' M2) U2 (M2 U' M2) EPLL" data-algtext="(M2 U' M2) U2 (M2 U' M2)">
+      <span class="cc-group">corner cycle</span>
+    </article><article class="cc" id="extra-h" data-kind="EXTRA" data-group="edge swap"
+      data-text="H (M2 U' M2) U2 (M2 U' M2) edge swap" data-algtext="(M2 U' M2) U2 (M2 U' M2)">
       <div class="cc-head"><span class="cc-name">H</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-h"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -479,9 +496,9 @@
         <code>(M2 U' M2) U2 (M2 U' M2)</code>
         <button class="copy" data-copy="(M2 U' M2) U2 (M2 U' M2)" type="button" aria-label="Copy H">copy</button>
       </div>
-      <span class="cc-group">EPLL</span>
-    </article><article class="cc" id="extra-ub" data-kind="EXTRA" data-group="EPLL"
-      data-text="Ub y2 (M2 U' M) U2 (M' U' M2) EPLL" data-algtext="y2 (M2 U' M) U2 (M' U' M2)">
+      <span class="cc-group">edge swap</span>
+    </article><article class="cc" id="extra-ub" data-kind="EXTRA" data-group="edge cycle"
+      data-text="Ub y2 (M2 U' M) U2 (M' U' M2) edge cycle" data-algtext="y2 (M2 U' M) U2 (M' U' M2)">
       <div class="cc-head"><span class="cc-name">Ub</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-ub"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -489,9 +506,9 @@
         <code>y2 (M2 U' M) U2 (M' U' M2)</code>
         <button class="copy" data-copy="y2 (M2 U' M) U2 (M' U' M2)" type="button" aria-label="Copy Ub">copy</button>
       </div>
-      <span class="cc-group">EPLL</span>
-    </article><article class="cc" id="extra-z" data-kind="EXTRA" data-group="EPLL"
-      data-text="Z (M2 U) (M2 U) (M' U2) M2 (U2 M') EPLL" data-algtext="(M2 U) (M2 U) (M' U2) M2 (U2 M')">
+      <span class="cc-group">edge cycle</span>
+    </article><article class="cc" id="extra-z" data-kind="EXTRA" data-group="edge swap"
+      data-text="Z (M2 U) (M2 U) (M' U2) M2 (U2 M') edge swap" data-algtext="(M2 U) (M2 U) (M' U2) M2 (U2 M')">
       <div class="cc-head"><span class="cc-name">Z</span>
         <label class="learnt"><input type="checkbox" data-learn="extra-z"><span>learnt</span></label></div>
       <div class="cc-pic"><svg viewBox="0 0 132 132" width="132" height="132" role="img"><rect x="26.4" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="26.4" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="52.8" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="79.2" width="26.4" height="26.4" fill="#ffd23b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="2.0" width="26.4" height="22.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="2.0" width="26.4" height="22.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="26.4" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="52.8" y="103.6" width="26.4" height="22.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="79.2" y="103.6" width="26.4" height="22.4" fill="#3f63c8" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="26.4" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="52.8" width="22.4" height="26.4" fill="#37a86b" stroke="#0b1430" stroke-width="1"/><rect x="2.0" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="26.4" width="22.4" height="26.4" fill="#f0913a" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="52.8" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/><rect x="103.6" y="79.2" width="22.4" height="26.4" fill="#e2503f" stroke="#0b1430" stroke-width="1"/></svg></div>
@@ -499,7 +516,7 @@
         <code>(M2 U) (M2 U) (M' U2) M2 (U2 M')</code>
         <button class="copy" data-copy="(M2 U) (M2 U) (M' U2) M2 (U2 M')" type="button" aria-label="Copy Z">copy</button>
       </div>
-      <span class="cc-group">EPLL</span>
+      <span class="cc-group">edge swap</span>
     </article></div>
   </section>
 
@@ -509,13 +526,13 @@
     <ol class="pro"><li><b>Plan the cross in inspection</b>Fifteen seconds of inspection is free. Track four edges and their solution before the timer starts; a cross found in 3 moves beats one found in 7.</li><li><b>Solve F2L as pairs, not steps</b>Instead of corner-then-edge, pair them in the top layer and insert once. Roughly 41 cases exist; almost all are solved by watching where the pair can hide.</li><li><b>Look ahead, never stop</b>The gap between 60s and 30s is not new algorithms — it is turning slowly enough to see the next pair while finishing the current one.</li><li><b>Two-look OLL and PLL, then fill in</b>You already have the nine last-layer algorithms. A full OLL is 57 cases and full PLL is 21; learn them in frequency order, not alphabetical order.</li><li><b>Fingertricks and the right cube</b>Index-finger U, ring-finger D, no wrist turns. A cube that corner-cuts takes a second off a solve without any new knowledge.</li></ol>
   </section>
 
-  <section class="card">
-    <h2>Notation</h2>
-    <p class="blurb"><b>R</b> right, <b>L</b> left, <b>U</b> up, <b>D</b> down, <b>F</b> front, <b>B</b> back — clockwise facing that side. <b>&#39;</b> is the inverse, <b>2</b> is a half turn. Algorithms are written left to right, so <code>R U R'</code> means R, then U, then R prime.</p>
-    <p class="blurb">The white cross and the white corners are solved by looking, not reciting. Everything after them is one of the nine sequences on this page.</p>
-  </section>
 
-  <footer><button class="reset" id="reset" type="button">clear my progress</button><br>Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.<br><a class="back back-foot" href="/">&larr; back to the portfolio</a></footer>
+
+  <footer class="card footcard">
+    <a class="back back-foot" href="/">&larr; back to the portfolio</a>
+    <p class="footnote">Built from a cubie-model simulator: each step is checked for the layers it must leave intact before the page is written. Progress is stored in this browser only.</p>
+    <button class="reset" id="reset" type="button">clear my progress</button>
+  </footer>
   <div class="status" id="status">copied</div>
 </div>
 <script>
