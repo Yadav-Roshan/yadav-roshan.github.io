@@ -420,6 +420,78 @@ window.CrayonDim = function (g, w, h, left, right) {
     g.closePath();
   }
 
+  // ---------- cinema night: the town gets a picture house ----------
+  function circlePts(cx, cy, r, n, amp) {
+    var pts = [];
+    for (var i = 0; i <= n; i++) {
+      var a = i / n * 6.283;
+      pts.push([cx + Math.cos(a) * r + jit(amp || 0.9), cy + Math.sin(a) * r + jit(amp || 0.9)]);
+    }
+    return pts;
+  }
+
+  function cinemaHall(g, x, baseY, w, h, U) {
+    var left = x - w / 2, top = baseY - h;
+    // body, drawn as a wobbly filled polygon so the edge is a crayon edge
+    poly(g, [[left + jit(1), baseY], [left + jit(1), top + h * 0.30],
+             [x + jit(1), top], [left + w + jit(1), top + h * 0.30],
+             [left + w + jit(1), baseY]], C.plum, 3, 1);
+    // marquee: a fat cream band with a hand-drawn edge
+    var my = top + h * 0.34, mh = h * 0.17;
+    poly(g, [[left + w * 0.06, my], [left + w * 0.94, my],
+             [left + w * 0.94, my + mh], [left + w * 0.06, my + mh]], C.cream, 2.5, 0.94);
+    // bulbs: short crayon dabs, unevenly spaced like a child's dots
+    var n = Math.max(5, Math.round(w / (6 * U)));
+    for (var i = 0; i < n; i++) {
+      var bx = left + w * 0.10 + (i / (n - 1)) * w * 0.80 + jit(1.2);
+      g.fillStyle = rgb(C.yellow, 0.6 + Math.random() * 0.35);
+      g.fillRect(bx, my - 2.8 * U, (1.5 + Math.random() * 0.8) * U, (1.5 + Math.random() * 0.8) * U);
+      g.fillRect(bx + jit(0.8), my + mh + 0.7 * U, (1.4 + Math.random() * 0.8) * U, (1.4 + Math.random() * 0.8) * U);
+    }
+    // door and two warm windows
+    g.fillStyle = rgb(C.night, 0.95);
+    g.fillRect(x - w * 0.13, baseY - h * 0.22, w * 0.26, h * 0.22);
+    g.fillStyle = rgb(C.orange, 0.5);
+    g.fillRect(left + w * 0.16 + jit(0.8), baseY - h * 0.20, w * 0.12, h * 0.10);
+    g.fillRect(left + w * 0.72 + jit(0.8), baseY - h * 0.20, w * 0.12, h * 0.10);
+    // projector beam: dashed haze, no clean cone
+    var px = x + w * 0.30, py = top + h * 0.16;
+    for (var k = 0; k < 26; k++) {
+      var t = k / 25;
+      var ex = px + (12 + t * 150) * U + jit(3), ey = py - (4 + t * 74) * U + jit(3);
+      line(g, [[px + jit(1), py + jit(1)], [ex, ey]], [255, 246, 214], 2 + Math.random(), 0.16 * (1 - t) + 0.02);
+    }
+  }
+
+  function reel(g, cx, cy, r, U) {
+    line(g, circlePts(cx, cy, r, 26, 1.1), C.cream, 2.6, 0.6);
+    line(g, circlePts(cx, cy, r * 1.02, 22, 1.3), C.cream, 1.4, 0.28);
+    line(g, circlePts(cx, cy, r * 0.30, 14, 0.8), C.cream, 2.2, 0.55);
+    for (var i = 0; i < 5; i++) {
+      var a = i / 5 * 6.283 - 0.4;
+      line(g, circlePts(cx + Math.cos(a) * r * 0.62, cy + Math.sin(a) * r * 0.62, r * 0.19, 10, 0.7), C.cream, 1.8, 0.42);
+    }
+  }
+
+  function filmStrip(g, y, h, U) {
+    var top = [], bot = [];
+    for (var x = -4; x <= W + 8; x += 7) { top.push([x, y + jit(1.6)]); bot.push([x, y + h + jit(1.4)]); }
+    g.beginPath();
+    g.moveTo(0, H); top.forEach(function (p) { g.lineTo(p[0], p[1]); });
+    bot.forEach(function (p) { g.lineTo(p[0], p[1]); });
+    g.lineTo(W, H); g.closePath();
+    g.fillStyle = rgb(C.night, 0.75); g.fill();
+    line(g, top, C.cream, 1.8, 0.22);
+    line(g, bot, C.cream, 1.8, 0.20);
+    var step = 6.4 * U;
+    for (var sx = step; sx < W; sx += step + jit(0.7)) {
+      var a = 0.10 + Math.random() * 0.12;
+      g.fillStyle = rgb(C.cream, a);
+      g.fillRect(sx, y + h * 0.20 + jit(0.9), step * 0.30, h * 0.24);
+      g.fillRect(sx + jit(0.9), y + h * 0.56 + jit(0.9), step * 0.30, h * 0.24);
+    }
+  }
+
   window.CrayonPaint = function (canvas, w, h, portrait, opts) {
     W = w; H = h;
     opts = opts || {};
@@ -499,7 +571,11 @@ window.CrayonDim = function (g, w, h, left, right) {
     } else {
       janakiTemple(g, W * 0.115, groundY, W * 0.17, H * 0.15, U);
       pagoda(g, W * 0.285, groundY, W * 0.105, H * 0.16, U, 4);
-      pagoda(g, W * 0.60, groundY, W * 0.085, H * 0.125, U, 3);   // Patan-style triple roof
+      if (opts.scene === 'cinema') {
+        cinemaHall(g, W * 0.60, groundY, W * 0.20, H * 0.20, U);
+      } else {
+        pagoda(g, W * 0.60, groundY, W * 0.085, H * 0.125, U, 3);   // Patan-style triple roof
+      }
       stupa(g, W * 0.885, groundY, W * 0.15, H * 0.19, U);
       tower(g, W * 0.965, groundY, W * 0.026, H * 0.21, U);
     }
@@ -514,6 +590,13 @@ window.CrayonDim = function (g, w, h, left, right) {
       const baseY = groundY + Math.random() * 3;
       house(g, x, baseY, w, hh, Math.random() < 0.5 ? C.plum : C.navy);
       objs.houses.push({ x: x - 2, y: baseY - hh - 10, w: w + 4, h: hh + 10 });
+    }
+
+    // 6c. a film strip runs along the very bottom, and two reels hang in the sky
+    if (opts.scene === 'cinema') {
+      reel(g, W * 0.455, H * 0.085, 9 * U, U);
+      reel(g, W * 0.392, H * 0.155, 6.4 * U, U);
+      filmStrip(g, H - Math.max(9, H * 0.030), Math.max(9, H * 0.030), U);
     }
 
     // 6b. grass tufts so the ground is not a flat field
