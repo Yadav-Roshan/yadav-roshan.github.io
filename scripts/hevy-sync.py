@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_IN_REPO = ROOT / "data" / "hevy" / "workout_data.csv"
 USER = "yadavroshan"
 PROFILE_URL = f"https://api.hevyapp.com/public_user_profile/{USER}"
-HEADERS = {"x-api-key": os.environ.get("HEVY_PUBLIC_KEY", "shelobs_hevy_web"),
+HEADERS = {"x-api-key": os.environ.get("HEVY_PUBLIC_KEY") or "shelobs_hevy_web",
            "Hevy-Platform": "web", "User-Agent": "Mozilla/5.0"}
 DATE_FMT = "%d %b %Y, %H:%M"
 
