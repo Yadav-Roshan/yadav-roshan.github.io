@@ -36,6 +36,9 @@ PROFILE_URL = f"https://api.hevyapp.com/public_user_profile/{USER}"
 HEADERS = {"x-api-key": os.environ.get("HEVY_PUBLIC_KEY") or "shelobs_hevy_web",
            "Hevy-Platform": "web", "User-Agent": "Mozilla/5.0"}
 DATE_FMT = "%d %b %Y, %H:%M"
+# every timestamp is rendered in IST, so a run on GitHub (UTC) produces the same
+# bytes as a run on this laptop — otherwise every run looks like a change
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 # sets with neither a load nor reps are warm-ups / cardio / stretching
 def is_working(weight, reps):
@@ -73,6 +76,9 @@ def csv_sessions(rows: list[dict]) -> list[dict]:
         when = parse_dt(start)
         if not when:
             continue
+        # the export writes wall-clock IST with no offset; tag it so it can be
+        # compared with the epoch timestamps from the public profile
+        when = when.replace(tzinfo=IST)
         s = by_start.setdefault(start, {
             "date": when.date().isoformat(),
             "when": when,
@@ -96,6 +102,7 @@ def csv_sessions(rows: list[dict]) -> list[dict]:
             s["volume"] += w * rp
     for s in by_start.values():
         end = parse_dt(next((r["end_time"] for r in rows if r.get("start_time") == s["start"]), ""))
+        end = end.replace(tzinfo=IST) if end else None
         if end and end > s["when"]:
             s["seconds"] = int((end - s["when"]).total_seconds())
     return sorted(by_start.values(), key=lambda s: s["when"])
@@ -140,8 +147,8 @@ def barbell_bests(rows: list[dict], min_sets: int = 8) -> list[dict]:
 def live_session(lw: dict) -> dict | None:
     if not lw:
         return None
-    when = dt.datetime.fromtimestamp(lw.get("end_time") or lw.get("start_time") or 0)
-    started = dt.datetime.fromtimestamp(lw.get("start_time") or lw.get("end_time") or 0)
+    when = dt.datetime.fromtimestamp(lw.get("end_time") or lw.get("start_time") or 0, IST)
+    started = dt.datetime.fromtimestamp(lw.get("start_time") or lw.get("end_time") or 0, IST)
     exercises, working = 0, 0
     for ex in lw.get("exercises") or []:
         exercises += 1
@@ -200,7 +207,7 @@ def build(profile: dict, csv_rows: list[dict] | None) -> dict:
     split = [{"name": k, "count": v} for k, v in names.most_common(6) if k]
 
     return {
-        "generated": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "generated": dt.datetime.now(IST).isoformat(timespec="seconds"),
         "username": profile.get("username") or USER,
         "profile_url": f"https://hevy.com/user/{profile.get('username') or USER}",
         "workouts": total_sessions,
@@ -343,7 +350,7 @@ def write_blocks(path: Path, data: dict) -> list[str]:
             continue
         src = pat.sub(lambda m: m.group(1) + fn(data) + m.group(3), src, count=1)
         touched.append(name)
-    path.write_text(src, encoding="utf-8")
+    path.write_text(src, encoding="utf-8", newline="\n")
     return touched
 
 
@@ -375,7 +382,7 @@ def main() -> int:
                 data["generated"] = old.get("generated", data["generated"])
         except (ValueError, TypeError):
             pass
-    target.write_text(json.dumps(data, indent=1, default=str), encoding="utf-8")
+    target.write_text(json.dumps(data, indent=1, default=str), encoding="utf-8", newline="\n")
 
     print(f"workouts {data['workouts']} · hours {data['hours']} · median {data['median_minutes']} min · "
           f"last7 {data['last7']} · weeks {len(data['weeks'])} (streak {data['week_streak']})")

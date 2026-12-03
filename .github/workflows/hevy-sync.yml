@@ -1,10 +1,13 @@
 name: hevy-sync
 
 # Refreshes the training log on the site from Hevy, in the cloud.
-# 02:30 UTC is 08:00 IST; GitHub can delay scheduled runs by 5-30 minutes.
+# Twice a day, at the start of each work window: 08:00 and 14:00 IST.
+# 02:30 UTC = 08:00 IST, 08:30 UTC = 14:00 IST. GitHub can delay a scheduled
+# run by 5-30 minutes; nothing here is time-critical.
 on:
   schedule:
-    - cron: "30 2 * * 1"
+    - cron: "30 2 * * *"
+    - cron: "30 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,8 +40,8 @@ jobs:
           git config user.email "hevy-sync@users.noreply.github.com"
           git add index.html pages/training/index.html pages/training/data.json
           if git diff --staged --quiet; then
-            echo "No change this week; nothing to commit."
+            echo "Nothing moved since the last run; nothing to commit."
             exit 0
           fi
-          git commit -m "Training log: weekly refresh from Hevy"
+          git commit -m "Training log: refresh from Hevy"
           git push

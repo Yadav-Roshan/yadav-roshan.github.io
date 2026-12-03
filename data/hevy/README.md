@@ -4,9 +4,10 @@
 **Profile → Settings → Export & Import Data → Export Workouts**. It exists in the
 repo because the weekly sync runs on GitHub, which cannot reach this laptop.
 
-The workflow `.github/workflows/hevy-sync.yml` reads this file for the history
-(session counts, hours, barbell bests, the recent-session list) and reads Hevy's
-public profile for the newest session and the last 12 weeks of durations.
+The workflow `.github/workflows/hevy-sync.yml` runs twice a day (08:00 and 14:00
+IST). It reads this file for the history (session counts, hours, barbell bests,
+the recent-session list) and Hevy's public profile for the newest session and the
+last 12 weeks of durations.
 
 **The history freezes at the last export.** When the newest session on the page
 is older than a week, drop a fresh export here under the same name and let the
