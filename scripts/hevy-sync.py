@@ -22,6 +22,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -29,9 +30,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CSV_IN_REPO = ROOT / "data" / "hevy" / "workout_data.csv"
 USER = "yadavroshan"
 PROFILE_URL = f"https://api.hevyapp.com/public_user_profile/{USER}"
-HEADERS = {"x-api-key": "shelobs_hevy_web", "Hevy-Platform": "web", "User-Agent": "Mozilla/5.0"}
+HEADERS = {"x-api-key": os.environ.get("HEVY_PUBLIC_KEY", "shelobs_hevy_web"),
+           "Hevy-Platform": "web", "User-Agent": "Mozilla/5.0"}
 DATE_FMT = "%d %b %Y, %H:%M"
 
 # sets with neither a load nor reps are warm-ups / cardio / stretching
@@ -346,7 +349,9 @@ def write_blocks(path: Path, data: dict) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default=str(Path.home() / "Hevy" / "exports" / "workout_data.csv"))
+    # the export committed to the repo is what CI reads; the home copy is the fallback
+    ap.add_argument("--csv", default=str(CSV_IN_REPO if CSV_IN_REPO.exists()
+                                         else Path.home() / "Hevy" / "exports" / "workout_data.csv"))
     ap.add_argument("--check", action="store_true", help="compute and print, write nothing")
     args = ap.parse_args()
 

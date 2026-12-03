@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-02T20:23:32+05:30",
+ "generated": "2026-12-03T08:56:19+05:30",
  "username": "yadavroshan",
  "profile_url": "https://hevy.com/user/yadavroshan",
- "workouts": 94,
- "hours": 158.4,
- "volume_kg": 745266,
+ "workouts": 95,
+ "hours": 158.9,
+ "volume_kg": 751348,
  "median_minutes": 102,
- "last7": 3,
+ "last7": 2,
  "last28": 8,
  "first_seen": "2026-06-06",
  "history_through": "2026-11-27",
@@ -57,29 +57,29 @@
   },
   {
    "start": "2026-11-29",
-   "hours": 3.2
+   "hours": 5.1
   }
  ],
  "peak_week_hours": 10.2,
  "week_streak": 2,
  "last_session": {
-  "date": "2026-12-01",
-  "when": "2026-12-01 20:03:36",
-  "name": "Back",
-  "note": "Had fun",
-  "exercises": 11,
-  "sets": 20,
-  "volume": 8298.0,
-  "seconds": 5370,
-  "short_id": "g2YthehbqDi"
+  "date": "2026-12-02",
+  "when": "2026-12-02 19:40:00",
+  "name": "Legs - Wednesday",
+  "note": "Fun session. But I can do better.",
+  "exercises": 9,
+  "sets": 15,
+  "volume": 14380.0,
+  "seconds": 6965,
+  "short_id": "pKMTxIjb2gX"
  },
  "recent": [
   {
-   "date": "2026-12-01",
-   "name": "Back",
-   "sets": 20,
-   "volume": 8298.0,
-   "note": "Had fun"
+   "date": "2026-12-02",
+   "name": "Legs - Wednesday",
+   "sets": 15,
+   "volume": 14380.0,
+   "note": "Fun session. But I can do better."
   },
   {
    "date": "2026-11-27",
@@ -162,7 +162,7 @@
  "split": [
   {
    "name": "Legs - Wednesday",
-   "count": 14
+   "count": 15
   },
   {
    "name": "Back - Monday",
