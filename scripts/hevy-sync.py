@@ -90,7 +90,6 @@ def csv_sessions(rows: list[dict]) -> list[dict]:
             "exercises": set(),
             "seconds": 0,
         })
-        s["sets"] += 1
         s["exercises"].add((r.get("exercise_title") or "").strip())
         if r.get("description") and not s["note"]:
             s["note"] = r["description"].strip()
@@ -98,7 +97,10 @@ def csv_sessions(rows: list[dict]) -> list[dict]:
             w, rp = float(r.get("weight_kg") or 0), int(float(r.get("reps") or 0))
         except ValueError:
             continue
+        # a "set" in the recent list means a weighted working set, the same thing
+        # the live session reports — warm-up and stretch rows are not counted
         if is_working(w, rp):
+            s["sets"] += 1
             s["volume"] += w * rp
     for s in by_start.values():
         end = parse_dt(next((r["end_time"] for r in rows if r.get("start_time") == s["start"]), ""))
@@ -115,7 +117,7 @@ def barbell_bests(rows: list[dict], min_sets: int = 8) -> list[dict]:
     the *assistance* weight, so neither belongs in a best-set table. Main lifts
     lead the table; anything else fills in by estimated 1RM.
     """
-    skip = re.compile(r"assisted|machine|smith|cable|pulldown|push.?down|pec.?deck|sled|face pull|shrug|calf|curl|extension|raise", re.I)
+    skip = re.compile(r"assisted|machine|smith|cable|pulldown|push.?down|pressdown|pec.?deck|sled|face pull|shrug|calf|curl|extension|raise", re.I)
     main = ["Squat (Barbell)", "Deadlift (Barbell)", "Bench Press (Barbell)", "Overhead Press (Barbell)",
             "Bent Over Row (Barbell)", "Romanian Deadlift (Barbell)"]
     logged = Counter()
@@ -178,7 +180,10 @@ def build(profile: dict, csv_rows: list[dict] | None) -> dict:
         sessions.append(new)
     sessions.sort(key=lambda s: s["when"])
 
-    total_sessions = int(profile.get("workout_count") or len(sessions))
+    # Hevy's own count can be ahead of the export. The page says "in this log"
+    # and means exactly this number; the gap is named in the footer.
+    total_sessions = len(sessions)
+    app_sessions = int(profile.get("workout_count") or len(sessions))
     hours = sum(s.get("seconds") or 0 for s in sessions) / 3600
     volume = sum(s.get("volume") or 0 for s in sessions)
     # the CSV's own sessions carry the hours; the live one is added above already
@@ -192,7 +197,8 @@ def build(profile: dict, csv_rows: list[dict] | None) -> dict:
     weeks = []
     for w in profile.get("weekly_workout_durations") or []:
         start = dt.datetime.fromisoformat(w["week_start_date"].replace("Z", ""))
-        weeks.append({"start": start.date().isoformat(), "hours": round((w.get("total_seconds") or 0) / 3600, 1)})
+        secs = int(w.get("total_seconds") or 0)
+        weeks.append({"start": start.date().isoformat(), "hours": round(secs / 3600, 1), "seconds": secs})
     weeks.sort(key=lambda x: x["start"])
     peak = max((w["hours"] for w in weeks), default=0)
     # consecutive weeks ending with the most recent week that has any work
@@ -211,6 +217,8 @@ def build(profile: dict, csv_rows: list[dict] | None) -> dict:
         "username": profile.get("username") or USER,
         "profile_url": f"https://hevy.com/user/{profile.get('username') or USER}",
         "workouts": total_sessions,
+        "workouts_hevy": app_sessions,
+        "not_exported": max(0, app_sessions - total_sessions),
         "hours": round(hours, 1),
         "volume_kg": round(volume),
         "median_minutes": median_min,
@@ -249,20 +257,24 @@ def block_home(d: dict) -> str:
         last_line = (f'<p class="tlast">Last logged: <b>{last.get("name")}</b> · '
                      f'{fmt_date(last.get("date"))}' + (" · " + " · ".join(bits) if bits else "") + "</p>")
     thru = fmt_date(d["generated"][:10])
+    gap = d.get("not_exported") or 0
+    count_label = "sessions in the log" + (f" · {d['workouts_hevy']} on Hevy" if gap else "")
     return f"""<div class="tstrip">
-          <div><b>{d['workouts']}</b><span>sessions logged</span></div>
-          <div><b>{d['hours']:.0f} h</b><span>under the bar</span></div>
-          <div><b>{d['last7']}</b><span>in the 7 days to {thru}</span></div>
+          <div><b>{d['workouts']}</b><span>{count_label}</span></div>
+          <div><b>{d['hours']:.0f} h</b><span>under the bar, all-time</span></div>
+          <div><b>{d['last7']}</b><span>logged in the 7 days to {thru}</span></div>
         </div>
         {last_line}"""
 
 
 def block_strip(d: dict) -> str:
+    gap = d.get("not_exported") or 0
+    scope = f"sessions in this log · {d['workouts_hevy']} on Hevy" if gap else "sessions in the log"
     return f"""<div class="nums">
-        <div><b>{d['workouts']}</b><span>sessions in the log</span></div>
-        <div><b>{d['hours']:.0f} h</b><span>under the bar</span></div>
+        <div><b>{d['workouts']}</b><span>{scope}</span></div>
+        <div><b>{d['hours']:.0f} h</b><span>under the bar, all-time</span></div>
         <div><b>{d['median_minutes']} min</b><span>median session</span></div>
-        <div><b>{d['volume_kg'] / 1000:,.0f} t</b><span>moved, all sets</span></div>
+        <div><b>{d['volume_kg'] / 1000:,.0f} t</b><span>moved, working sets</span></div>
       </div>"""
 
 
@@ -271,10 +283,11 @@ def block_chart(d: dict) -> str:
     if not weeks:
         return ""
     peak = max(w["hours"] for w in weeks) or 1
+    peak_secs = max((w.get("seconds") or 0) for w in weeks) or 1
     bars = []
     for w in weeks:
         h = w["hours"]
-        pct = max(2, round(h / peak * 100))
+        pct = max(2, round((w.get("seconds") or 0) / max(1, peak_secs) * 100))
         d0 = dt.date.fromisoformat(w["start"])
         label = f"{d0.day} {d0.strftime('%b')}"
         cls = "bar" + (" zero" if h == 0 else "")
@@ -289,8 +302,10 @@ def block_chart(d: dict) -> str:
     tail = f" The last {streak} weeks both had sessions in them." if streak == 2 else (f" The last {streak} weeks all had sessions in them." if streak > 2 else "")
     return f"""<div class="chart" role="img" aria-label="Hours trained per week over the last {len(weeks)} weeks">{
         ''.join(bars)}</div>
-    <p class="cap">Hours under the bar, week by week, straight out of Hevy. Best week {d['peak_week_hours']:g} h; weeks I train average
-    {avg:.1f} h; the empty bars are trips and gaps I did not work around.{tail}</p>"""
+    <p class="cap">Hours under the bar, week by week, straight out of Hevy — the first bar is the week of
+    {fmt_date(weeks[0]['start'])} and the last the week of {fmt_date(weeks[-1]['start'])}. Best week
+    {d['peak_week_hours']:g} h; weeks I train average {avg:.1f} h; the empty bars are trips and gaps I did not work
+    around.{tail}</p>"""
 
 
 def block_recent(d: dict) -> str:
@@ -319,9 +334,12 @@ def block_bests(d: dict) -> str:
 
 def block_meta(d: dict) -> str:
     thru = fmt_date(d.get("history_through"))
+    gap = d.get("not_exported") or 0
+    tail = (f'<span class="dot">·</span><span>Hevy counts {d["workouts_hevy"]}: '
+            f'{gap} logged after the export have not been pulled in</span>') if gap else ""
     return (f'<span>Generated from Hevy on {fmt_date(d["generated"][:10])}</span>'
-            f'<span class="dot">·</span><span>{d["workouts"]} workouts</span>'
-            f'<span class="dot">·</span><span>history through {thru}</span>')
+            f'<span class="dot">·</span><span>{d["workouts"]} workouts in the history</span>'
+            f'<span class="dot">·</span><span>export covers it through {thru}</span>{tail}')
 
 
 def block_split(d: dict) -> str:
@@ -369,6 +387,10 @@ def main() -> int:
         print(f"! no CSV at {csv_path} — history numbers will be thin", file=sys.stderr)
 
     data = build(profile, rows)
+    if args.check:
+        print(f"workouts {data['workouts']} (Hevy says {data['workouts_hevy']}) · hours {data['hours']} · "
+              f"median {data['median_minutes']} min · last7 {data['last7']}")
+        return 0
     out = ROOT / "pages" / "training"
     out.mkdir(parents=True, exist_ok=True)
     target = out / "data.json"

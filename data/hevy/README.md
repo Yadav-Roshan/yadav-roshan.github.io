@@ -15,9 +15,14 @@ next run pick it up:
 
 ```bash
 cp ~/Hevy/exports/workout_data.csv data/hevy/workout_data.csv
+python scripts/redact-export.py --in-place     # blank old notes before committing
 git commit -am "Hevy export: refresh history" && git push
 ```
 
-Nothing in this file is private beyond what the training page already shows —
-session titles, times, notes and set loads. The measurements export (bodyweight)
-is deliberately not here.
+**Notes are redacted, not published wholesale.** This repo is public and the file
+is served at `/data/hevy/workout_data.csv`, so `redact-export.py` blanks the
+`description` and `exercise_notes` columns for every session except the newest
+twelve — the only ones the page quotes. Set loads, reps, titles and timestamps
+stay, because the numbers cannot be rebuilt without them.
+
+The measurements export (bodyweight) is deliberately not here.

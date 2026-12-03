@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# the committed Hevy export is there for the sync, not for crawlers
+Disallow: /data/
 
 Sitemap: https://yadavroshan.com.np/sitemap.xml

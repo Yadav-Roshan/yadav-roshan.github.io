@@ -1,8 +1,10 @@
 {
- "generated": "2026-12-03T08:59:49+05:30",
+ "generated": "2026-12-03T09:22:24+05:30",
  "username": "yadavroshan",
  "profile_url": "https://hevy.com/user/yadavroshan",
- "workouts": 95,
+ "workouts": 93,
+ "workouts_hevy": 95,
+ "not_exported": 2,
  "hours": 158.9,
  "volume_kg": 751348,
  "median_minutes": 102,
@@ -13,51 +15,63 @@
  "weeks": [
   {
    "start": "2026-09-13",
-   "hours": 10.2
+   "hours": 10.2,
+   "seconds": 36824
   },
   {
    "start": "2026-09-20",
-   "hours": 9.8
+   "hours": 9.8,
+   "seconds": 35270
   },
   {
    "start": "2026-09-27",
-   "hours": 0.0
+   "hours": 0.0,
+   "seconds": 0
   },
   {
    "start": "2026-10-04",
-   "hours": 0.0
+   "hours": 0.0,
+   "seconds": 0
   },
   {
    "start": "2026-10-11",
-   "hours": 4.7
+   "hours": 4.7,
+   "seconds": 16772
   },
   {
    "start": "2026-10-18",
-   "hours": 5.2
+   "hours": 5.2,
+   "seconds": 18571
   },
   {
    "start": "2026-10-25",
-   "hours": 7.6
+   "hours": 7.6,
+   "seconds": 27398
   },
   {
    "start": "2026-11-01",
-   "hours": 1.7
+   "hours": 1.7,
+   "seconds": 6220
   },
   {
    "start": "2026-11-08",
-   "hours": 0.6
+   "hours": 0.6,
+   "seconds": 2100
   },
   {
    "start": "2026-11-15",
-   "hours": 0.0
+   "hours": 0.0,
+   "seconds": 0
   },
   {
    "start": "2026-11-22",
-   "hours": 7.4
+   "hours": 7.4,
+   "seconds": 26642
   },
   {
    "start": "2026-11-29",
-   "hours": 5.1
+   "hours": 5.1,
+   "seconds": 18349
   }
  ],
  "peak_week_hours": 10.2,
@@ -84,77 +98,77 @@
   {
    "date": "2026-11-27",
    "name": "Back n Biceps",
-   "sets": 30,
+   "sets": 22,
    "volume": 6805.0,
    "note": "Biceps not up to marks. Couldn't lift as per expectations"
   },
   {
    "date": "2026-11-26",
    "name": "Chest n Triceps",
-   "sets": 19,
+   "sets": 15,
    "volume": 5200.0,
    "note": ""
   },
   {
    "date": "2026-11-24",
    "name": "Lower",
-   "sets": 22,
+   "sets": 15,
    "volume": 10985.0,
    "note": "Had Fun"
   },
   {
    "date": "2026-11-23",
    "name": "Upper Body (Strength)",
-   "sets": 31,
+   "sets": 24,
    "volume": 7725.0,
    "note": "After a long gap"
   },
   {
    "date": "2026-11-08",
    "name": "Home Workout 3",
-   "sets": 9,
+   "sets": 0,
    "volume": 0.0,
    "note": "Get lazy everytime"
   },
   {
    "date": "2026-11-07",
    "name": "Home",
-   "sets": 10,
+   "sets": 0,
    "volume": 0.0,
    "note": ""
   },
   {
    "date": "2026-11-06",
    "name": "Home Workout Day 1",
-   "sets": 7,
+   "sets": 0,
    "volume": 0.0,
    "note": ""
   },
   {
    "date": "2026-10-31",
    "name": "Arms - Saturday",
-   "sets": 37,
+   "sets": 30,
    "volume": 6722.5,
    "note": ""
   },
   {
    "date": "2026-10-29",
    "name": "Chest",
-   "sets": 22,
+   "sets": 16,
    "volume": 7020.0,
    "note": "Lightweight"
   },
   {
    "date": "2026-10-28",
    "name": "Legs - Wednesday",
-   "sets": 23,
+   "sets": 16,
    "volume": 10575.0,
    "note": "Knee pain, left Shoulder pain"
   },
   {
    "date": "2026-10-27",
    "name": "Shoulder - Tuesday",
-   "sets": 28,
+   "sets": 22,
    "volume": 6855.0,
    "note": "A little sleepy"
   }

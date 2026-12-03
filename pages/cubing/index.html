@@ -36,7 +36,7 @@
   .kicker .sep{opacity:.45}
   .kicker .back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;color:var(--ink);
     background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);border-radius:999px;
-    padding:.42rem .7rem;letter-spacing:.08em;min-height:32px}
+    padding:.42rem .7rem;letter-spacing:.08em;min-height:44px}
   .kicker .back:hover{background:rgba(238,192,106,.22);color:#fff}
   .jump{display:flex;gap:.5rem;flex-wrap:wrap;margin:.9rem 0 .2rem}
   .jump .back{font:600 .74rem/1 var(--mono);letter-spacing:.06em}
@@ -57,7 +57,8 @@
   .card{background:var(--card);border:1px solid rgba(215,226,255,.18);border-radius:12px;padding:clamp(1.5rem,2.6vw,2.1rem) clamp(1.25rem,3.2vw,2.2rem) clamp(1.6rem,2.8vw,2.3rem);margin:0 0 1.35rem}
   h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.55rem;color:var(--ink);margin:.1rem 0 .3rem}
   .blurb{margin:.1rem 0 1rem;color:var(--mute);font-size:.92rem}
-  .step{border-top:1px solid rgba(247,242,230,.12);padding:1.1rem 0 .4rem}
+  .step{border-top:1px solid rgba(247,242,230,.12);padding:1.1rem 0 .4rem;scroll-margin-top:78px}
+  .step:target,.step.active{scroll-margin-top:78px}
   .step:first-of-type{border-top:0;padding-top:.2rem}
   .step.active{background:rgba(238,192,106,.05);box-shadow:inset 3px 0 0 var(--gold)}
   .step-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
