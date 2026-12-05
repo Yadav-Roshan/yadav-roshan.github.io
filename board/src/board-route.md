@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 1
+rev: 2
 status: open
 ---
 
@@ -27,7 +27,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 - The public repo's issues API sends `access-control-allow-origin: *`, so the page renders comments with no token in the browser and no server anywhere.
 - The agent reads the same store with `gh issue list` — no scraping, no second database to keep in sync.
 - Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.
-- Disqus and Giscus want an account, an iframe and ownership of the data. A Cloudflare Worker is the upgrade path if the GitHub login step ever becomes the thing that stops us writing.
+- Disqus and Giscus want an account, an iframe and ownership of the data. A Cloudflare Worker would buy anonymous posting, but commenters here are people contributing to the work — they have GitHub accounts by definition, so no such moving part is worth adding.
 
 ## What "resolved" is allowed to mean
 
@@ -37,9 +37,9 @@ Not "I answered in chat". Resolved means: the markdown changed, the page was reb
 
 Each comment stores the block address *and* a hash of that block's text at the moment it was written. Rewrite the block and the hash stops matching, so the comment is shown as "text changed since" instead of silently attaching to different words. If a block disappears entirely, its comments move to a visible "not anchored" band at the bottom of the page. The publisher refuses to ship while an open comment is rendered nowhere.
 
-## The three of us
+## Who comments
 
-Three people, one store. Every comment carries its author. Open issues group under the block address, so two people doubting the same sentence land in the same place and the agent answers once with both in view.
+Whoever the link is shared with — and only people contributing to the work get it. Every comment carries its author's GitHub handle, and issues group under the block address, so two people doubting the same sentence land in the same place and get one answer with both in view. The issue thread doubles as the public record of why the plan changed.
 
 ## If the board is research, evidence is the price of entry
 
@@ -49,11 +49,11 @@ Every research board carries a "What people actually say" section, and every cla
 
 Nothing. GitHub Pages is already paid for, issues on a public repo are free, and the whole tool is one Python file in `scripts/`. No database, no server, no token to rotate.
 
-## Open questions
+## Open questions and settled calls
 
-### Anonymous writes — do the other two need a GitHub account?
+### Anonymous writes — decided: no
 
-Today, commenting means being logged into GitHub. The alternative is a Cloudflare Worker holding the token, giving a plain name field and a one-tap post with no account at all — ten minutes of one-time setup, one more moving part. Worth it only if the login step is what actually stops someone writing.
+Commenting requires a GitHub login, and that is by design: anyone given the link is contributing to the work, so their handle is the point, not a friction cost. No anonymous name field, no Worker, no token with a fuse.
 
 ### One board per decision, or one running board per project?
 
@@ -65,4 +65,4 @@ The agent closing its own homework is fast and can be wrong. Letting only the au
 
 ## Next action
 
-Publish this page, put the link in the group chat, and let the first real doubt land on it. If the GitHub submit step is what stalls a comment, the Worker gets built; if it isn't, nothing else gets built.
+Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.

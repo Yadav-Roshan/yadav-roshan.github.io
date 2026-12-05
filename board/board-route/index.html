@@ -66,11 +66,11 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
  .sheet{max-width:94vw}
 }
 </style></head><body><main class="sheet">
-<div class="chrome"><b>r1</b><span class="dot">·</span>open
+<div class="chrome"><b>r2</b><span class="dot">·</span>open
 <span class="dot">·</span><span class="live">snapshot</span>
 <span class="dot">·</span>0 open
 <span class="dot">·</span>no voices yet
-<span class="dot">·</span>built 2026-12-05 17:11 UTC
+<span class="dot">·</span>built 2026-12-05 17:51 UTC
 <span class="dot">·</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/blob/main/board\src\board-route.md" style="border:0">source</a>
 </div>
 <h1>Sketch boards — how we plan together</h1>
@@ -82,29 +82,32 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
 <div class="blk"><div class="tgt" id="b05" data-b="b05" data-h="75cbad8e"><h2>How you use it</h2><div class="cm" data-for="b05"></div></div></div>
 <div class="blk"><div class="tgt" id="b06" data-b="b06" data-h="4e712533"><ol><li>Open the board link on your phone.</li><li>Tap <code>+</code> next to the paragraph you have a doubt about, or tap <code>#b07</code> to copy the address for a chat message.</li><li>Type the doubt. Hit "Post comment" — GitHub opens with the title, label and body already filled in. One more tap and it is in.</li><li>It appears under that paragraph with your name on it. When the agent answers, it turns green and says what changed.</li></ol><div class="cm" data-for="b06"></div></div></div>
 <div class="blk"><div class="tgt" id="b07" data-b="b07" data-h="7848cbd0"><h2>Why GitHub issues and not a comment widget</h2><div class="cm" data-for="b07"></div></div></div>
-<div class="blk"><div class="tgt" id="b08" data-b="b08" data-h="1237592e"><ul><li>Open/closed already <i>is</i> a resolution state, and it comes with history, notifications and search for free.</li><li>The public repo's issues API sends <code>access-control-allow-origin: *</code>, so the page renders comments with no token in the browser and no server anywhere.</li><li>The agent reads the same store with <code>gh issue list</code> — no scraping, no second database to keep in sync.</li><li>Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.</li><li>Disqus and Giscus want an account, an iframe and ownership of the data. A Cloudflare Worker is the upgrade path if the GitHub login step ever becomes the thing that stops us writing.</li></ul><div class="cm" data-for="b08"></div></div></div>
+<div class="blk"><div class="tgt" id="b08" data-b="b08" data-h="d189c8fe"><ul><li>Open/closed already <i>is</i> a resolution state, and it comes with history, notifications and search for free.</li><li>The public repo's issues API sends <code>access-control-allow-origin: *</code>, so the page renders comments with no token in the browser and no server anywhere.</li><li>The agent reads the same store with <code>gh issue list</code> — no scraping, no second database to keep in sync.</li><li>Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.</li><li>Disqus and Giscus want an account, an iframe and ownership of the data. A Cloudflare Worker would buy anonymous posting, but commenters here are people contributing to the work — they have GitHub accounts by definition, so no such moving part is worth adding.</li></ul><div class="cm" data-for="b08"></div></div></div>
 <div class="blk"><div class="tgt" id="b09" data-b="b09" data-h="7b245e1a"><h2>What "resolved" is allowed to mean</h2><div class="cm" data-for="b09"></div></div></div>
 <div class="blk"><div class="tgt" id="b10" data-b="b10" data-h="31c97d88"><p>Not "I answered in chat". Resolved means: the markdown changed, the page was rebuilt, the live URL was fetched and checked, and the issue was closed with one line naming the change. If a comment cannot be answered by an edit, the reply carries the reasoning and the block gets a visible decision note.</p><div class="cm" data-for="b10"></div></div></div>
 <div class="blk"><div class="tgt" id="b11" data-b="b11" data-h="5f887a89"><h2>Anchors, and why a comment cannot slide</h2><div class="cm" data-for="b11"></div></div></div>
 <div class="blk"><div class="tgt" id="b12" data-b="b12" data-h="f4854e25"><p>Each comment stores the block address <i>and</i> a hash of that block's text at the moment it was written. Rewrite the block and the hash stops matching, so the comment is shown as "text changed since" instead of silently attaching to different words. If a block disappears entirely, its comments move to a visible "not anchored" band at the bottom of the page. The publisher refuses to ship while an open comment is rendered nowhere.</p><div class="cm" data-for="b12"></div></div></div>
-<div class="blk"><div class="tgt" id="b13" data-b="b13" data-h="e762314d"><h2>The three of us</h2><div class="cm" data-for="b13"></div></div></div>
-<div class="blk"><div class="tgt" id="b14" data-b="b14" data-h="8547df79"><p>Three people, one store. Every comment carries its author. Open issues group under the block address, so two people doubting the same sentence land in the same place and the agent answers once with both in view.</p><div class="cm" data-for="b14"></div></div></div>
+<div class="blk"><div class="tgt" id="b13" data-b="b13" data-h="8470434c"><h2>Who comments</h2><div class="cm" data-for="b13"></div></div></div>
+<div class="blk"><div class="tgt" id="b14" data-b="b14" data-h="76a34c83"><p>Whoever the link is shared with — and only people contributing to the work get it. Every comment carries its author's GitHub handle, and issues group under the block address, so two people doubting the same sentence land in the same place and get one answer with both in view. The issue thread doubles as the public record of why the plan changed.</p><div class="cm" data-for="b14"></div></div></div>
 <div class="blk"><div class="tgt" id="b15" data-b="b15" data-h="03693500"><h2>If the board is research, evidence is the price of entry</h2><div class="cm" data-for="b15"></div></div></div>
 <div class="blk"><div class="tgt" id="b16" data-b="b16" data-h="71c37940"><p>Every research board carries a "What people actually say" section, and every claim in it links to the thing it came from: Reddit threads, X posts, Google/Amazon reviews, official spec pages. Dated. No link, no claim — a review-based finding without a linked source is an opinion wearing a number.</p><div class="cm" data-for="b16"></div></div></div>
 <div class="blk"><div class="tgt" id="b17" data-b="b17" data-h="367da859"><h2>What this costs</h2><div class="cm" data-for="b17"></div></div></div>
 <div class="blk"><div class="tgt" id="b18" data-b="b18" data-h="5f3ebd45"><p>Nothing. GitHub Pages is already paid for, issues on a public repo are free, and the whole tool is one Python file in <code>scripts/</code>. No database, no server, no token to rotate.</p><div class="cm" data-for="b18"></div></div></div>
-<div class="blk"><div class="tgt" id="b19" data-b="b19" data-h="aae9c98e"><h2>Open questions</h2><div class="cm" data-for="b19"></div></div></div>
-<div class="blk"><div class="tgt" id="b20" data-b="b20" data-h="5b7373b6"><h3>Anonymous writes — do the other two need a GitHub account?</h3><div class="cm" data-for="b20"></div></div></div>
-<div class="blk"><div class="tgt" id="b21" data-b="b21" data-h="26105a5a"><p>Today, commenting means being logged into GitHub. The alternative is a Cloudflare Worker holding the token, giving a plain name field and a one-tap post with no account at all — ten minutes of one-time setup, one more moving part. Worth it only if the login step is what actually stops someone writing.</p><div class="cm" data-for="b21"></div></div></div>
+<div class="blk"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
+<div class="blk"><div class="tgt" id="b20" data-b="b20" data-h="60cb6700"><h3>Anonymous writes — decided: no</h3><div class="cm" data-for="b20"></div></div></div>
+<div class="blk"><div class="tgt" id="b21" data-b="b21" data-h="07fcb8b7"><p>Commenting requires a GitHub login, and that is by design: anyone given the link is contributing to the work, so their handle is the point, not a friction cost. No anonymous name field, no Worker, no token with a fuse.</p><div class="cm" data-for="b21"></div></div></div>
 <div class="blk"><div class="tgt" id="b22" data-b="b22" data-h="d5ea78a9"><h3>One board per decision, or one running board per project?</h3><div class="cm" data-for="b22"></div></div></div>
 <div class="blk"><div class="tgt" id="b23" data-b="b23" data-h="79ffbb22"><p>Per decision keeps pages short and comment addresses meaningful forever. A running board keeps everything in one place but the page grows until nobody re-reads it.</p><div class="cm" data-for="b23"></div></div></div>
 <div class="blk"><div class="tgt" id="b24" data-b="b24" data-h="70462b20"><h3>Who closes a comment — the agent, or the person who raised it?</h3><div class="cm" data-for="b24"></div></div></div>
 <div class="blk"><div class="tgt" id="b25" data-b="b25" data-h="62a260ab"><p>The agent closing its own homework is fast and can be wrong. Letting only the author close it is honest but puts a queue in front of one person.</p><div class="cm" data-for="b25"></div></div></div>
 <div class="blk"><div class="tgt" id="b26" data-b="b26" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b26"></div></div></div>
-<div class="blk"><div class="tgt" id="b27" data-b="b27" data-h="c0630316"><p>Publish this page, put the link in the group chat, and let the first real doubt land on it. If the GitHub submit step is what stalls a comment, the Worker gets built; if it isn't, nothing else gets built.</p><div class="cm" data-for="b27"></div></div></div>
+<div class="blk"><div class="tgt" id="b27" data-b="b27" data-h="8c9b9d09"><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b27"></div></div></div>
+<div class="foot"><div style="margin-bottom:.35rem">revisions</div>
+<div>2026-12-05 · board: sketch-board route, r1 (26 commentable blocks, GitHub-issue comment store)</div>
+</div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=1;
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=2;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&labels=board&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];

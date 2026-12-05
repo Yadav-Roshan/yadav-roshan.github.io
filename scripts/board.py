@@ -518,8 +518,7 @@ def build(slug: str, quiet: bool = False) -> str:
 
     if hist_rows:
         parts.append('<div class="foot"><div style="margin-bottom:.35rem">revisions</div>')
-        for row in hist_rows[:8]:
-            bits = row.split("|", 2)
+        for bits in hist_rows[:8]:
             if len(bits) == 3:
                 parts.append(f'<div>{bits[1]} · {bits[2]}</div>')
         parts.append("</div>")
