@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 4
+rev: 5
 status: open
 ---
 
@@ -62,6 +62,31 @@ A project gets one board that keeps running. New sections are appended at the en
 ### Three roles — author, judge, logger
 
 One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The **author** makes the edit. A separate **judge** reviews it cold, with no memory of writing it, and can block the publish. A **logger** records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.
+
+## The lifecycle, in six states
+
+```steps current=3
+Seed | A task becomes a board when a decision needs a second reader, or when we will come back to it. One project, one running board; the slug is fixed for life.
+Draft | Written, not shared. Comments work, but nobody is invited yet.
+Open | Link shared. Every comment becomes an issue; every answer becomes a new revision with a commit message naming the change.
+Decided | Open questions turn into settled calls, each pointing at the issue that settled it. The gate is zero open comments, and it is not negotiable.
+Shipped | The thing exists and the board links to it. Still commentable, because reality contradicts plans.
+Archived | Dead or replaced by another board. The page stays reachable forever; never deleted, because a dead board is cheap and a rotted link is not.
+```
+
+## Where the doubts have landed
+
+```chart bar | comments per block, all time — from the issue store, not from memory
+One board per project (b22) | 1
+Three roles (b24) | 2
+One-tap posting (b21) | 1
+```
+
+## How a doubt travels
+
+```flow
+tap + on a block -> issue anchored to that block -> author edits the markdown -> judge reads the change cold -> republish, checked live -> issue closed with what changed
+```
 
 ## Next action
 

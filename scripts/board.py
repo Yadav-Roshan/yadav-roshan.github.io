@@ -262,69 +262,159 @@ def read_cache(slug: str) -> dict:
 # --------------------------------------------------------------------------- #
 
 CSS = """
-:root{--bg:#080f26;--card:rgba(7,13,32,.86);--ink:#f7f2e6;--body:#ded8ca;--mute:#a9a493;
---gold:#eec06a;--rule:rgba(247,242,230,.14);--red:#d98a6a;--green:#8fc79a;
---serif:"Instrument Serif",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+/* a plan is a drawing under review: blueprint sheet, redline margins */
+:root{--paper:#0B1B33;--paper2:#0E2140;--ink:#EFE9DA;--body:#D6D0C1;--mute:#8C96A8;
+--gold:#EEC06A;--red:#E4572E;--green:#7B9C77;
+--rule:rgba(239,233,218,.15);--rule2:rgba(239,233,218,.06);
+--serif:"Instrument Serif",Georgia,serif;
+--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
-body{background:var(--bg);color:var(--body);font:400 1.0625rem/1.62 var(--sans);
--webkit-font-smoothing:antialiased;background-image:radial-gradient(circle at 20% -10%,rgba(94,126,196,.16),transparent 55%),radial-gradient(circle at 90% 0%,rgba(238,192,106,.07),transparent 40%);background-attachment:fixed}
-a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(238,192,106,.3)}
-.sheet{max-width:min(92vw,46rem);margin:0 auto;padding:clamp(1.4rem,4vw,3rem) 0 clamp(3rem,8vw,6rem)}
-.chrome{font:400 .78rem/1.5 var(--mono);color:var(--mute);display:flex;flex-wrap:wrap;gap:.4rem 1rem;
-padding-bottom:.9rem;border-bottom:1px solid var(--rule);margin-bottom:1.6rem}
-.chrome b{color:var(--body);font-weight:500}
-.chrome .dot{opacity:.4}
-h1{font:400 clamp(1.9rem,5.2vw,2.9rem)/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em;margin-bottom:.5rem}
-h1+.sub{color:var(--mute);font-size:.95rem;margin-bottom:1.4rem}
-h2{font:400 clamp(1.3rem,3.4vw,1.7rem)/1.25 var(--serif);color:var(--ink);margin:2.4rem 0 .2rem}
-h3{font:600 1.02rem/1.4 var(--sans);color:var(--ink);margin:1.6rem 0 .2rem;letter-spacing:.01em}
-.blk{position:relative;padding:0 .2rem}
-.tgt{position:relative;padding:.35rem 0}
-.tgt .addr{position:absolute;left:-3.1rem;top:.45rem;font:400 .68rem/1 var(--mono);color:transparent;
-text-decoration:none;border:0;transition:color .15s}
-.tgt:hover .addr,.tgt:focus-within .addr{color:var(--mute)}
-.tgt .cmbtn{position:absolute;right:-2.1rem;top:.3rem;background:none;border:1px solid transparent;
-color:var(--mute);font:400 .8rem/1 var(--mono);cursor:pointer;padding:.25rem .35rem;border-radius:4px;opacity:.35}
-.tgt:hover .cmbtn,.tgt:focus-within .cmbtn{opacity:1;border-color:var(--rule)}
-.tgt .cmbtn.has{opacity:1;color:var(--gold);border-color:rgba(238,192,106,.4)}
-p{margin:.5rem 0}
-ul,ol{margin:.55rem 0 .55rem 1.15rem}
-li{margin:.3rem 0}
-code{font:400 .9em/1.5 var(--mono);background:rgba(247,242,230,.07);padding:.12em .35em;border-radius:3px}
-pre{background:rgba(0,0,0,.35);border:1px solid var(--rule);border-radius:8px;padding:.85rem 1rem;
-overflow-x:auto;margin:.7rem 0}
-pre code{background:none;padding:0;font-size:.85rem}
-.note{border-left:2px solid var(--gold);padding:.5rem 0 .5rem .9rem;color:var(--body);
-background:linear-gradient(90deg,rgba(238,192,106,.06),transparent);margin:.8rem 0}
-.cm{margin:.15rem 0 .7rem 0;display:flex;flex-direction:column;gap:.45rem}
-.c{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.6rem .75rem;font-size:.93rem}
-.c.open{border-left:2px solid var(--gold)}
-.c.done{border-left:2px solid var(--green);opacity:.72}
-.c .meta{font:400 .7rem/1.4 var(--mono);color:var(--mute);display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
-.c .who{color:var(--ink)}
-.c .txt{white-space:pre-wrap;word-break:break-word}
-.c .drift{color:var(--red)}
-.box{display:none;margin:.3rem 0 .8rem}
-.box.on{display:block}
-.box textarea{width:100%;min-height:4.6rem;background:rgba(0,0,0,.32);color:var(--ink);
-border:1px solid var(--rule);border-radius:8px;padding:.6rem .7rem;font:400 .95rem/1.5 var(--sans);resize:vertical}
-.box .row{display:flex;gap:.6rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
-.box button{background:var(--gold);color:#0a0f22;border:0;border-radius:6px;padding:.42rem .8rem;
-font:600 .86rem/1 var(--sans);cursor:pointer}
-.box .hint{font:400 .72rem/1.4 var(--mono);color:var(--mute)}
-.unplaced{margin-top:2.6rem;border-top:1px solid var(--rule);padding-top:1rem}
-.unplaced h2{font-size:1.15rem;margin-top:0}
-.foot{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--rule);
-font:400 .76rem/1.6 var(--mono);color:var(--mute)}
-@media(max-width:640px){
- .tgt .addr{position:static;display:inline-block;color:var(--mute);margin-right:.4rem}
- .tgt .cmbtn{position:static;float:right;opacity:.7;border-color:var(--rule)}
- .sheet{max-width:94vw}
-}
-"""
+html{-webkit-text-size-adjust:100%}
+body{background:#081426;color:var(--body);font:400 1.0625rem/1.65 var(--sans);
+-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+background-image:
+linear-gradient(var(--rule2) 1px,transparent 1px),
+linear-gradient(90deg,var(--rule2) 1px,transparent 1px),
+linear-gradient(var(--rule) 1px,transparent 1px),
+linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+-webkit-mask-image:radial-gradient(140% 90% at 50% 0%,#000 25%,transparent 88%);
+mask-image:radial-gradient(140% 90% at 50% 0%,#000 25%,transparent 88%)}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(238,192,106,.28)}
+.sheet{position:relative;z-index:1;max-width:min(94vw,54rem);margin:clamp(1rem,3vw,2.6rem) auto 5rem}
 
+/* ---------- title block: a real drawing sheet header ---------- */
+.titleblock{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(238,192,106,.055),rgba(11,27,51,.2));margin-bottom:1.5rem}
+.tb-head{padding:1.15rem 1.2rem .95rem;border-bottom:1px solid var(--rule)}
+.tb-head h1{font:400 clamp(1.65rem,1.05rem+2vw,2.45rem)/1.08 var(--serif);color:var(--ink);text-wrap:balance}
+.tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
+.tb-fields>div{padding:.55rem .85rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb-fields>div:last-child{border-right:0}
+.tb-fields dt{font:500 .68rem/1.5 var(--sans);color:var(--mute)}
+.tb-fields dd{font:400 1.02rem/1.3 var(--serif);color:var(--ink);margin-top:.1rem}
+.tb-fields dd.open{color:var(--red)}
+.chrome{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:.5rem .85rem;
+border-bottom:1px solid var(--rule);font:500 .74rem/1.5 var(--sans);color:var(--mute)}
+.chrome .live{color:var(--green)}
+.chrome .live.bad{color:var(--red)}
+.chrome a{text-decoration:none;border-bottom:1px dotted var(--rule)}
+.chrome a:hover{color:var(--gold);border-color:var(--gold)}
+.chrome button{font:500 .74rem/1 var(--sans);color:var(--mute);background:transparent;
+border:1px solid var(--rule);padding:.4rem .55rem;min-height:32px;cursor:pointer;margin-left:auto}
+.chrome button[aria-pressed="true"]{color:var(--paper);background:var(--gold);border-color:var(--gold)}
+.lede{font:400 1.09rem/1.6 var(--serif);color:var(--body);max-width:60ch;margin:0 0 2.2rem}
+
+/* ---------- the document ---------- */
+.blk{position:relative}
+.tgt{position:relative}
+h2,h3,h4{color:var(--ink);font-family:var(--serif);font-weight:400;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.2;margin:2.7rem 0 .7rem}
+h3{font-size:1.16rem;line-height:1.3;margin:1.9rem 0 .55rem}
+h4{font-size:1rem;line-height:1.4;margin:1.4rem 0 .4rem}
+p{margin:0 0 1rem;max-width:66ch}
+b,strong{font-weight:600;color:var(--ink)}
+ul,ol{margin:0 0 1.1rem 1.15rem;max-width:64ch}
+li{margin:.28rem 0}
+li::marker{color:gold}
+.note{background:rgba(238,192,106,.07);border-top:1px solid rgba(238,192,106,.28);
+border-bottom:1px solid rgba(238,192,106,.28);padding:.75rem .9rem;margin:0 0 1.2rem;
+font:400 1.02rem/1.55 var(--serif);color:var(--ink);max-width:62ch}
+pre{background:rgba(4,10,22,.55);border:1px solid var(--rule);padding:.85rem .9rem;margin:0 0 1.2rem;
+overflow:auto;font:400 .84rem/1.55 var(--mono);color:#CBD6E6}
+code{font-family:var(--mono);font-size:.875em;background:rgba(238,192,106,.11);
+padding:.06em .3em;color:#F0D9A8;border-radius:2px}
+pre code{background:0;padding:0;color:inherit;font-size:1em}
+
+/* block address lives in the margin, like a part label on a drawing */
+.addr{font:500 .7rem/1 var(--mono);color:var(--mute);text-decoration:none;
+border-bottom:1px dotted transparent;padding:.15rem 0}
+.addr:hover,.tgt:hover .addr{color:var(--gold);border-color:var(--gold)}
+@media(min-width:760px){
+ .tgt{padding-left:3.4rem}
+ .addr{position:absolute;left:0;top:.42rem;border:0}
+ .addr:hover{border:0}
+}
+
+/* comment affordance */
+.cmbtn{font:500 .72rem/1 var(--sans);color:var(--mute);background:transparent;
+border:1px solid var(--rule);min-width:34px;min-height:34px;cursor:pointer;
+padding:.3rem .45rem;margin-left:.45rem;vertical-align:middle}
+.cmbtn:hover{color:var(--gold);border-color:var(--gold)}
+.cmbtn.has{color:var(--red);border-color:rgba(228,87,46,.5)}
+.box{display:none;margin:.55rem 0 1rem;border:1px solid var(--rule);background:rgba(4,10,22,.35)}
+.box.on{display:block}
+.box textarea{display:block;width:100%;min-height:5.5rem;padding:.75rem .85rem;border:0;
+background:transparent;color:var(--ink);font:400 1rem/1.55 var(--sans);resize:vertical}
+.box textarea:focus{outline:0}
+.box .row{display:flex;align-items:center;gap:.7rem;border-top:1px solid var(--rule);padding:.5rem .85rem}
+.box .row button{font:500 .82rem/1 var(--sans);background:var(--gold);color:#0B1B33;border:0;
+padding:.6rem .9rem;min-height:38px;cursor:pointer}
+.box .row button:disabled{opacity:.55;cursor:progress}
+.hint{font:400 .76rem/1.4 var(--sans);color:var(--mute)}
+
+/* redlines: comments read as pen marks in the margin */
+.cm{margin:.2rem 0 .6rem}
+.c{padding:.6rem .1rem .5rem;font:italic 400 1.03rem/1.55 var(--serif);color:var(--ink)}
+.c+.c{margin-top:.1rem}
+.c.open{border-top:1px solid rgba(228,87,46,.5)}
+.c.done{border-top:1px solid rgba(123,156,119,.42);opacity:.72}
+.c .meta{display:flex;flex-wrap:wrap;gap:.15rem .65rem;font:500 .72rem/1.5 var(--sans);
+font-style:normal;color:var(--mute);margin-bottom:.2rem}
+.c.open .meta::before{content:"✎";color:var(--red)}
+.c.done .meta::before{content:"✓";color:var(--green)}
+.c .who{color:var(--ink);font-weight:600}
+.c .txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.c .drift,.c .meta a{font-style:normal;font-size:.72rem}
+.c .drift{color:var(--red)}
+.c .meta a{text-decoration:none;border-bottom:1px dotted var(--rule)}
+.c .meta a:hover{color:var(--gold)}
+
+/* new since your last visit */
+.blk.fresh .tgt{background:linear-gradient(90deg,rgba(238,192,106,.11),transparent 55%)}
+.blk.fresh .addr{color:var(--gold)}
+body.only-open .blk{display:none}
+body.only-open .blk.has-open{display:block}
+body.only-open .c.done{display:none}
+
+/* ---------- visuals: steps, flow, chart ---------- */
+.steps{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 1.5rem}
+.step{flex:1 1 8.5rem;background:var(--paper);padding:.7rem .75rem;cursor:pointer;text-align:left;
+border:0;color:inherit;font:inherit;min-height:44px}
+.step:hover{background:rgba(238,192,106,.06)}
+.step .n{font:500 .7rem/1 var(--mono);color:var(--gold)}
+.step b{display:block;font:400 1rem/1.3 var(--serif);color:var(--ink);margin-top:.25rem}
+.step .d{display:none;font:400 .82rem/1.5 var(--sans);color:var(--body);margin-top:.45rem}
+.step[aria-expanded="true"]{background:rgba(238,192,106,.1)}
+.step[aria-expanded="true"] .d{display:block}
+.step[aria-current="step"]{box-shadow:inset 0 -2px 0 var(--gold)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 1.5rem}
+.fnode{border:1px solid var(--rule);background:rgba(4,10,22,.3);padding:.45rem .65rem;
+font:400 .9rem/1.35 var(--sans);color:var(--ink)}
+.farrow{color:var(--gold);font:400 .95rem/1 var(--sans)}
+.chart{margin:0 0 1.6rem;max-width:44rem}
+.chart figcaption{font:500 .76rem/1.5 var(--sans);color:var(--mute);margin-bottom:.5rem}
+.crow{display:grid;grid-template-columns:minmax(6rem,10rem) 1fr auto;gap:.6rem;align-items:center;
+padding:.22rem 0}
+.clab{font:400 .85rem/1.35 var(--sans);color:var(--body);overflow-wrap:anywhere}
+.cbar{height:9px;background:var(--rule2);position:relative}
+.cbar i{position:absolute;inset:0 auto 0 0;width:calc(var(--w,0) * 100%);background:var(--gold);opacity:.85}
+.cval{font:500 .8rem/1 var(--mono);color:var(--ink)}
+
+/* ---------- closing + unplaced ---------- */
+.foot{margin:3.2rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);
+font:400 .76rem/1.7 var(--sans);color:var(--mute)}
+.foot .rev{display:flex;gap:.6rem;flex-wrap:wrap}
+.foot .rev b{color:var(--ink);font-weight:500}
+.unplaced{margin:2.4rem 0 0;padding:1rem;border:1px dashed rgba(228,87,46,.5)}
+.unplaced h2{font-size:1.2rem;margin:0 0 .5rem}
+.unplaced .sub{font-size:.85rem;color:var(--mute);max-width:56ch;margin-bottom:.6rem}
+@media(prefers-reduced-motion:no-preference){.step,.c,.blk{transition:background .15s ease}}
+@media(max-width:520px){.tb-fields>div{padding:.5rem .65rem}.sheet{max-width:95vw}}
+"""
 JS = r"""
 (function(){
  const R=%(repo)s, S=%(slug)s, REV=%(rev)d, W=%(worker)s;
@@ -336,7 +426,7 @@ JS = r"""
 
  function renderOne(c, block){
    const box=q('.cm[data-for="'+block+'"]'); if(!box) return;
-   const d=el('div','c '+c.state);
+   const d=el('div','c '+c.state); d.setAttribute('data-at',c.created||'');
    const m=el('div','meta');
    m.appendChild(el('span',null,'#'+c.number));
    if(c.author) m.appendChild(el('span','who','@'+c.author));
@@ -436,8 +526,100 @@ JS = r"""
    });
  });
  load();
+
+ // one expanding step at a time: motion that answers a click, not decoration
+ qa('.step').forEach(function(st){
+   st.addEventListener('click',function(){
+     var was=st.getAttribute('aria-expanded')==='true';
+     qa('.step').forEach(function(o){o.setAttribute('aria-expanded','false');});
+     st.setAttribute('aria-expanded', was?'false':'true');
+   });
+ });
+ var fill=q('#fill');
+ if(fill) fill.addEventListener('click',function(){
+   var on=document.body.classList.toggle('only-open');
+   fill.setAttribute('aria-pressed', on?'true':'false');
+   fill.textContent = on?'show everything':'only open doubts';
+ });
+ try{
+   var seenKey='board:'+S+':seen', seenTs=Number(localStorage.getItem(seenKey)||0);
+   if(seenTs){
+     qa('.c.open').forEach(function(cn){
+       var at=Date.parse(cn.getAttribute('data-at')||'');
+       var bk=cn.closest('.blk');
+       if(at>seenTs && bk) bk.classList.add('fresh');
+     });
+   }
+   localStorage.setItem(seenKey,String(Date.now()));
+ }catch(e){}
 })();
 """
+
+
+def render_steps(text: str) -> str:
+    """```steps current=3 / Name | detail ... — a real sequence, so numbering is information."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    current = 0
+    if lines and lines[0].strip().startswith("current="):
+        try:
+            current = int(lines[0].split("=", 1)[1])
+        except ValueError:
+            current = 0
+        lines = lines[1:]
+    out = ['<div class="steps">']
+    for i, line in enumerate(lines, 1):
+        name, _, detail = line.partition("|")
+        cur = ' aria-current="step"' if i == current else ""
+        out.append(f'<button class="step" type="button" aria-expanded="false"{cur}>'
+                   f'<span class="n">{i:02d}</span><b>{inline(name.strip())}</b>'
+                   f'<span class="d">{inline(detail.strip())}</span></button>')
+    out.append("</div>")
+    return "".join(out)
+
+
+def render_flow(text: str) -> str:
+    """```flow  A -> B -> C  — one line, arrows optional."""
+    raw = " ".join(l.strip() for l in text.splitlines() if l.strip())
+    nodes = [n.strip() for n in re.split(r"->|→", raw) if n.strip()]
+    out = ['<div class="flow">']
+    for i, n in enumerate(nodes):
+        if i:
+            out.append('<span class="farrow" aria-hidden="true">\u2192</span>')
+        out.append(f'<span class="fnode">{inline(n)}</span>')
+    out.append("</div>")
+    return "".join(out)
+
+
+def render_chart(text: str) -> str:
+    """```chart bar | caption / label | value — bars scaled to the largest value."""
+    lines = [l for l in text.splitlines() if l.strip()]
+    cap = ""
+    if lines and "|" in lines[0]:
+        _, _, cap = lines[0].partition("|")
+        lines = lines[1:]
+    rows = []
+    for line in lines:
+        lab, _, val = line.partition("|")
+        num = re.sub(r"[^0-9.]", "", val) or "0"
+        try:
+            rows.append((lab.strip(), float(num), val.strip()))
+        except ValueError:
+            continue
+    if not rows:
+        return ""
+    top = max(r[1] for r in rows) or 1
+    out = ['<figure class="chart">']
+    if cap.strip():
+        out.append(f"<figcaption>{inline(cap.strip())}</figcaption>")
+    for lab, num, shown in rows:
+        out.append(f'<div class="crow"><span class="clab">{inline(lab)}</span>'
+                   f'<span class="cbar" style="--w:{num / top:.3f}"><i></i></span>'
+                   f'<span class="cval">{inline(shown)}</span></div>')
+    out.append("</figure>")
+    return "".join(out)
+
+
+VISUALS = {"steps": render_steps, "flow": render_flow, "chart": render_chart}
 
 
 def cm_html(c: dict, show_bid: bool = False) -> str:
@@ -446,7 +628,8 @@ def cm_html(c: dict, show_bid: bool = False) -> str:
     bid = f'<span>{html.escape(c["bid"])}</span>' if show_bid else ""
     state = "open" if c["state"] == "open" else "resolved"
     return (
-        f'<div class="c {c["state"]}"><div class="meta"><span>#{c["number"]}</span>{who}'
+        f'<div class="c {c["state"]}" data-at="{html.escape(c.get("created","") or "")}">'
+        f'<div class="meta"><span>#{c["number"]}</span>{who}'
         f'{bid}<span>{state}</span><span>{(c.get("created") or "")[:10]}</span>'
         f'<a href="{html.escape(c.get("url", ""))}" target="_blank" rel="noopener">github ↗</a>'
         f'</div><div class="txt">{html.escape(c.get("text", ""))}</div></div>'
@@ -483,22 +666,31 @@ def build(slug: str, quiet: bool = False) -> str:
     voices = sorted({c.get("author") for c in cache.get("comments", []) if c.get("author")})
 
     parts: list[str] = []
+    voices_txt = " ".join("@" + v for v in voices) if voices else "nobody yet"
     parts.append(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · board</title>
+<title>{html.escape(title)} — board</title>
 <meta name="description" content="{html.escape(meta.get('sub',''))}">
 <meta name="robots" content="noindex,follow">
 <style>{CSS}</style></head><body><main class="sheet">
-<div class="chrome"><b>r{rev}</b><span class="dot">·</span>{html.escape(status)}
-<span class="dot">·</span><span class="live">snapshot</span>
-<span class="dot">·</span>{open_n} open
-<span class="dot">·</span>{" ".join("@" + v for v in voices) if voices else "no voices yet"}
-<span class="dot">·</span>built {now_iso()}
-<span class="dot">·</span><a href="https://github.com/{REPO}/blob/main/{os.path.relpath(src_path(slug), ROOT)}" style="border:0">source</a>
+<header class="titleblock">
+<div class="tb-head"><h1>{html.escape(title)}</h1></div>
+<dl class="tb-fields">
+<div><dt>rev</dt><dd>r{rev}</dd></div>
+<div><dt>status</dt><dd>{html.escape(status)}</dd></div>
+<div><dt>redlines</dt><dd class="{'open' if open_n else ''}">{open_n} open</dd></div>
+<div><dt>voices</dt><dd>{html.escape(voices_txt)}</dd></div>
+<div><dt>date</dt><dd>{html.escape(date)}</dd></div>
+<div><dt>sheet</dt><dd>1 / 1</dd></div>
+</dl>
+<div class="chrome"><span class="live">snapshot</span>
+<a href="https://github.com/{REPO}/blob/main/{os.path.relpath(src_path(slug), ROOT)}">source</a>
+<a href="#revisions">revisions</a>
+<button id="fill" type="button" aria-pressed="false">only open doubts</button>
 </div>
-<h1>{html.escape(title)}</h1>""")
+</header>""")
     if meta.get("sub"):
-        parts.append(f'<p class="sub">{html.escape(meta["sub"])}</p>')
+        parts.append(f'<p class="lede">{html.escape(meta["sub"])}</p>')
 
     for b in blocks:
         bid = b.get("bid")
@@ -514,16 +706,26 @@ def build(slug: str, quiet: bool = False) -> str:
             tag = "ol" if b.get("ordered") else "ul"
             items = "".join(f"<li>{inline(i)}</li>" for i in b["items"])
             inner = f"<{tag}>{items}</{tag}>"
+        elif kind == "code" and (b.get("lang") or "").split():
+            lang_full = b["lang"].strip()
+            lang_key, _, mods = lang_full.partition(" ")
+            if lang_key in VISUALS:
+                body_txt = b["text"]
+                if mods and lang_key in ("steps", "chart"):
+                    body_txt = mods + "\n" + body_txt
+                inner = VISUALS[lang_key](body_txt)
+            else:
+                inner = f'<pre><code>{html.escape(b["text"])}</code></pre>'
         elif kind == "code":
-            esc = html.escape(b["text"])
-            inner = f'<pre><code>{esc}</code></pre>'
+            inner = f'<pre><code>{html.escape(b["text"])}</code></pre>'
         else:
             inner = ""
         if bid:
             baked = [c for c in snap.values() if c["bid"] == bid]
             baked_html = "".join(cm_html(c) for c in sorted(baked, key=lambda x: x["number"]))
-            parts.append(f'<div class="blk"><div class="tgt" id="{bid}" data-b="{bid}" '
-                         f'data-h="{b.get("hash","")}">{inner}'
+            cls = "blk has-open" if any(c["state"] == "open" for c in baked) else "blk"
+            parts.append(f'<div class="{cls}" data-blk="{bid}"><div class="tgt" id="{bid}" '
+                         f'data-b="{bid}" data-h="{b.get("hash","")}">{inner}'
                          f'<div class="cm" data-for="{bid}">{baked_html}</div></div></div>')
         else:
             parts.append(f'<div class="blk">{inner}</div>')
@@ -539,12 +741,12 @@ def build(slug: str, quiet: bool = False) -> str:
             parts.append(cm_html(c, show_bid=True))
         parts.append("</section>")
 
-    if hist_rows:
-        parts.append('<div class="foot"><div style="margin-bottom:.35rem">revisions</div>')
-        for bits in hist_rows[:8]:
-            if len(bits) == 3:
-                parts.append(f'<div>{bits[1]} · {bits[2]}</div>')
-        parts.append("</div>")
+    parts.append('<div class="foot" id="revisions"><div>revisions</div>')
+    for bits in hist_rows[:8]:
+        if len(bits) == 3:
+            parts.append(f'<div class="rev"><b>{bits[0]}</b><span>{bits[1]}</span>'
+                         f'<span>{inline(bits[2])}</span></div>')
+    parts.append("</div>")
 
     js = JS % {"repo": json.dumps(REPO), "slug": json.dumps(slug), "rev": rev,
                "worker": json.dumps(worker_url())}
