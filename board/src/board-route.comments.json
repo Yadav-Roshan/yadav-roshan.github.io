@@ -1,5 +1,66 @@
 {
  "slug": "board-route",
- "fetched": "2026-12-05 17:51 UTC",
- "comments": []
+ "fetched": "2026-12-05 18:01 UTC",
+ "comments": [
+  {
+   "slug": "board-route",
+   "number": 5,
+   "state": "open",
+   "bid": "b20",
+   "hash": "5b7373b6",
+   "rev": 1,
+   "text": "No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.",
+   "title": "board:board-route › b20",
+   "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5",
+   "author": "Yadav-Roshan",
+   "created": "2026-12-05T17:47:20Z",
+   "closed": "",
+   "comments": 0
+  },
+  {
+   "slug": "board-route",
+   "number": 6,
+   "state": "open",
+   "bid": "b22",
+   "hash": "d5ea78a9",
+   "rev": 1,
+   "text": "One running board per project",
+   "title": "board:board-route › b22",
+   "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6",
+   "author": "Yadav-Roshan",
+   "created": "2026-12-05T17:47:54Z",
+   "closed": "",
+   "comments": 0
+  },
+  {
+   "slug": "board-route",
+   "number": 7,
+   "state": "open",
+   "bid": "b24",
+   "hash": "70462b20",
+   "rev": 1,
+   "text": "The agent only based on person input",
+   "title": "board:board-route › b24",
+   "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7",
+   "author": "Yadav-Roshan",
+   "created": "2026-12-05T17:48:16Z",
+   "closed": "",
+   "comments": 0
+  },
+  {
+   "slug": "board-route",
+   "number": 8,
+   "state": "open",
+   "bid": "b25",
+   "hash": "62a260ab",
+   "rev": 1,
+   "text": "I don't want to go to GitHub to post an issue, it should auto do it when I click on post comment",
+   "title": "board:board-route › b25",
+   "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8",
+   "author": "Yadav-Roshan",
+   "created": "2026-12-05T17:49:02Z",
+   "closed": "",
+   "comments": 0
+  }
+ ]
 }

@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 2
+rev: 3
 status: open
 ---
 
@@ -18,7 +18,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 
 1. Open the board link on your phone.
 2. Tap `+` next to the paragraph you have a doubt about, or tap `#b07` to copy the address for a chat message.
-3. Type the doubt. Hit "Post comment" — GitHub opens with the title, label and body already filled in. One more tap and it is in.
+3. Type the doubt, hit "Post comment". It posts from the page itself once the write endpoint is live; until then it opens GitHub with everything already filled in, one tap to submit.
 4. It appears under that paragraph with your name on it. When the agent answers, it turns green and says what changed.
 
 ## Why GitHub issues and not a comment widget
@@ -27,7 +27,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 - The public repo's issues API sends `access-control-allow-origin: *`, so the page renders comments with no token in the browser and no server anywhere.
 - The agent reads the same store with `gh issue list` — no scraping, no second database to keep in sync.
 - Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.
-- Disqus and Giscus want an account, an iframe and ownership of the data. A Cloudflare Worker would buy anonymous posting, but commenters here are people contributing to the work — they have GitHub accounts by definition, so no such moving part is worth adding.
+- Disqus and Giscus want an account, an iframe and ownership of the data. The only extra piece here is a Worker for one-tap posting, and it writes into this same issue store — so there is still exactly one place comments live.
 
 ## What "resolved" is allowed to mean
 
@@ -47,21 +47,21 @@ Every research board carries a "What people actually say" section, and every cla
 
 ## What this costs
 
-Nothing. GitHub Pages is already paid for, issues on a public repo are free, and the whole tool is one Python file in `scripts/`. No database, no server, no token to rotate.
+Nothing to run and nothing to pay. GitHub Pages and issues are already free, the Worker stays inside the free tier, and the whole tool is one Python file plus that Worker. No database. One token, scoped to issues on this repo, re-minted once a year.
 
 ## Open questions and settled calls
 
-### Anonymous writes — decided: no
+### Posting — one tap, no GitHub detour
 
-Commenting requires a GitHub login, and that is by design: anyone given the link is contributing to the work, so their handle is the point, not a friction cost. No anonymous name field, no Worker, no token with a fuse.
+"Post comment" posts straight from the page: a small Cloudflare Worker holds a token scoped to issues on this one repo and opens the issue for you, so GitHub never appears in the way. Until that endpoint is deployed the button falls back to the prefilled GitHub tab, so nothing typed is ever lost. The token lives only in the Worker — never in the page.
 
-### One board per decision, or one running board per project?
+### One board per project — decided: running
 
-Per decision keeps pages short and comment addresses meaningful forever. A running board keeps everything in one place but the page grows until nobody re-reads it.
+A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.
 
-### Who closes a comment — the agent, or the person who raised it?
+### Three roles — author, judge, logger
 
-The agent closing its own homework is fast and can be wrong. Letting only the author close it is honest but puts a queue in front of one person.
+One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The **author** makes the edit. A separate **judge** reviews it cold, with no memory of writing it, and can block the publish. A **logger** records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.
 
 ## Next action
 

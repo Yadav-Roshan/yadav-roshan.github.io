@@ -202,7 +202,7 @@ def number_blocks(blocks: list[dict]) -> list[dict]:
 def fetch_issues(slug: str | None = None) -> list[dict]:
     """Board issues (open+closed). slug=None returns every board, for the inbox."""
     raw = sh(["gh", "api", "--paginate",
-              f"repos/{REPO}/issues?state=all&labels={LABEL}&per_page=100"])
+              f"repos/{REPO}/issues?state=all&per_page=100"])
     # gh --paginate concatenates JSON arrays/objects; normalise to a list
     decoder = json.JSONDecoder()
     items, idx, text = [], 0, raw.strip()
@@ -328,7 +328,7 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
 JS = r"""
 (function(){
  const R=%(repo)s, S=%(slug)s, REV=%(rev)d;
- const api='https://api.github.com/repos/'+R+'/issues?state=all&labels=board&per_page=100';
+ const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
  const bid=el=>el.getAttribute('data-b'), bh=el=>el.getAttribute('data-h');
@@ -343,7 +343,7 @@ JS = r"""
    m.appendChild(el('span',null,c.state==='open'?'open':'resolved'));
    m.appendChild(el('span',null,(c.created||'').slice(0,10)));
    const cur=qa('.tgt[data-b="'+block+'"]')[0];
-   if(cur && c.hash && bh(cur) && c.hash!==bh(cur)){
+   if(c.state==='open' && cur && c.hash && bh(cur) && c.hash!==bh(cur)){
      const dr=el('span','drift','text changed since'); m.appendChild(dr);
    }
    const age=Math.floor((Date.now()-Date.parse(c.created||Date.now()))/86400000);
