@@ -1,0 +1,20 @@
+{
+ "slug": "board-smoke",
+ "fetched": "2026-12-05 17:14 UTC",
+ "comments": [
+  {
+   "number": 2,
+   "state": "open",
+   "bid": "b02",
+   "hash": "14bb5465",
+   "rev": 1,
+   "text": "Round-trip test: this comment was written against block b02 and stored as an issue.",
+   "title": "board:board-smoke › b02",
+   "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/2",
+   "author": "roshhermes",
+   "created": "2026-12-05T17:14:42Z",
+   "closed": "",
+   "comments": 0
+  }
+ ]
+}

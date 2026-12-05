@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoke test · board</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex,follow">
+<style>
+:root{--bg:#080f26;--card:rgba(7,13,32,.86);--ink:#f7f2e6;--body:#ded8ca;--mute:#a9a493;
+--gold:#eec06a;--rule:rgba(247,242,230,.14);--red:#d98a6a;--green:#8fc79a;
+--serif:"Instrument Serif",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font:400 1.0625rem/1.62 var(--sans);
+-webkit-font-smoothing:antialiased;background-image:radial-gradient(circle at 20% -10%,rgba(94,126,196,.16),transparent 55%),radial-gradient(circle at 90% 0%,rgba(238,192,106,.07),transparent 40%);background-attachment:fixed}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(238,192,106,.3)}
+.sheet{max-width:min(92vw,46rem);margin:0 auto;padding:clamp(1.4rem,4vw,3rem) 0 clamp(3rem,8vw,6rem)}
+.chrome{font:400 .78rem/1.5 var(--mono);color:var(--mute);display:flex;flex-wrap:wrap;gap:.4rem 1rem;
+padding-bottom:.9rem;border-bottom:1px solid var(--rule);margin-bottom:1.6rem}
+.chrome b{color:var(--body);font-weight:500}
+.chrome .dot{opacity:.4}
+h1{font:400 clamp(1.9rem,5.2vw,2.9rem)/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em;margin-bottom:.5rem}
+h1+.sub{color:var(--mute);font-size:.95rem;margin-bottom:1.4rem}
+h2{font:400 clamp(1.3rem,3.4vw,1.7rem)/1.25 var(--serif);color:var(--ink);margin:2.4rem 0 .2rem}
+h3{font:600 1.02rem/1.4 var(--sans);color:var(--ink);margin:1.6rem 0 .2rem;letter-spacing:.01em}
+.blk{position:relative;padding:0 .2rem}
+.tgt{position:relative;padding:.35rem 0}
+.tgt .addr{position:absolute;left:-3.1rem;top:.45rem;font:400 .68rem/1 var(--mono);color:transparent;
+text-decoration:none;border:0;transition:color .15s}
+.tgt:hover .addr,.tgt:focus-within .addr{color:var(--mute)}
+.tgt .cmbtn{position:absolute;right:-2.1rem;top:.3rem;background:none;border:1px solid transparent;
+color:var(--mute);font:400 .8rem/1 var(--mono);cursor:pointer;padding:.25rem .35rem;border-radius:4px;opacity:.35}
+.tgt:hover .cmbtn,.tgt:focus-within .cmbtn{opacity:1;border-color:var(--rule)}
+.tgt .cmbtn.has{opacity:1;color:var(--gold);border-color:rgba(238,192,106,.4)}
+p{margin:.5rem 0}
+ul,ol{margin:.55rem 0 .55rem 1.15rem}
+li{margin:.3rem 0}
+code{font:400 .9em/1.5 var(--mono);background:rgba(247,242,230,.07);padding:.12em .35em;border-radius:3px}
+pre{background:rgba(0,0,0,.35);border:1px solid var(--rule);border-radius:8px;padding:.85rem 1rem;
+overflow-x:auto;margin:.7rem 0}
+pre code{background:none;padding:0;font-size:.85rem}
+.note{border-left:2px solid var(--gold);padding:.5rem 0 .5rem .9rem;color:var(--body);
+background:linear-gradient(90deg,rgba(238,192,106,.06),transparent);margin:.8rem 0}
+.cm{margin:.15rem 0 .7rem 0;display:flex;flex-direction:column;gap:.45rem}
+.c{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.6rem .75rem;font-size:.93rem}
+.c.open{border-left:2px solid var(--gold)}
+.c.done{border-left:2px solid var(--green);opacity:.72}
+.c .meta{font:400 .7rem/1.4 var(--mono);color:var(--mute);display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
+.c .who{color:var(--ink)}
+.c .txt{white-space:pre-wrap;word-break:break-word}
+.c .drift{color:var(--red)}
+.box{display:none;margin:.3rem 0 .8rem}
+.box.on{display:block}
+.box textarea{width:100%;min-height:4.6rem;background:rgba(0,0,0,.32);color:var(--ink);
+border:1px solid var(--rule);border-radius:8px;padding:.6rem .7rem;font:400 .95rem/1.5 var(--sans);resize:vertical}
+.box .row{display:flex;gap:.6rem;align-items:center;margin-top:.4rem;flex-wrap:wrap}
+.box button{background:var(--gold);color:#0a0f22;border:0;border-radius:6px;padding:.42rem .8rem;
+font:600 .86rem/1 var(--sans);cursor:pointer}
+.box .hint{font:400 .72rem/1.4 var(--mono);color:var(--mute)}
+.unplaced{margin-top:2.6rem;border-top:1px solid var(--rule);padding-top:1rem}
+.unplaced h2{font-size:1.15rem;margin-top:0}
+.foot{margin-top:2.6rem;padding-top:1rem;border-top:1px solid var(--rule);
+font:400 .76rem/1.6 var(--mono);color:var(--mute)}
+@media(max-width:640px){
+ .tgt .addr{position:static;display:inline-block;color:var(--mute);margin-right:.4rem}
+ .tgt .cmbtn{position:static;float:right;opacity:.7;border-color:var(--rule)}
+ .sheet{max-width:94vw}
+}
+</style></head><body><main class="sheet">
+<div class="chrome"><b>r1</b><span class="dot">·</span>draft
+<span class="dot">·</span><span class="live">snapshot</span>
+<span class="dot">·</span>1 open
+<span class="dot">·</span>@roshhermes
+<span class="dot">·</span>built 2026-12-05 17:14 UTC
+<span class="dot">·</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/blob/main/board\src\board-smoke.md" style="border:0">source</a>
+</div>
+<h1>Smoke test</h1>
+<div class="blk"><div class="tgt" id="b01" data-b="b01" data-h="775dd011"><h2>What this is</h2><div class="cm" data-for="b01"></div></div></div>
+<div class="blk"><div class="tgt" id="b02" data-b="b02" data-h="a02456d1"><p>One paragraph. What question this board answers and what you want back.</p><div class="cm" data-for="b02"><div class="c open"><div class="meta"><span>#2</span><span class="who">@roshhermes</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/2" target="_blank" rel="noopener">github ↗</a></div><div class="txt">Round-trip test: this comment was written against block b02 and stored as an issue.</div></div></div></div></div>
+<div class="blk"><div class="tgt" id="b03" data-b="b03" data-h="7c003df3"><h2>The plan</h2><div class="cm" data-for="b03"></div></div></div>
+<div class="blk"><div class="tgt" id="b04" data-b="b04" data-h="d46afebc"><ul><li>step one</li><li>step two</li><li>step three</li></ul><div class="cm" data-for="b04"></div></div></div>
+<div class="blk"><div class="tgt" id="b05" data-b="b05" data-h="aae9c98e"><h2>Open questions</h2><div class="cm" data-for="b05"></div></div></div>
+<div class="blk"><div class="tgt" id="b06" data-b="b06" data-h="2cbff91c"><div class="note">The doubt you most want answered. Comment on the block it lives in.</div><div class="cm" data-for="b06"></div></div></div>
+<div class="blk"><div class="tgt" id="b07" data-b="b07" data-h="ac723def"><h2>Risks</h2><div class="cm" data-for="b07"></div></div></div>
+<div class="blk"><div class="tgt" id="b08" data-b="b08" data-h="474f9237"><p>What could go wrong, and the trigger that tells you it did.</p><div class="cm" data-for="b08"></div></div></div>
+<div class="blk"><div class="tgt" id="b09" data-b="b09" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b09"></div></div></div>
+<div class="blk"><div class="tgt" id="b10" data-b="b10" data-h="0dce7cb8"><p>The single next thing that happens, with a date.</p><div class="cm" data-for="b10"></div></div></div>
+<script>
+(function(){
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-smoke", REV=1;
+ const api='https://api.github.com/repos/'+R+'/issues?state=all&labels=board&per_page=100';
+ const PREFIX='board:'+S+' \u203a ';
+ const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
+ const bid=el=>el.getAttribute('data-b'), bh=el=>el.getAttribute('data-h');
+ function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;}
+
+ function renderOne(c, block){
+   const box=q('.cm[data-for="'+block+'"]'); if(!box) return;
+   const d=el('div','c '+c.state);
+   const m=el('div','meta');
+   m.appendChild(el('span',null,'#'+c.number));
+   if(c.author) m.appendChild(el('span','who','@'+c.author));
+   m.appendChild(el('span',null,c.state==='open'?'open':'resolved'));
+   m.appendChild(el('span',null,(c.created||'').slice(0,10)));
+   const cur=qa('.tgt[data-b="'+block+'"]')[0];
+   if(cur && c.hash && bh(cur) && c.hash!==bh(cur)){
+     const dr=el('span','drift','text changed since'); m.appendChild(dr);
+   }
+   const age=Math.floor((Date.now()-Date.parse(c.created||Date.now()))/86400000);
+   if(c.state==='open'&&age>0) m.appendChild(el('span',null,age+'d old'));
+   d.appendChild(m);
+   d.appendChild(el('div','txt',c.text||'(empty)'));
+   const a=el('a',null,'github \u2197'); a.href=c.url; a.target='_blank'; a.rel='noopener';
+   m.appendChild(a);
+   box.appendChild(d);
+ }
+
+ function mark(){
+   qa('.tgt').forEach(t=>{
+     const n=q('.cm[data-for="'+bid(t)+'"]');
+     const btn=t.querySelector('.cmbtn');
+     const c=n?n.querySelectorAll('.c.open').length:0;
+     if(btn){btn.textContent=c?('\u25cf '+c):'+'; if(c)btn.classList.add('has');}
+   });
+ }
+
+ function load(){
+   fetch(api,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
+     if(!r.ok) throw new Error('http '+r.status); return r.json();
+   }).then(list=>{
+     qa('.cm').forEach(n=>n.innerHTML='');
+     const seen={};
+     list.filter(i=>!i.pull_request&&(i.title||'').indexOf(PREFIX)===0).forEach(i=>{
+       const b=(i.title||'').slice(PREFIX.length).trim();
+       const mb=/\u003c!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*--\u003e/.exec(i.body||'');
+       seen[b]=1;
+       renderOne({number:i.number,state:i.state,author:(i.user||{}).login||'',
+         text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
+         hash:mb?mb[2]:'',created:i.created_at,url:i.html_url},b);
+     });
+     Object.keys(seen).forEach(b=>{ if(!q('.tgt[data-b="'+b+'"]')) orphan(b); });
+     mark(); q('.chrome .live') && (q('.chrome .live').textContent='live');
+   }).catch(e=>{ const s=q('.chrome .live'); if(s) s.textContent='snapshot (api: '+e.message+')'; });
+ }
+
+ function orphan(b){
+   let host=q('.unplaced'); if(!host){host=el('section','unplaced');host.appendChild(el('h2',null,'Comments not anchored to a block'));
+     q('.sheet').insertBefore(host,q('.foot'));}
+   if(!q('.cm[data-for="'+b+'"]')){const n=el('div','cm');n.setAttribute('data-for',b);host.appendChild(n);}
+ }
+
+ qa('.tgt').forEach(t=>{
+   const b=bid(t);
+   const a=el('a','addr','#'+b); a.href='#'+b; a.setAttribute('aria-label','address '+b);
+   t.insertBefore(a,t.firstChild);
+   const btn=el('button','cmbtn','+'); btn.type='button'; btn.title='comment on '+b;
+   t.appendChild(btn);
+   const box=el('div','box');
+   const ta=el('textarea'); ta.placeholder='your doubt about '+b+' \u2014 saved as a GitHub issue, opens in a new tab';
+   const row=el('div','row');
+   const send=el('button',null,'Post comment'); send.type='button';
+   const hint=el('span','hint','one tap on github to submit');
+   row.appendChild(send); row.appendChild(hint); box.appendChild(ta); box.appendChild(row);
+   t.appendChild(box);
+   const cm=el('div','cm'); cm.setAttribute('data-for',b); t.appendChild(cm);
+   const key='board:'+S+':'+b;
+   try{ const d=localStorage.getItem(key); if(d) ta.value=d; }catch(e){}
+   ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value);}catch(e){}});
+   btn.addEventListener('click',()=>{
+     box.classList.toggle('on'); if(box.classList.contains('on')){ta.focus();
+       const y=box.getBoundingClientRect().bottom; if(y>innerHeight) box.scrollIntoView({block:'center'});}
+   });
+   send.addEventListener('click',()=>{
+     const txt=ta.value.trim(); if(!txt) return;
+     const title='board:'+S+' \u203a '+b;
+     const body=txt+'\n\n\u003c!-- b:'+b+' h:'+(bh(t)||'')+' r:'+REV+' --\u003e';
+     const u='https://github.com/'+R+'/issues/new?labels=board'
+       +'&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+     window.open(u,'_blank','noopener');
+     hint.textContent='submitted? reload to see it';
+   });
+ });
+ load();
+})();
+</script></main></body></html>
