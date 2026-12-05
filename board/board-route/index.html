@@ -66,11 +66,11 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
  .sheet{max-width:94vw}
 }
 </style></head><body><main class="sheet">
-<div class="chrome"><b>r3</b><span class="dot">·</span>open
+<div class="chrome"><b>r4</b><span class="dot">·</span>open
 <span class="dot">·</span><span class="live">snapshot</span>
-<span class="dot">·</span>4 open
+<span class="dot">·</span>1 open
 <span class="dot">·</span>@Yadav-Roshan
-<span class="dot">·</span>built 2026-12-05 18:01 UTC
+<span class="dot">·</span>built 2026-12-05 18:04 UTC
 <span class="dot">·</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/blob/main/board\src\board-route.md" style="border:0">source</a>
 </div>
 <h1>Sketch boards — how we plan together</h1>
@@ -94,21 +94,22 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
 <div class="blk"><div class="tgt" id="b17" data-b="b17" data-h="367da859"><h2>What this costs</h2><div class="cm" data-for="b17"></div></div></div>
 <div class="blk"><div class="tgt" id="b18" data-b="b18" data-h="4973f8f2"><p>Nothing to run and nothing to pay. GitHub Pages and issues are already free, the Worker stays inside the free tier, and the whole tool is one Python file plus that Worker. No database. One token, scoped to issues on this repo, re-minted once a year.</p><div class="cm" data-for="b18"></div></div></div>
 <div class="blk"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
-<div class="blk"><div class="tgt" id="b20" data-b="b20" data-h="6fe07ae7"><h3>Posting — one tap, no GitHub detour</h3><div class="cm" data-for="b20"><div class="c open"><div class="meta"><span>#5</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5" target="_blank" rel="noopener">github ↗</a></div><div class="txt">No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.</div></div></div></div></div>
-<div class="blk"><div class="tgt" id="b21" data-b="b21" data-h="eac86230"><p>"Post comment" posts straight from the page: a small Cloudflare Worker holds a token scoped to issues on this one repo and opens the issue for you, so GitHub never appears in the way. Until that endpoint is deployed the button falls back to the prefilled GitHub tab, so nothing typed is ever lost. The token lives only in the Worker — never in the page.</p><div class="cm" data-for="b21"></div></div></div>
-<div class="blk"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c open"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
+<div class="blk"><div class="tgt" id="b20" data-b="b20" data-h="6fe07ae7"><h3>Posting — one tap, no GitHub detour</h3><div class="cm" data-for="b20"></div></div></div>
+<div class="blk"><div class="tgt" id="b21" data-b="b21" data-h="eac86230"><p>"Post comment" posts straight from the page: a small Cloudflare Worker holds a token scoped to issues on this one repo and opens the issue for you, so GitHub never appears in the way. Until that endpoint is deployed the button falls back to the prefilled GitHub tab, so nothing typed is ever lost. The token lives only in the Worker — never in the page.</p><div class="cm" data-for="b21"><div class="c open"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
+<div class="blk"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c closed"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>resolved</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
 <div class="blk"><div class="tgt" id="b23" data-b="b23" data-h="8356987d"><p>A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.</p><div class="cm" data-for="b23"></div></div></div>
-<div class="blk"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c open"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
-<div class="blk"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.</p><div class="cm" data-for="b25"><div class="c open"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
+<div class="blk"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c closed"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>resolved</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
+<div class="blk"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.</p><div class="cm" data-for="b25"></div></div></div>
 <div class="blk"><div class="tgt" id="b26" data-b="b26" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b26"></div></div></div>
 <div class="blk"><div class="tgt" id="b27" data-b="b27" data-h="8c9b9d09"><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b27"></div></div></div>
 <div class="foot"><div style="margin-bottom:.35rem">revisions</div>
+<div>2026-12-05 · board-route r3: one-tap posting, running board per project, author/judge/logger</div>
 <div>2026-12-05 · board-route r2: commenters are contributors, anonymous writes ruled out</div>
 <div>2026-12-05 · board: sketch-board route, r1 (26 commentable blocks, GitHub-issue comment store)</div>
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=3;
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=4, W="";
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -195,10 +196,25 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
      const txt=ta.value.trim(); if(!txt) return;
      const title='board:'+S+' \u203a '+b;
      const body=txt+'\n\n\u003c!-- b:'+b+' h:'+(bh(t)||'')+' r:'+REV+' --\u003e';
-     const u='https://github.com/'+R+'/issues/new?labels=board'
+     const gh='https://github.com/'+R+'/issues/new?labels=board'
        +'&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
-     window.open(u,'_blank','noopener');
-     hint.textContent='submitted? reload to see it';
+     if(!W){ window.open(gh,'_blank','noopener');
+       hint.textContent='submitted? reload to see it'; return; }
+     send.disabled=true; hint.textContent='posting\u2026';
+     fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({slug:S,bid:b,text:txt,hash:bh(t)||'',rev:REV})})
+      .then(r=>r.json().then(j=>r.ok?j:Promise.reject(new Error(j.error||('http '+r.status)))))
+      .then(j=>{
+        try{localStorage.removeItem(key);}catch(e){}
+        ta.value=''; box.classList.remove('on'); send.disabled=false;
+        hint.textContent='posted as #'+j.number;
+        renderOne({number:j.number,state:'open',author:j.author||'',text:txt,
+                   hash:bh(t)||'',created:new Date().toISOString(),url:j.url},b);
+        mark();
+      })
+      .catch(e=>{ send.disabled=false;
+        hint.textContent='couldn\u2019t save \u2014 opening github instead';
+        window.open(gh,'_blank','noopener'); });
    });
  });
  load();

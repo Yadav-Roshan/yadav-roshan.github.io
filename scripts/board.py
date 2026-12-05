@@ -327,7 +327,7 @@ font:400 .76rem/1.6 var(--mono);color:var(--mute)}
 
 JS = r"""
 (function(){
- const R=%(repo)s, S=%(slug)s, REV=%(rev)d;
+ const R=%(repo)s, S=%(slug)s, REV=%(rev)d, W=%(worker)s;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -414,10 +414,25 @@ JS = r"""
      const txt=ta.value.trim(); if(!txt) return;
      const title='board:'+S+' \u203a '+b;
      const body=txt+'\n\n\u003c!-- b:'+b+' h:'+(bh(t)||'')+' r:'+REV+' --\u003e';
-     const u='https://github.com/'+R+'/issues/new?labels=board'
+     const gh='https://github.com/'+R+'/issues/new?labels=board'
        +'&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
-     window.open(u,'_blank','noopener');
-     hint.textContent='submitted? reload to see it';
+     if(!W){ window.open(gh,'_blank','noopener');
+       hint.textContent='submitted? reload to see it'; return; }
+     send.disabled=true; hint.textContent='posting\u2026';
+     fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({slug:S,bid:b,text:txt,hash:bh(t)||'',rev:REV})})
+      .then(r=>r.json().then(j=>r.ok?j:Promise.reject(new Error(j.error||('http '+r.status)))))
+      .then(j=>{
+        try{localStorage.removeItem(key);}catch(e){}
+        ta.value=''; box.classList.remove('on'); send.disabled=false;
+        hint.textContent='posted as #'+j.number;
+        renderOne({number:j.number,state:'open',author:j.author||'',text:txt,
+                   hash:bh(t)||'',created:new Date().toISOString(),url:j.url},b);
+        mark();
+      })
+      .catch(e=>{ send.disabled=false;
+        hint.textContent='couldn\u2019t save \u2014 opening github instead';
+        window.open(gh,'_blank','noopener'); });
    });
  });
  load();
@@ -436,6 +451,14 @@ def cm_html(c: dict, show_bid: bool = False) -> str:
         f'<a href="{html.escape(c.get("url", ""))}" target="_blank" rel="noopener">github ↗</a>'
         f'</div><div class="txt">{html.escape(c.get("text", ""))}</div></div>'
     )
+
+
+def worker_url() -> str:
+    """One-tap posting endpoint. Empty means: fall back to the prefilled GitHub tab."""
+    p = os.path.join(BOARDS, "worker", "url.txt")
+    if os.path.exists(p):
+        return open(p, encoding="utf-8").read().strip()
+    return os.environ.get("BOARD_WORKER_URL", "").strip()
 
 
 def build(slug: str, quiet: bool = False) -> str:
@@ -523,7 +546,8 @@ def build(slug: str, quiet: bool = False) -> str:
                 parts.append(f'<div>{bits[1]} · {bits[2]}</div>')
         parts.append("</div>")
 
-    js = JS % {"repo": json.dumps(REPO), "slug": json.dumps(slug), "rev": rev}
+    js = JS % {"repo": json.dumps(REPO), "slug": json.dumps(slug), "rev": rev,
+               "worker": json.dumps(worker_url())}
     parts.append(f'<script>{js}</script></main></body></html>')
 
     out = out_path(slug)
