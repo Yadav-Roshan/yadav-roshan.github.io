@@ -199,8 +199,8 @@ def number_blocks(blocks: list[dict]) -> list[dict]:
 # comments: GitHub issues as the store
 # --------------------------------------------------------------------------- #
 
-def fetch_issues(slug: str) -> list[dict]:
-    """All board issues for this slug (open + closed). Agent-side, authenticated."""
+def fetch_issues(slug: str | None = None) -> list[dict]:
+    """Board issues (open+closed). slug=None returns every board, for the inbox."""
     raw = sh(["gh", "api", "--paginate",
               f"repos/{REPO}/issues?state=all&labels={LABEL}&per_page=100"])
     # gh --paginate concatenates JSON arrays/objects; normalise to a list
@@ -220,11 +220,12 @@ def fetch_issues(slug: str) -> list[dict]:
         if "pull_request" in it:
             continue
         m = BID_RE.match(it.get("title", ""))
-        if not m or m.group(1) != slug:
+        if not m or (slug is not None and m.group(1) != slug):
             continue
         body = it.get("body") or ""
         mm = MACHINE_RE.search(body)
         out.append({
+            "slug": m.group(1),
             "number": it["number"],
             "state": it["state"],
             "bid": mm.group(1) if mm else m.group(2),
@@ -712,6 +713,29 @@ def build_index():
     print(f"built board/index.html ({len(rows)} boards)")
 
 
+def cmd_inbox(args):
+    """Every open comment on every board — the proof that nothing was dropped.
+    Also flags comments whose board no longer exists (a per-slug query can't see them)."""
+    items = fetch_issues(None)
+    opens = [c for c in items if c["state"] == "open"]
+    if not opens:
+        print(f"inbox clear — 0 open ({len(items)} resolved)")
+        return
+    by_slug: dict[str, list] = {}
+    for c in opens:
+        by_slug.setdefault(c["slug"], []).append(c)
+    for slug in sorted(by_slug):
+        live = os.path.exists(src_path(slug))
+        flag = "" if live else "  ← BOARD GONE (no source); answer or close by hand"
+        print(f"\n{slug}  ({len(by_slug[slug])} open){flag}")
+        for c in sorted(by_slug[slug], key=lambda x: x["number"]):
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(
+                c["created"].replace("Z", "+00:00"))).days
+            print(f"  #{c['number']:<4} {c['bid']:<5} {age:>3}d  @{c.get('author','?'):<16} "
+                  f"{c['text'][:90].replace(chr(10), ' ')}")
+    print(f"\n{len(opens)} open across {len(by_slug)} board(s)")
+
+
 def cmd_status(args):
     if not os.path.isdir(SRC):
         print("no boards yet")
@@ -750,6 +774,7 @@ def main():
 
     p = sub.add_parser("status"); p.set_defaults(fn=cmd_status)
     p = sub.add_parser("index"); p.set_defaults(fn=lambda a: build_index())
+    p = sub.add_parser("inbox"); p.set_defaults(fn=cmd_inbox)
 
     args = ap.parse_args()
     args.fn(args)
