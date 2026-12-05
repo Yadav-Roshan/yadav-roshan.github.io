@@ -661,7 +661,9 @@ def build(slug: str, quiet: bool = False) -> str:
     meta, body, raw = read_source(slug)
     blocks = number_blocks(parse_blocks(body))
     cache = read_cache(slug)
-    snap = {c["bid"]: c for c in cache.get("comments", [])}
+    snap: dict[str, list] = {}
+    for c in cache.get("comments", []):
+        snap.setdefault(c["bid"], []).append(c)
     rev = int(meta.get("rev", "1"))
     title = meta.get("title", slug)
     status = meta.get("status", "open")
@@ -736,7 +738,7 @@ def build(slug: str, quiet: bool = False) -> str:
         else:
             inner = ""
         if bid:
-            baked = [c for c in snap.values() if c["bid"] == bid]
+            baked = snap.get(bid, [])
             baked_html = "".join(cm_html(c) for c in sorted(baked, key=lambda x: x["number"]))
             cls = "blk has-open" if any(c["state"] == "open" for c in baked) else "blk"
             parts.append(f'<div class="{cls}" data-blk="{bid}"><div class="tgt" id="{bid}" '
