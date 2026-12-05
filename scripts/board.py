@@ -658,18 +658,22 @@ def cmd_publish(args):
     print(f"pushed: {msg}")
 
     url = page_url(slug)
-    deadline = time.time() + 120
+    deadline = time.time() + 300
     while time.time() < deadline:
         try:
-            with urllib.request.urlopen(url, timeout=10) as r:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) board-publish-check",
+                "Cache-Control": "no-cache"})
+            with urllib.request.urlopen(req, timeout=15) as r:
                 page = r.read().decode("utf-8", "replace")
             if f"<b>r{rev}</b>" in page and slug in page:
                 print(f"live ✓ {url}  r{rev}")
                 return
-        except Exception:
-            pass
-        time.sleep(6)
-    print(f"pushed but not live yet: {url} (Pages build usually <90s)", file=sys.stderr)
+            last = f"page up but stale (wanted r{rev})"
+        except Exception as e:
+            last = f"{type(e).__name__}: {e}"
+        time.sleep(8)
+    print(f"pushed but not live yet: {url} — last check: {last}", file=sys.stderr)
 
 
 def build_index():
@@ -745,6 +749,7 @@ def main():
     p.set_defaults(fn=cmd_publish)
 
     p = sub.add_parser("status"); p.set_defaults(fn=cmd_status)
+    p = sub.add_parser("index"); p.set_defaults(fn=lambda a: build_index())
 
     args = ap.parse_args()
     args.fn(args)
