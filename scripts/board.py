@@ -724,7 +724,7 @@ def cmd_status(args):
         cache = read_cache(slug)
         open_n = sum(1 for c in cache.get("comments", []) if c["state"] == "open")
         built = os.path.exists(out_path(slug))
-        print(f"{slug:24s} r{meta.get('rev','?'):>3s}  {meta.get('status','?'):10s}  "
+        print(f"{slug:24s} r{meta.get('rev','?'):<3s}  {meta.get('status','?'):10s}  "
               f"{open_n} open  {'built' if built else 'NOT BUILT'}  {page_url(slug)}")
 
 
