@@ -438,7 +438,7 @@ JS = r"""
 
  function renderOne(c, block){
    const box=q('.cm[data-for="'+block+'"]'); if(!box) return;
-   const d=el('div','c '+c.state); d.setAttribute('data-at',c.created||'');
+   const d=el('div','c '+(c.state==='open'?'open':'done')); d.setAttribute('data-at',c.created||'');
    const m=el('div','meta');
    m.appendChild(el('span',null,'#'+c.number));
    if(c.author) m.appendChild(el('span','who','@'+c.author));
@@ -638,9 +638,10 @@ def cm_html(c: dict, show_bid: bool = False) -> str:
     """One comment, escaped. Used for the baked snapshot and the unplaced band."""
     who = f'<span class="who">@{html.escape(c["author"])}</span>' if c.get("author") else ""
     bid = f'<span>{html.escape(c["bid"])}</span>' if show_bid else ""
-    state = "open" if c["state"] == "open" else "resolved"
+    state = "open" if c["state"] == "open" else "closed"
+    cls = "open" if c["state"] == "open" else "done"
     return (
-        f'<div class="c {c["state"]}" data-at="{html.escape(c.get("created","") or "")}">'
+        f'<div class="c {cls}" data-at="{html.escape(c.get("created","") or "")}">'
         f'<div class="meta"><span>#{c["number"]}</span>{who}'
         f'{bid}<span>{state}</span><span>{(c.get("created") or "")[:10]}</span>'
         f'<a href="{html.escape(c.get("url", ""))}" target="_blank" rel="noopener">github ↗</a>'

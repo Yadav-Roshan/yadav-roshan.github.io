@@ -172,7 +172,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <header class="titleblock">
 <div class="tb-head"><h1>Sketch boards — how we plan together</h1></div>
 <dl class="tb-fields">
-<div><dt>rev</dt><dd>r7</dd></div>
+<div><dt>rev</dt><dd>r8</dd></div>
 <div><dt>status</dt><dd>open</dd></div>
 <div><dt>doubts</dt><dd class="open">1 open <a class="chip" href="#b21">b21</a></dd></div>
 <div><dt>voices</dt><dd class="voices">@Yadav-Roshan</dd></div>
@@ -207,9 +207,9 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <div class="blk" data-blk="b19"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
 <div class="blk" data-blk="b20"><div class="tgt" id="b20" data-b="b20" data-h="6fe07ae7"><h3>Posting — one tap, no GitHub detour</h3><div class="cm" data-for="b20"></div></div></div>
 <div class="blk has-open" data-blk="b21"><div class="tgt" id="b21" data-b="b21" data-h="eac86230"><p>"Post comment" posts straight from the page: a small Cloudflare Worker holds a token scoped to issues on this one repo and opens the issue for you, so GitHub never appears in the way. Until that endpoint is deployed the button falls back to the prefilled GitHub tab, so nothing typed is ever lost. The token lives only in the Worker — never in the page.</p><div class="cm" data-for="b21"><div class="c open" data-at="2026-12-05T17:49:02Z"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>open</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
-<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c closed" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>resolved</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
+<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c done" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
 <div class="blk" data-blk="b23"><div class="tgt" id="b23" data-b="b23" data-h="8356987d"><p>A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.</p><div class="cm" data-for="b23"></div></div></div>
-<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c closed" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>resolved</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
+<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c done" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
 <div class="blk" data-blk="b25"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.</p><div class="cm" data-for="b25"></div></div></div>
 <div class="blk" data-blk="b26"><div class="tgt" id="b26" data-b="b26" data-h="2d180769"><h2>The lifecycle, in six states</h2><div class="cm" data-for="b26"></div></div></div>
 <div class="blk"><div class="steps"><button class="step" type="button" aria-expanded="false"><span class="n">01</span><b>Seed</b><span class="d">A task becomes a board when a decision needs a second reader, or when we will come back to it. One project, one running board; the slug is fixed for life.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">02</span><b>Draft</b><span class="d">Written, not shared. Comments work, but nobody is invited yet.</span></button><button class="step" type="button" aria-expanded="false" aria-current="step"><span class="n">03</span><b>Open</b><span class="d">Link shared. Every comment becomes an issue; every answer becomes a new revision with a commit message naming the change.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">04</span><b>Decided</b><span class="d">Open questions turn into settled calls, each pointing at the issue that settled it. The gate is zero open comments, and it is not negotiable.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">05</span><b>Shipped</b><span class="d">The thing exists and the board links to it. Still commentable, because reality contradicts plans.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">06</span><b>Archived</b><span class="d">Dead or replaced by another board. The page stays reachable forever; never deleted, because a dead board is cheap and a rotted link is not.</span></button></div></div>
@@ -220,6 +220,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
 <div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
 <div class="foot" id="revisions"><div>revisions</div>
+<div class="rev"><b>c063296</b><span>2026-12-06</span><span>board-route r7: title block tightening, doubt chips, voices truncation</span></div>
 <div class="rev"><b>abbda95</b><span>2026-12-05</span><span>board-route r6: legible title block, gutter comment control, doubt links</span></div>
 <div class="rev"><b>13a3660</b><span>2026-12-05</span><span>board-route r5: drawing-sheet layout, lifecycle steps, doubt flow, comments-per-block</span></div>
 <div class="rev"><b>7042579</b><span>2026-12-05</span><span>board-route r4: page posts through the worker when a URL exists, falls back to GitHub</span></div>
@@ -229,7 +230,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=7, W="";
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=8, W="";
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -238,7 +239,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 
  function renderOne(c, block){
    const box=q('.cm[data-for="'+block+'"]'); if(!box) return;
-   const d=el('div','c '+c.state); d.setAttribute('data-at',c.created||'');
+   const d=el('div','c '+(c.state==='open'?'open':'done')); d.setAttribute('data-at',c.created||'');
    const m=el('div','meta');
    m.appendChild(el('span',null,'#'+c.number));
    if(c.author) m.appendChild(el('span','who','@'+c.author));
