@@ -290,18 +290,20 @@ a{color:var(--ink)}
 /* ---------- title block: a real drawing sheet header ---------- */
 .titleblock{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(238,192,106,.055),rgba(11,27,51,.2));margin-bottom:1.5rem}
 .tb-head{padding:1.15rem 1.2rem .95rem;border-bottom:1px solid var(--rule)}
-.tb-head h1{font:400 clamp(1.65rem,1.05rem+2vw,2.45rem)/1.08 var(--serif);color:var(--ink);text-wrap:balance}
+.tb-head h1{font:400 clamp(1.9rem,1.2rem+2.6vw,2.95rem)/1.05 var(--serif);color:var(--ink);text-wrap:balance}
 .tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
-.tb-fields>div{padding:.55rem .85rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tb-fields>div{padding:.6rem .85rem;border-right:1px solid rgba(239,233,218,.22);border-bottom:1px solid rgba(239,233,218,.22)}
 .tb-fields>div:last-child{border-right:0}
-.tb-fields dt{font:500 .68rem/1.5 var(--sans);color:var(--mute)}
-.tb-fields dd{font:400 1.02rem/1.3 var(--serif);color:var(--ink);margin-top:.1rem}
+.tb-fields dt{font:500 .72rem/1.5 var(--sans);color:#9CA7BA}
+.tb-fields dd{font:400 1.12rem/1.3 var(--serif);color:var(--ink);margin-top:.12rem}
 .tb-fields dd.open{color:var(--red)}
+.tb-fields dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(228,87,46,.55);margin-right:.35rem}
+.tb-fields dd a:hover{color:var(--red);border-color:var(--red)}
 .chrome{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:.5rem .85rem;
 border-bottom:1px solid var(--rule);font:500 .74rem/1.5 var(--sans);color:var(--mute)}
 .chrome .live{color:var(--green)}
 .chrome .live.bad{color:var(--red)}
-.chrome a{text-decoration:none;border-bottom:1px dotted var(--rule)}
+.chrome a{text-decoration:none;border-bottom:1px dotted rgba(239,233,218,.4)}
 .chrome a:hover{color:var(--gold);border-color:var(--gold)}
 .chrome button{font:500 .74rem/1 var(--sans);color:var(--mute);background:transparent;
 border:1px solid var(--rule);padding:.4rem .55rem;min-height:32px;cursor:pointer;margin-left:auto}
@@ -330,19 +332,24 @@ padding:.06em .3em;color:#F0D9A8;border-radius:2px}
 pre code{background:0;padding:0;color:inherit;font-size:1em}
 
 /* block address lives in the margin, like a part label on a drawing */
-.addr{font:500 .7rem/1 var(--mono);color:var(--mute);text-decoration:none;
-border-bottom:1px dotted transparent;padding:.15rem 0}
-.addr:hover,.tgt:hover .addr{color:var(--gold);border-color:var(--gold)}
+.addr{font:500 .78rem/1 var(--mono);color:#A9B4C6;text-decoration:none;
+padding:.2rem .3rem;border:1px solid transparent}
+.addr:hover,.tgt:hover .addr{color:var(--gold);border-color:rgba(238,192,106,.45);background:rgba(238,192,106,.07)}
+.addr::after{content:" \\2726";font-size:.7em;opacity:0}
+.addr:hover::after,.tgt:hover .addr::after{opacity:.75}
 @media(min-width:760px){
- .tgt{padding-left:3.4rem}
- .addr{position:absolute;left:0;top:.42rem;border:0}
- .addr:hover{border:0}
+ .tgt{padding-left:3.9rem}
+ .addr{position:absolute;left:0;top:.44rem}
+ .cmbtn{position:absolute;left:0;top:2.15rem;margin:0}
+}
+@media(max-width:759px){
+ .cmbtn{float:right;margin:.2rem 0 .4rem .5rem}
 }
 
 /* comment affordance */
-.cmbtn{font:500 .72rem/1 var(--sans);color:var(--mute);background:transparent;
+.cmbtn{font:500 .74rem/1 var(--sans);color:#A9B4C6;background:rgba(4,10,22,.35);
 border:1px solid var(--rule);min-width:34px;min-height:34px;cursor:pointer;
-padding:.3rem .45rem;margin-left:.45rem;vertical-align:middle}
+padding:.3rem .45rem;vertical-align:middle}
 .cmbtn:hover{color:var(--gold);border-color:var(--gold)}
 .cmbtn.has{color:var(--red);border-color:rgba(228,87,46,.5)}
 .box{display:none;margin:.55rem 0 1rem;border:1px solid var(--rule);background:rgba(4,10,22,.35)}
@@ -539,7 +546,7 @@ JS = r"""
  if(fill) fill.addEventListener('click',function(){
    var on=document.body.classList.toggle('only-open');
    fill.setAttribute('aria-pressed', on?'true':'false');
-   fill.textContent = on?'show everything':'only open doubts';
+   fill.textContent = on?'show everything':'only blocks with doubts ('+qa('.c.open').length+')';
  });
  try{
    var seenKey='board:'+S+':seen', seenTs=Number(localStorage.getItem(seenKey)||0);
@@ -663,6 +670,8 @@ def build(slug: str, quiet: bool = False) -> str:
     hist_rows = [h.split("|", 2) for h in hist.splitlines() if h.strip()]
 
     open_n = sum(1 for c in cache.get("comments", []) if c["state"] == "open")
+    open_bids = [c["bid"] for c in cache.get("comments", []) if c["state"] == "open"]
+    doubt_links = "".join(f'<a href="#{b}">{b}</a>' for b in open_bids if b)
     voices = sorted({c.get("author") for c in cache.get("comments", []) if c.get("author")})
 
     parts: list[str] = []
@@ -678,15 +687,15 @@ def build(slug: str, quiet: bool = False) -> str:
 <dl class="tb-fields">
 <div><dt>rev</dt><dd>r{rev}</dd></div>
 <div><dt>status</dt><dd>{html.escape(status)}</dd></div>
-<div><dt>redlines</dt><dd class="{'open' if open_n else ''}">{open_n} open</dd></div>
+<div><dt>open doubts</dt><dd class="{'open' if open_n else ''}">{open_n} live {doubt_links}</dd></div>
 <div><dt>voices</dt><dd>{html.escape(voices_txt)}</dd></div>
 <div><dt>date</dt><dd>{html.escape(date)}</dd></div>
 <div><dt>sheet</dt><dd>1 / 1</dd></div>
 </dl>
-<div class="chrome"><span class="live">snapshot</span>
+<div class="chrome"><span class="live">reading github</span>
 <a href="https://github.com/{REPO}/blob/main/{os.path.relpath(src_path(slug), ROOT)}">source</a>
 <a href="#revisions">revisions</a>
-<button id="fill" type="button" aria-pressed="false">only open doubts</button>
+<button id="fill" type="button" aria-pressed="false">only blocks with doubts ({open_n})</button>
 </div>
 </header>""")
     if meta.get("sub"):
