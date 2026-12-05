@@ -291,12 +291,17 @@ a{color:var(--ink)}
 .titleblock{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(238,192,106,.055),rgba(11,27,51,.2));margin-bottom:1.5rem}
 .tb-head{padding:1.15rem 1.2rem .95rem;border-bottom:1px solid var(--rule)}
 .tb-head h1{font:400 clamp(1.9rem,1.2rem+2.6vw,2.95rem)/1.05 var(--serif);color:var(--ink);text-wrap:balance}
-.tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
+.tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr))}
 .tb-fields>div{padding:.6rem .85rem;border-right:1px solid rgba(239,233,218,.22);border-bottom:1px solid rgba(239,233,218,.22)}
 .tb-fields>div:last-child{border-right:0}
 .tb-fields dt{font:500 .72rem/1.5 var(--sans);color:#9CA7BA}
 .tb-fields dd{font:400 1.12rem/1.3 var(--serif);color:var(--ink);margin-top:.12rem}
 .tb-fields dd.open{color:var(--red)}
+.tb-fields dd .chip{display:inline-block;font:500 .72rem/1 var(--mono);padding:.22rem .36rem;
+border:1px solid rgba(228,87,46,.5);color:var(--red);text-decoration:none;margin-left:.35rem;
+vertical-align:.08em}
+.tb-fields dd .chip:hover{background:rgba(228,87,46,.14)}
+.tb-fields dd.voices{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-fields dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(228,87,46,.55);margin-right:.35rem}
 .tb-fields dd a:hover{color:var(--red);border-color:var(--red)}
 .chrome{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:.5rem .85rem;
@@ -671,7 +676,7 @@ def build(slug: str, quiet: bool = False) -> str:
 
     open_n = sum(1 for c in cache.get("comments", []) if c["state"] == "open")
     open_bids = [c["bid"] for c in cache.get("comments", []) if c["state"] == "open"]
-    doubt_links = "".join(f'<a href="#{b}">{b}</a>' for b in open_bids if b)
+    doubt_links = "".join(f'<a class="chip" href="#{b}">{b}</a>' for b in open_bids if b)
     voices = sorted({c.get("author") for c in cache.get("comments", []) if c.get("author")})
 
     parts: list[str] = []
@@ -687,10 +692,10 @@ def build(slug: str, quiet: bool = False) -> str:
 <dl class="tb-fields">
 <div><dt>rev</dt><dd>r{rev}</dd></div>
 <div><dt>status</dt><dd>{html.escape(status)}</dd></div>
-<div><dt>open doubts</dt><dd class="{'open' if open_n else ''}">{open_n} live {doubt_links}</dd></div>
-<div><dt>voices</dt><dd>{html.escape(voices_txt)}</dd></div>
+<div><dt>doubts</dt><dd class="{'open' if open_n else ''}">{open_n} open {doubt_links}</dd></div>
+<div><dt>voices</dt><dd class="voices">{html.escape(voices_txt)}</dd></div>
 <div><dt>date</dt><dd>{html.escape(date)}</dd></div>
-<div><dt>sheet</dt><dd>1 / 1</dd></div>
+<div><dt>sheet</dt><dd>1</dd></div>
 </dl>
 <div class="chrome"><span class="live">reading github</span>
 <a href="https://github.com/{REPO}/blob/main/{os.path.relpath(src_path(slug), ROOT)}">source</a>

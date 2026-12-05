@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 6
+rev: 7
 status: open
 ---
 

@@ -33,12 +33,17 @@ a{color:var(--ink)}
 .titleblock{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(238,192,106,.055),rgba(11,27,51,.2));margin-bottom:1.5rem}
 .tb-head{padding:1.15rem 1.2rem .95rem;border-bottom:1px solid var(--rule)}
 .tb-head h1{font:400 clamp(1.9rem,1.2rem+2.6vw,2.95rem)/1.05 var(--serif);color:var(--ink);text-wrap:balance}
-.tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
+.tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr))}
 .tb-fields>div{padding:.6rem .85rem;border-right:1px solid rgba(239,233,218,.22);border-bottom:1px solid rgba(239,233,218,.22)}
 .tb-fields>div:last-child{border-right:0}
 .tb-fields dt{font:500 .72rem/1.5 var(--sans);color:#9CA7BA}
 .tb-fields dd{font:400 1.12rem/1.3 var(--serif);color:var(--ink);margin-top:.12rem}
 .tb-fields dd.open{color:var(--red)}
+.tb-fields dd .chip{display:inline-block;font:500 .72rem/1 var(--mono);padding:.22rem .36rem;
+border:1px solid rgba(228,87,46,.5);color:var(--red);text-decoration:none;margin-left:.35rem;
+vertical-align:.08em}
+.tb-fields dd .chip:hover{background:rgba(228,87,46,.14)}
+.tb-fields dd.voices{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-fields dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(228,87,46,.55);margin-right:.35rem}
 .tb-fields dd a:hover{color:var(--red);border-color:var(--red)}
 .chrome{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:.5rem .85rem;
@@ -167,12 +172,12 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <header class="titleblock">
 <div class="tb-head"><h1>Sketch boards — how we plan together</h1></div>
 <dl class="tb-fields">
-<div><dt>rev</dt><dd>r6</dd></div>
+<div><dt>rev</dt><dd>r7</dd></div>
 <div><dt>status</dt><dd>open</dd></div>
-<div><dt>open doubts</dt><dd class="open">1 live <a href="#b21">b21</a></dd></div>
-<div><dt>voices</dt><dd>@Yadav-Roshan</dd></div>
+<div><dt>doubts</dt><dd class="open">1 open <a class="chip" href="#b21">b21</a></dd></div>
+<div><dt>voices</dt><dd class="voices">@Yadav-Roshan</dd></div>
 <div><dt>date</dt><dd>2026-12-05</dd></div>
-<div><dt>sheet</dt><dd>1 / 1</dd></div>
+<div><dt>sheet</dt><dd>1</dd></div>
 </dl>
 <div class="chrome"><span class="live">reading github</span>
 <a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/blob/main/board\src\board-route.md">source</a>
@@ -215,6 +220,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
 <div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
 <div class="foot" id="revisions"><div>revisions</div>
+<div class="rev"><b>abbda95</b><span>2026-12-05</span><span>board-route r6: legible title block, gutter comment control, doubt links</span></div>
 <div class="rev"><b>13a3660</b><span>2026-12-05</span><span>board-route r5: drawing-sheet layout, lifecycle steps, doubt flow, comments-per-block</span></div>
 <div class="rev"><b>7042579</b><span>2026-12-05</span><span>board-route r4: page posts through the worker when a URL exists, falls back to GitHub</span></div>
 <div class="rev"><b>7e0924d</b><span>2026-12-05</span><span>board-route r3: one-tap posting, running board per project, author/judge/logger</span></div>
@@ -223,7 +229,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=6, W="";
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=7, W="";
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
