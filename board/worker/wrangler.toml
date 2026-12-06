@@ -1,0 +1,15 @@
+name = "board-comments"
+main = "comment.js"
+compatibility_date = "2026-11-01"
+
+# No routes: the Worker is reached at its workers.dev host, and the page calls it
+# cross-origin (CORS is handled inside the Worker, origin allowlisted).
+#
+# Deploy:
+#   cd board/worker
+#   npx wrangler login          # browser OAuth, one time
+#   npx wrangler secret put GH_TOKEN
+#   npx wrangler deploy         # prints https://board-comments.<subdomain>.workers.dev
+#
+# Then: echo "https://board-comments.<subdomain>.workers.dev" > url.txt
+#       python ../../scripts/board.py publish <slug> --bump
