@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 10
+rev: 11
 status: open
 ---
 
@@ -18,7 +18,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 
 1. Open the board link on your phone.
 2. Tap `+` next to the paragraph you have a doubt about, or tap `#b07` to copy the address for a chat message.
-3. Type the doubt, hit "Post comment". It posts from the page itself once the write endpoint is live; until then it opens GitHub with everything already filled in, one tap to submit.
+3. Type the doubt, hit "Post comment". GitHub opens with the title, label and body already filled in — one tap and it is in.
 4. It appears under that paragraph with your name on it. When the agent answers, it turns green and says what changed.
 
 ## Why GitHub issues and not a comment widget
@@ -27,7 +27,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 - The public repo's issues API sends `access-control-allow-origin: *`, so the page renders comments with no token in the browser and no server anywhere.
 - The agent reads the same store with `gh issue list` — no scraping, no second database to keep in sync.
 - Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.
-- Disqus and Giscus want an account, an iframe and ownership of the data. The only extra piece here is a Worker for one-tap posting, and it writes into this same issue store — so there is still exactly one place comments live.
+- Disqus and Giscus want an account, an iframe and ownership of the data. Writing here needs a GitHub identity and nothing else — no server to keep awake, no key to leak, still one place comments live.
 
 ## What "resolved" is allowed to mean
 
@@ -47,13 +47,13 @@ Every research board carries a "What people actually say" section, and every cla
 
 ## What this costs
 
-Nothing to run and nothing to pay. GitHub Pages and issues are already free, the Worker stays inside the free tier, and the whole tool is one Python file plus that Worker. No database. One token, scoped to issues on this repo, re-minted once a year.
+Nothing to run and nothing to pay. GitHub Pages and issues are already free, and the whole tool is one Python file plus a markdown source per board. No database, no server, no token, nothing to rotate.
 
 ## Open questions and settled calls
 
-### Posting — one tap, no GitHub detour
+### Posting — one tap on GitHub, nothing running anywhere
 
-"Post comment" posts straight from the page: a small Cloudflare Worker holds a token scoped to issues on this one repo and opens the issue for you, so GitHub never appears in the way. Until that endpoint is deployed the button falls back to the prefilled GitHub tab, so nothing typed is ever lost. The token lives only in the Worker — never in the page.
+Writing needs a GitHub identity, and that is the one thing a static page cannot fake without either a key visible to every visitor or a server always awake. So posting is: type, hit post, GitHub opens with the title, label and body already filled in, one tap. Everything else — reading comments, rendering them under the right block, resolving issues — needs no account and no service, because the issues API is public and CORS-open. No laptop process, no Worker, no token in the page.
 
 ### One board per project — decided: running
 
