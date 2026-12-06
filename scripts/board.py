@@ -871,6 +871,18 @@ def cmd_publish(args):
         die(f"refusing to publish: open comments {lost} are not rendered "
             f"(would silently drop them)")
 
+    # other sessions commit to this same repo; never carry their work out with a board push
+    try:
+        ahead = sh(["git", "rev-list", "--count", "origin/main..HEAD"]).strip()
+        if ahead and int(ahead) > 0:
+            files = sh(["git", "diff", "--name-only", "origin/main..HEAD"]).split()
+            foreign = [f for f in files if not (f.startswith("board/") or f == "scripts/board.py")]
+            if foreign:
+                print("warn: local commits ahead of origin/main touch other work "
+                      f"({', '.join(foreign[:3])}) — push those yourself first", file=sys.stderr)
+    except (SystemExit, ValueError):
+        pass
+
     msg = args.message or f"board/{slug}: r{rev} ({len(open_ids)} open comments)"
     sh(["git", "add", "--", "board", "scripts/board.py"])
     sh(["git", "commit", "-m", msg], check=False)

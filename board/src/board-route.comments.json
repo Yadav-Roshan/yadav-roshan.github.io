@@ -1,6 +1,6 @@
 {
  "slug": "board-route",
- "fetched": "2026-12-06 14:37 UTC",
+ "fetched": "2026-12-06 14:43 UTC",
  "comments": [
   {
    "slug": "board-route",
@@ -50,7 +50,7 @@
   {
    "slug": "board-route",
    "number": 8,
-   "state": "open",
+   "state": "closed",
    "bid": "b21",
    "hash": "eac86230",
    "rev": 3,
@@ -59,8 +59,8 @@
    "url": "https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8",
    "author": "Yadav-Roshan",
    "created": "2026-12-05T17:49:02Z",
-   "closed": "",
-   "comments": 1
+   "closed": "2026-12-06T14:43:20Z",
+   "comments": 2
   }
  ]
 }
