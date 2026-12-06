@@ -6,7 +6,7 @@
 <title>Training log &middot; Roshan Kumar Yadav</title>
 <meta name="description" content="My Hevy log, unedited: sessions, hours under the bar, weekly consistency, barbell bests and the notes I write between sets.">
 <link rel="canonical" href="https://yadavroshan.com.np/pages/training/">
-<meta name="theme-color" content="#080f26">
+<meta name="theme-color" content="#08102a">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Training log &middot; Roshan Kumar Yadav">
 <meta property="og:description" content="93 sessions, 159 hours under the bar, the weeks I skipped, and the notes I type between sets.">
@@ -23,9 +23,9 @@
   @font-face{font-family:"Instrument Serif";src:url(../../assets/ins-r.woff2) format("woff2");font-display:swap}
   @font-face{font-family:Inter;src:url(../../assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap}
   :root{
-    --bg:#080f26;--card:rgba(7,13,32,.86);
-    --ink:#f7f2e6;--body:#ded8ca;--mute:#a9a493;--gold:#eec06a;
-    --rule:rgba(247,242,230,.14);--rule-soft:rgba(215,226,255,.12);
+    --bg:#08102a;--card:rgba(14,26,67,.92);
+    --ink:#eef3fb;--body:#c3cfe2;--mute:#9db0c9;--accent:#ffffff;
+    --rule:rgba(233,238,250,.14);--rule-soft:rgba(215,226,255,.12);
     --serif:"Instrument Serif",Georgia,serif;
     --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -39,8 +39,8 @@
   #skywrap::after{content:"";position:absolute;inset:0;z-index:1;
     background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.2) .55px,rgba(255,255,255,0) .95px);
     background-size:3px 3px;mix-blend-mode:soft-light;opacity:.85}
-  a{color:var(--gold)}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
   .wrap{position:relative;z-index:2;max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2rem) var(--pad) clamp(2rem,6vw,4rem)}
   .card{background:var(--card);border:1px solid rgba(215,226,255,.18);border-radius:12px;
     box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 26px 52px -24px rgba(0,2,10,.8);
@@ -50,8 +50,8 @@
   .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font:600 .72rem/1 var(--mono);
     letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
   .kicker .back{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem .7rem;border-radius:999px;
-    text-decoration:none;color:var(--ink);background:rgba(238,192,106,.12);border:1px solid rgba(238,192,106,.5);letter-spacing:.08em}
-  .kicker .back:hover{background:rgba(238,192,106,.22);color:#fff}
+    text-decoration:none;color:var(--ink);background:rgba(233,238,250,.12);border:1px solid rgba(233,238,250,.5);letter-spacing:.08em}
+  .kicker .back:hover{background:rgba(233,238,250,.22);color:#fff}
   .kicker .dot{opacity:.45}
   h1{font:400 clamp(2rem,1.3rem + 2.6vw,3rem)/1.05 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:.7rem 0 .5rem}
   .lede{max-width:56ch;font-size:clamp(1.04rem,.98rem + .25vw,1.16rem);line-height:1.62;color:var(--body);text-wrap:pretty}
@@ -71,14 +71,14 @@
   /* the twelve weeks */
   .chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:.28rem;margin-top:1.5rem}
   .bar{display:grid;grid-template-rows:1.1rem 104px auto;justify-items:center;row-gap:.22rem;min-width:0}
-  .bar .h{font:600 .6rem/1 var(--mono);color:var(--gold);opacity:.9}
-  .bar .fill{align-self:end;width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#f0c473,rgba(238,192,106,.28));
-    box-shadow:0 0 0 1px rgba(238,192,106,.22) inset}
+  .bar .h{font:600 .6rem/1 var(--mono);color:var(--accent);opacity:.9}
+  .bar .fill{align-self:end;width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#b7d1f0,rgba(233,238,250,.28));
+    box-shadow:0 0 0 1px rgba(233,238,250,.22) inset}
   .bar.zero .fill{background:rgba(215,226,255,.12);box-shadow:none}
   .bar.zero .h{color:var(--mute);opacity:.5}
   .bar .lb{font:500 .56rem/1.2 var(--mono);letter-spacing:.02em;color:var(--mute);white-space:nowrap;
     transform:rotate(-90deg) translateX(-2px);width:100%;text-align:center;height:2.4rem;overflow:hidden}
-  .bar:hover .fill{background:linear-gradient(180deg,#ffe3a0,#f0c473)}
+  .bar:hover .fill{background:linear-gradient(180deg,#ffe3a0,#b7d1f0)}
   .cap{margin-top:.5rem;font-size:.86rem;line-height:1.6;color:var(--mute);max-width:62ch}
   @media (max-width:560px){
     /* phone columns are ~27px: a 4-character value does not fit, so the
@@ -95,7 +95,7 @@
     padding:.62rem 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
   .bests .lift{color:var(--ink);font-size:.98rem}
   .bests .set{font-variant-numeric:tabular-nums}
-  .bests .set b{font:600 1rem/1 var(--mono);color:#ffe2ab}
+  .bests .set b{font:600 1rem/1 var(--mono);color:#eef3fb}
   .bests .cnt{font:500 .72rem/1 var(--mono);letter-spacing:.04em;color:var(--mute);grid-column:1/2}
   .bests .d{font:500 .72rem/1 var(--mono);color:var(--mute);grid-column:2/3;grid-row:2;text-align:right}
   @media (min-width:620px){
@@ -110,23 +110,23 @@
   .sessions .d{font:500 .72rem/1.4 var(--mono);color:var(--mute);letter-spacing:.02em;white-space:nowrap}
   .sessions .nm{color:var(--ink);font-size:.95rem}
   .sessions .vol{font:500 .72rem/1.4 var(--mono);color:var(--mute);white-space:nowrap;text-align:right}
-  .sessions .q{grid-column:2/-1;font-size:.85rem;line-height:1.5;font-style:italic;color:#c9c1ad}
+  .sessions .q{grid-column:2/-1;font-size:.85rem;line-height:1.5;font-style:italic;color:#9db0c9}
   .sessions .q:empty{display:none}
 
   .split{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
   .split span{font:500 .8rem/1 var(--sans);color:#f4efe2;padding:.45rem .6rem;border-radius:7px;
     background:rgba(255,255,255,.07);border:1px solid rgba(214,226,255,.18)}
-  .split i{font-style:normal;color:var(--gold);font-variant-numeric:tabular-nums}
+  .split i{font-style:normal;color:var(--accent);font-variant-numeric:tabular-nums}
 
   footer{color:var(--mute);font-size:.86rem;line-height:1.7}
   footer p{max-width:60ch}
   footer p+p{margin-top:.6rem}
-  .meta{display:flex;flex-wrap:wrap;gap:.35rem;font:500 .72rem/1.5 var(--mono);letter-spacing:.04em;color:#c9c1ad;margin-bottom:.7rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.35rem;font:500 .72rem/1.5 var(--mono);letter-spacing:.04em;color:#9db0c9;margin-bottom:.7rem}
   .meta .dot{opacity:.45}
   .hevy{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-top:.9rem;padding:.5rem .9rem;border-radius:999px;
-    text-decoration:none;font:600 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
-    border:1px solid rgba(238,192,106,.5)}
-  .hevy:hover{background:rgba(238,192,106,.14)}
+    text-decoration:none;font:600 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    border:1px solid rgba(233,238,250,.5)}
+  .hevy:hover{background:rgba(233,238,250,.14)}
   @media (max-width:760px){
     .wrap{padding:1rem .8rem 2.4rem}
     .card{border-radius:10px;padding:1.15rem 1rem 1.3rem}
