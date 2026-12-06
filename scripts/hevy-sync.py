@@ -254,16 +254,12 @@ def block_home(d: dict) -> str:
     if last:
         bits = [b for b in (f"{last.get('exercises')} exercises" if last.get("exercises") else "",
                             f"{fmt_int(last.get('volume', 0))} kg moved" if last.get("volume") else "") if b]
-        last_line = (f'<p class="tlast">Last logged: <b>{last.get("name")}</b> · '
-                     f'{fmt_date(last.get("date"))}' + (" · " + " · ".join(bits) if bits else "") + "</p>")
+        last_line = (f'<p class="tlast">Last logged: <b>{last.get("name")}</b>, '
+                     f'{fmt_date(last.get("date"))}' + (", " + ", ".join(bits) if bits else "") + "</p>")
     thru = fmt_date(d["generated"][:10])
     gap = d.get("not_exported") or 0
-    count_label = "sessions in the log" + (f" · {d['workouts_hevy']} on Hevy" if gap else "")
-    return f"""<div class="tstrip">
-          <div><b>{d['workouts']}</b><span>{count_label}</span></div>
-          <div><b>{d['hours']:.0f} h</b><span>under the bar, all-time</span></div>
-          <div><b>{d['last7']}</b><span>logged in the 7 days to {thru}</span></div>
-        </div>
+    count_label = f" (Hevy counts {d['workouts_hevy']})" if gap else ""
+    return f"""<p class="tlast">{d['workouts']} sessions in the log{count_label}, {d['hours']:.0f} hours under the bar all-time, {d['last7']} in the seven days to {thru}.</p>
         {last_line}"""
 
 

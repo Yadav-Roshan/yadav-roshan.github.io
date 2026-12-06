@@ -25,12 +25,12 @@
 
   /* One type idea carried hard: Instrument Serif for the name, the section
      headings and every figure; Inter for reading; mono for dates only.
-     Four values, one accent — gold marks the section numbers and link
-     hairlines, and nothing else. No cards in cards, no glass, no shadows. */
+     Gold appears in link underlines and nowhere else. No cards in cards,
+     no glass, no shadows, no numerals. */
   :root{
     --bg:#080f26;
-    --card:rgba(8,15,38,.93);
-    --ink:#f7f2e6; --body:#ded8ca; --mute:#a9a493;
+    --card:#0b1430;
+    --ink:#f7f2e6; --body:#ded8ca; --mute:#b6b1a0;
     --gold:#eec06a; --rule:rgba(247,242,230,.16); --rule-soft:rgba(247,242,230,.1);
     --serif:"Instrument Serif",Georgia,serif;
     --sans:Inter,InterSym,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -59,24 +59,10 @@
   }
 
   /* ---------- masthead: a claim, its three proofs, and a way to reach me ---------- */
-  .kicker{font:400 .9rem/1.5 var(--sans);color:var(--mute);display:flex;flex-wrap:wrap;gap:.1rem .45rem}
-  .kicker b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-  .kicker .dot{opacity:.45}
+  .dateline{margin-top:1rem;font:400 .9rem/1.5 var(--sans);color:var(--mute);max-width:44ch;text-wrap:pretty}
   h1{font:400 clamp(2.2rem,1.4rem + 2.9vw,3.4rem)/1.04 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:.45rem 0 0;text-wrap:balance}
-  .role{margin-top:.45rem;font:500 1rem/1.5 var(--sans);color:var(--ink)}
   .lede{margin-top:.9rem;max-width:40rem;font-size:clamp(1.06rem,.98rem + .3vw,1.18rem);line-height:1.6;color:var(--body);text-wrap:pretty}
   .lede b{color:var(--ink)}
-
-  .proof{list-style:none;display:grid;grid-template-columns:1fr;margin-top:1.7rem;border-top:1px solid var(--rule)}
-  .proof li{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:baseline;gap:.2rem .9rem;
-            padding:.75rem 0;border-bottom:1px solid var(--rule)}
-  .proof b{font:400 1.6rem/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
-  .proof span{font-size:.95rem;line-height:1.45;color:var(--mute)}
-  @media (min-width:780px){
-    .proof{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.1rem;border-bottom:1px solid var(--rule)}
-    .proof li{grid-template-columns:1fr;align-content:start;gap:.3rem;padding:.85rem 0 .95rem;border-bottom:0}
-    .proof b{font-size:1.8rem}
-  }
 
   /* contact: a quiet text row, no boxes, no pills */
   .contact{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem 1.5rem;margin-top:1.5rem}
@@ -85,20 +71,18 @@
   .contact a:hover{color:var(--ink);border-bottom-color:var(--gold)}
   .ico{width:15px;height:15px;display:inline-block;opacity:.85}
 
-  /* nav: an index row — number + word, no chrome */
-  .nav{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;margin-top:1.45rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
+  /* nav: an index row of words, no chrome */
+  .nav{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;margin-top:1.1rem}
   .nav a{display:inline-flex;align-items:baseline;gap:.45rem;min-height:44px;
          font:400 .95rem/1 var(--sans);color:var(--mute);text-decoration:none}
-  .nav a b{font:400 .88rem/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
   .nav a:hover{color:var(--ink)}
 
-  /* ---------- sections: number + heading on the left, the goods on the right ---------- */
+  /* ---------- sections: heading on the left, the goods on the right ---------- */
   .row{display:block}
   @media (min-width:900px){
     .row{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:0 2.6rem;align-items:start}
   }
   .lab{margin-bottom:1.15rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule-soft)}
-  .lab b{display:block;font:400 1.15rem/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums;margin-bottom:.35rem}
   .lab h2{font:400 1.4rem/1.1 var(--serif);color:var(--ink)}
   @media (min-width:900px){.lab{position:sticky;top:1rem;border-bottom:0;padding-bottom:0}.lab h2{font-size:1.6rem}}
 
@@ -122,11 +106,11 @@
   }
 
   /* selected work */
-  .proj{padding:1rem 0;border-top:1px solid var(--rule-soft)}
-  .proj:first-of-type{border-top:0;padding-top:0}
+  .proj{padding:1.2rem 0}
+  .proj:first-of-type{padding-top:0}
   .proj-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
   .proj-h h3{font:600 1.05rem/1.3 var(--sans);color:var(--ink)}
-  .where{font:400 .8rem/1.6 var(--mono);color:var(--mute)}
+  .where{font:400 .88rem/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
   .proj p{margin-top:.4rem;font-size:.97rem;line-height:1.6;color:var(--mute);max-width:66ch;text-wrap:pretty}
   .proj p b{color:var(--ink)}
   .proj a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--rule)}
@@ -136,9 +120,9 @@
   .codeline a:hover{color:var(--ink);border-bottom-color:var(--gold)}
 
   /* research */
-  .paper{display:grid;gap:.1rem;padding:.6rem 0;border-bottom:1px solid var(--rule-soft)}
+  .paper{display:grid;gap:.1rem;padding:.55rem 0}
   .paper i{font-style:italic;color:var(--ink);font-size:1rem;line-height:1.5}
-  .paper span{font-size:.85rem;color:var(--mute)}
+  .paper span{font:400 .89rem/1.5 var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
   .paper a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
   .paper a:hover{color:var(--ink);border-bottom-color:var(--gold)}
   .edu{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
@@ -159,11 +143,8 @@
   .chipset{font-size:.98rem;line-height:1.7;color:var(--body);max-width:70ch}
 
   /* training — the log, pulled from Hevy */
-  .tstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;padding-bottom:1rem;border-bottom:1px solid var(--rule-soft)}
-  .tstrip div{display:grid;gap:.25rem;align-content:start}
-  .tstrip b{font:400 1.6rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
-  .tstrip span{font:400 .82rem/1.4 var(--sans);color:var(--mute)}
-  .tlast{margin-top:.9rem;font-size:.97rem;line-height:1.6;color:var(--mute);max-width:60ch}
+  .tlast{margin-top:.6rem;padding-bottom:.15rem;font-size:.97rem;line-height:1.6;color:var(--mute);max-width:60ch}
+  .tlast:first-child{margin-top:0}
   .tlast b{color:var(--ink)}
   .tlink{display:inline-block;margin-top:1rem;padding:.72rem 0;min-height:44px;text-decoration:none;
     font:500 .97rem/1.4 var(--sans);color:var(--ink);border-bottom:1px solid var(--rule)}
@@ -171,11 +152,10 @@
 
   /* elsewhere on this site */
   .pages{display:grid;gap:0}
-  .pagecard{display:block;padding:1rem 0;border-top:1px solid var(--rule-soft);text-decoration:none}
-  .pagecard:first-child{border-top:0;padding-top:0}
+  .pagecard{display:block;padding:.9rem 0;text-decoration:none}
+  .pagecard:first-child{padding-top:0}
   .pagecard h3{font:600 1.05rem/1.3 var(--sans);color:var(--ink)}
   .pagecard p{font-size:.95rem;line-height:1.6;color:var(--mute);max-width:66ch;margin-top:.35rem}
-  .pagecard .go{display:inline-block;margin-top:.55rem;font:500 .92rem/1 var(--sans);color:var(--gold)}
   .pagecard:hover h3{text-decoration:underline 1px var(--gold);text-underline-offset:.18em}
   @media (min-width:700px){.pages{grid-template-columns:1fr 1fr;column-gap:2.8rem}}
 
@@ -195,9 +175,9 @@
 
   /* ---------- phones ---------- */
   @media (max-width:760px){
-    .sheet{max-width:none;width:100%;margin:0}
+    .sheet{max-width:none;width:auto;margin:0 .5rem 2.6rem}
     .wrap{gap:.45rem}
-    .mast,section,footer{border-left:0;border-right:0;padding:1.15rem 1rem 1.3rem}
+    .mast,section,footer{padding:1.15rem 1rem 1.3rem}
     .mast{padding-top:max(1.1rem,env(safe-area-inset-top));border-top:0}
     body{padding-bottom:2.6rem}
   }
@@ -216,16 +196,9 @@
 <div class="wrap">
 
   <header class="mast">
-    <p class="kicker"><span>Pune</span><span class="dot">·</span><span>from Janakpur, Nepal</span><span class="dot">·</span><span>2 yrs</span><span class="dot">·</span><span><b id="clock">--:--</b> IST</span></p>
     <h1>Roshan Kumar Yadav</h1>
-    <p class="role">AI/ML engineer · computer vision on the factory floor</p>
-    <p class="lede">I build vision systems that run on the plant's own hardware, <b>not in the cloud</b> — three hundred camera streams, one GPU, no internet. Two years of it so far: one as an intern, one full time.</p>
-
-    <ul class="proof">
-      <li><b>300+</b><span>live camera streams on one GPU box</span></li>
-      <li><b>₹25 lakh</b><span>of scrap kept from shipping — a tool I wrote</span></li>
-      <li><b>~100×</b><span>cheaper per stream than the cloud stack it replaced</span></li>
-    </ul>
+    <p class="lede">I build vision systems that run on the plant's own hardware, not in the cloud: one GPU box holding three hundred camera streams, no internet.</p>
+    <p class="dateline">AI/ML engineer in Pune, two years in. From Janakpur, Nepal.</p>
 
     <p class="contact">
       <a class="mail" href="mailto:roshan.yadav.dev@gmail.com"><img class="ico" src="brands/gmail.svg" alt="" width="15" height="15">roshan.yadav.dev@gmail.com</a>
@@ -235,18 +208,18 @@
     </p>
 
     <nav class="nav" aria-label="Sections">
-      <a href="#experience"><b>01</b>Experience</a>
-      <a href="#work"><b>02</b>Work</a>
-      <a href="#research"><b>03</b>Research</a>
-      <a href="#skills"><b>04</b>Skills</a>
-      <a href="#training"><b>05</b>Training</a>
-      <a href="#pages"><b>06</b>Pages</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#training">Training</a>
+      <a href="#pages">Pages</a>
     </nav>
   </header>
 
   <section id="experience">
     <div class="row">
-      <div class="lab"><b>01</b><h2>Experience</h2></div>
+      <div class="lab"><h2>Experience</h2></div>
       <div>
         <div class="co-head">
           <h3>KSMS Technologies Solutions</h3>
@@ -254,7 +227,7 @@
         </div>
         <ol class="roles">
           <li>
-            <div class="role-head"><h4>AI/ML Engineer</h4><span class="when">Aug 2025 — now</span></div>
+            <div class="role-head"><h4>AI/ML Engineer</h4><span class="when">Aug 2025 – now</span></div>
             <ul class="bullets">
               <li>Multi-camera inspection across <b>300+ RTSP streams</b> — rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
               <li>Wrote the <b>DFQ converter</b> that pulls quality data out of a closed format into statistical analysis; used weekly, kept about <b>₹25 lakh</b> of scrap from shipping.</li>
@@ -263,7 +236,7 @@
             </ul>
           </li>
           <li>
-            <div class="role-head"><h4>AI/ML Intern</h4><span class="when">Aug 2024 — Jul 2025</span></div>
+            <div class="role-head"><h4>AI/ML Intern</h4><span class="when">Aug 2024 – Jul 2025</span></div>
             <ul class="bullets">
               <li>Industrial IoT pipelines — compressing historical telemetry to free server resources — and the first prototype of the operator helmet assistant.</li>
             </ul>
@@ -275,10 +248,10 @@
 
   <section id="work">
     <div class="row">
-      <div class="lab"><b>02</b><h2>Selected work</h2></div>
+      <div class="lab"><h2>Selected work</h2></div>
       <div>
         <div class="proj">
-          <div class="proj-h"><h3>Wearable assistant for the operator</h3><span class="where">Pi 4 · on-device speech</span><span class="when">2025 — 26</span></div>
+          <div class="proj-h"><h3>Wearable assistant for the operator</h3><span class="where">Pi 4, on-device speech</span><span class="when">2025 – 26</span></div>
           <p>Raspberry Pi 4 wearable — Hindi, Marathi and English speech on the device, intent routing, RAG over SOPs, TimescaleDB telemetry, k3s across units.</p>
         </div>
         <div class="proj">
@@ -286,11 +259,11 @@
           <p>Architecture consultant — ingestion through NiFi into MinIO and Iceberg, Spark for analytics and ML.</p>
         </div>
         <div class="proj">
-          <div class="proj-h"><h3>Indoor positioning from Wi-Fi</h3><span class="where">Symbiosis Centre for Applied AI</span><span class="when">2023 — 25</span></div>
+          <div class="proj-h"><h3>Indoor positioning from Wi-Fi</h3><span class="where">Symbiosis Centre for Applied AI</span><span class="when">2023 – 25</span></div>
           <p>Led four people on RSSI fingerprinting — weighted k-NN with trilateration — to <b>2.32 m</b> accuracy indoors.</p>
         </div>
         <p class="codeline">
-          <img class="ico" src="brands/github.svg" alt="" width="15" height="15">On GitHub —
+          Code:
           <a href="https://github.com/Yadav-Roshan/Real-time-CCTV-Feed-Analysis-with-NVILA-VLM" target="_blank" rel="noopener">real-time CCTV analysis with NVILA VLM</a>,
           <a href="https://github.com/Yadav-Roshan/thread-detection-2d-matrix-reader" target="_blank" rel="noopener">CamShaft 2D matrix &amp; thread inspection</a>,
           <a href="https://github.com/Yadav-Roshan/WhisperLive" target="_blank" rel="noopener">WhisperLive fork</a>
@@ -301,24 +274,24 @@
 
   <section id="research">
     <div class="row">
-      <div class="lab"><b>03</b><h2>Research &amp; study</h2></div>
+      <div class="lab"><h2>Research &amp; study</h2></div>
       <div>
         <p class="sub-lab">Three papers, one patent</p>
         <div class="paper">
           <a href="https://journal.waocp.org/article_92178.html" target="_blank" rel="noopener"><i>Hybrid Modelling of Pulmonary Cancer Risk Prediction</i></a>
-          <span>Asian Pacific Journal of Cancer Prevention · 2026</span>
+          <span>Asian Pacific Journal of Cancer Prevention, 2026</span>
         </div>
         <div class="paper">
           <a href="https://pubmed.ncbi.nlm.nih.gov/40619584/" target="_blank" rel="noopener"><i>Unveiling Quality of Life Factors for the Elderly</i></a>
-          <span>Public Health Nursing (Wiley) · 2025</span>
+          <span>Public Health Nursing (Wiley), 2025</span>
         </div>
         <div class="paper">
           <i>Advancing Cervical Cancer Diagnosis</i>
-          <span>IEEE Intl. Conference on Contemporary Computing · 2024</span>
+          <span>IEEE Intl. Conference on Contemporary Computing, 2024</span>
         </div>
-        <div class="paper" style="border-bottom:0">
+        <div class="paper">
           <a href="https://patents.google.com/?q=202421096386" target="_blank" rel="noopener"><i>Patent published — 202421096386 A</i></a>
-          <span>Filed 2024 · published 2025</span>
+          <span>Filed 2024, published 2025</span>
         </div>
 
         <p class="sub-lab">Education</p>
@@ -326,14 +299,14 @@
           <img class="brand brand--plate" src="brands/symbiosis.png" alt="Symbiosis Institute of Technology" width="922" height="146">
           <h3><a href="https://www.sitpune.edu.in/" target="_blank" rel="noopener">Symbiosis Institute of Technology</a></h3>
           <span class="when">Jul 2025</span>
-          <span class="deg">B.Tech, AI &amp; ML · CGPA 9.26 · full merit scholarship</span>
+          <span class="deg">B.Tech, AI &amp; ML, CGPA 9.26, full merit scholarship</span>
         </div>
         <p class="edu-note">Honors in Aerial Robotics and Drone Technology.</p>
 
         <p class="sub-lab">Recognition</p>
         <ul class="recog">
-          <li><b>GATE DA 2024</b> — AIR 220 of 52,493</li>
-          <li><b>HackScript 4.0</b> — national winner</li>
+          <li>AIR 220 of 52,493 in <b>GATE DA 2024</b>.</li>
+          <li>National winner at <b>HackScript 4.0</b>.</li>
         </ul>
       </div>
     </div>
@@ -341,7 +314,7 @@
 
   <section id="skills">
     <div class="row">
-      <div class="lab"><b>04</b><h2>Skills</h2></div>
+      <div class="lab"><h2>Skills</h2></div>
       <div>
         <div class="chips">
           <div class="chipgroup"><p class="sub-lab">AI / ML</p><p class="chipset"><span>LLM &amp; VLM</span>, <span>agentic systems</span>, <span>RAG</span>, <span>computer vision</span>, <span>NLP</span>, <span>MLOps</span></p></div>
@@ -357,34 +330,28 @@
 
   <section id="training">
     <div class="row">
-      <div class="lab"><b>05</b><h2>Training</h2></div>
+      <div class="lab"><h2>Training</h2></div>
       <div>
-        <!--HEVY:HOME--><div class="tstrip">
-          <div><b>93</b><span>sessions in the log · 95 on Hevy</span></div>
-          <div><b>159 h</b><span>under the bar, all-time</span></div>
-          <div><b>2</b><span>logged in the 7 days to 3 Dec 2026</span></div>
-        </div>
-        <p class="tlast">Last logged: <b>Legs - Wednesday</b> · 2 Dec 2026 · 9 exercises · 14,380 kg moved</p><!--/HEVY:HOME-->
+        <!--HEVY:HOME--><p class="tlast">93 sessions in the log (Hevy counts 95), 159 hours under the bar all-time, 2 in the seven days to 3 Dec 2026.</p>
+        <p class="tlast">Last logged: <b>Legs - Wednesday</b>, 2 Dec 2026, 9 exercises, 14,380 kg moved</p><!--/HEVY:HOME-->
         <p class="tlast" style="margin-top:.6rem">Four sessions a week on paper; closer to two and a half over the last three months. The page below is that log.</p>
-        <a class="tlink" href="pages/training/">The training log →</a>
+        <a class="tlink" href="pages/training/">The training log</a>
       </div>
     </div>
   </section>
 
   <section id="pages">
     <div class="row">
-      <div class="lab"><b>06</b><h2>Pages</h2></div>
+      <div class="lab"><h2>Pages</h2></div>
       <div>
         <div class="pages">
           <a class="pagecard" href="pages/cubing/">
             <h3>From scrambled to solved</h3>
             <p>Ten steps from the white cross to a solved cube — every algorithm drawn from its own before-state, with progress you keep in this browser.</p>
-            <span class="go">Rubik's cube →</span>
           </a>
           <a class="pagecard" href="pages/movies/">
             <h3>What I watch</h3>
             <p>Pulled from my Letterboxd — four pinned favourites, the eleven I have rated five, and the notes I left the night I watched.</p>
-            <span class="go">Films →</span>
           </a>
         </div>
       </div>
@@ -393,7 +360,7 @@
 
   <footer>
     <p><b>Colophon.</b> Set in Instrument Serif and Inter. The sky behind this page is Janakpur at night, drawn in code — the temple, the stupa, the pagodas and Everest on the horizon. No tracking, no cookies, no framework.</p>
-    <p class="fly">roshan.yadav.dev@gmail.com · Pune, IN · this page is a single HTML file</p>
+    <p class="fly">Hand-written HTML, CSS and canvas. No build step, no dependencies.</p>
   </footer>
 
 </div>
@@ -405,15 +372,6 @@
 (function () {
   var sky = document.getElementById('sky');
   if (window.PixelSky && sky) PixelSky.mount(sky, { seed: 20261201, dim: [0.22, 0.06] });
-})();
-</script>
-<script>
-(function(){
-  var el = document.getElementById('clock');
-  function tick(){
-    try{ el.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'}); }catch(e){}
-  }
-  if (el) { tick(); setInterval(tick, 15000); }
 })();
 </script>
 </body>
