@@ -429,7 +429,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 """
 JS = r"""
 (function(){
- const R=%(repo)s, S=%(slug)s, REV=%(rev)d, W=%(worker)s;
+ const R=%(repo)s, S=%(slug)s, REV=%(rev)d, W=%(worker)s, T=%(token)s;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -518,23 +518,38 @@ JS = r"""
      const body=txt+'\n\n\u003c!-- b:'+b+' h:'+(bh(t)||'')+' r:'+REV+' --\u003e';
      const gh='https://github.com/'+R+'/issues/new?labels=board'
        +'&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
-     if(!W){ window.open(gh,'_blank','noopener');
-       hint.textContent='submitted? reload to see it'; return; }
+     const painted=(num,url,author)=>{
+       try{localStorage.removeItem(key);}catch(e){}
+       ta.value=''; box.classList.remove('on'); send.disabled=false;
+       hint.textContent='posted as #'+num;
+       renderOne({number:num,state:'open',author:author||'',text:txt,
+                  hash:bh(t)||'',created:new Date().toISOString(),url:url},b);
+       mark();
+     };
+     const toGithub=(why)=>{
+       send.disabled=false;
+       if(why) hint.textContent=why+' \u2014 opening github instead';
+       else hint.textContent='submitted? reload to see it';
+       window.open(gh,'_blank','noopener');
+     };
+     if(!T && !W){ toGithub(''); return; }
      send.disabled=true; hint.textContent='posting\u2026';
+     // shared write key in the page: no server in the middle at all
+     if(T){
+       fetch('https://api.github.com/repos/'+R+'/issues',{method:'POST',
+         headers:{'Authorization':'Bearer '+T,'Accept':'application/vnd.github+json',
+                  'Content-Type':'application/json'},
+         body:JSON.stringify({title:title,body:body,labels:['board']})})
+        .then(r=>r.json().then(j=>r.ok?j:Promise.reject(new Error(j.message||('http '+r.status)))))
+        .then(j=>painted(j.number,j.html_url,(j.user||{}).login))
+        .catch(e=>toGithub('write key rejected'));
+       return;
+     }
      fetch(W,{method:'POST',headers:{'Content-Type':'application/json'},
               body:JSON.stringify({slug:S,bid:b,text:txt,hash:bh(t)||'',rev:REV})})
       .then(r=>r.json().then(j=>r.ok?j:Promise.reject(new Error(j.error||('http '+r.status)))))
-      .then(j=>{
-        try{localStorage.removeItem(key);}catch(e){}
-        ta.value=''; box.classList.remove('on'); send.disabled=false;
-        hint.textContent='posted as #'+j.number;
-        renderOne({number:j.number,state:'open',author:j.author||'',text:txt,
-                   hash:bh(t)||'',created:new Date().toISOString(),url:j.url},b);
-        mark();
-      })
-      .catch(e=>{ send.disabled=false;
-        hint.textContent='couldn\u2019t save \u2014 opening github instead';
-        window.open(gh,'_blank','noopener'); });
+      .then(j=>painted(j.number,j.url,j.author))
+      .catch(e=>toGithub('couldn\u2019t save'));
    });
  });
  load();
@@ -657,6 +672,15 @@ def worker_url() -> str:
     return os.environ.get("BOARD_WORKER_URL", "").strip()
 
 
+def page_token() -> str:
+    """Optional shared write key, injected into the page so Post works with no server.
+    Whatever is here is public — fine-grained PAT, Issues read/write, this repo only."""
+    p = os.path.join(BOARDS, "page-token.txt")
+    if os.path.exists(p):
+        return open(p, encoding="utf-8").read().strip()
+    return os.environ.get("BOARD_PAGE_TOKEN", "").strip()
+
+
 def build(slug: str, quiet: bool = False) -> str:
     meta, body, raw = read_source(slug)
     blocks = number_blocks(parse_blocks(body))
@@ -766,7 +790,7 @@ def build(slug: str, quiet: bool = False) -> str:
     parts.append("</div>")
 
     js = JS % {"repo": json.dumps(REPO), "slug": json.dumps(slug), "rev": rev,
-               "worker": json.dumps(worker_url())}
+               "worker": json.dumps(worker_url()), "token": json.dumps(page_token())}
     parts.append(f'<script>{js}</script></main></body></html>')
 
     out = out_path(slug)
