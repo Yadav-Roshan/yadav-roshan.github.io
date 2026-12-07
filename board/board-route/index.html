@@ -3,7 +3,7 @@
 <title>Sketch boards — how we plan together — board</title>
 <meta name="description" content="Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.">
 <meta name="robots" content="noindex,follow">
-<meta name="board-rev" content="14">
+<meta name="board-rev" content="15">
 <style>
 @font-face{font-family:"Instrument Serif";src:url("/assets/ins-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("/assets/ins-i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -179,7 +179,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <header class="titleblock">
 <div class="tb-head"><h1>Sketch boards — how we plan together</h1></div>
 <dl class="tb-fields">
-<div><dt>rev</dt><dd>r14</dd></div>
+<div><dt>rev</dt><dd>r15</dd></div>
 <div><dt>status</dt><dd>open</dd></div>
 <div><dt>doubts</dt><dd class="">0 open </dd></div>
 <div><dt>voices</dt><dd class="voices">@Yadav-Roshan</dd></div>
@@ -227,18 +227,18 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><a class="addr" href="#b29">#b29</a><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
 <div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><a class="addr" href="#b30">#b30</a><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
 <div class="foot" id="revisions"><div>revisions</div>
-<div class="rev"><b>—</b><span>2026-12-07</span><span>board-route r14: steps work without JS, revision list matches the title</span></div>
+<div class="rev"><b>—</b><span>2026-12-07</span><span>board-route r15: fix the stray closer that killed the page script; build now parses JS</span></div>
+<div class="rev"><b>2081ebd</b><span>2026-12-07</span><span>board-route r14: steps work without JS, revision list matches the title</span></div>
 <div class="rev"><b>889555d</b><span>2026-12-07</span><span>board-route r13: real title size, gutter clearance</span></div>
 <div class="rev"><b>91bd9b5</b><span>2026-12-07</span><span>board-route r12: hash-first anchors, paginated comments, scoped commits, real gate</span></div>
 <div class="rev"><b>778b37a</b><span>2026-12-06</span><span>board-route r11: no services, no tokens — posting is one tap on GitHub</span></div>
 <div class="rev"><b>9d7de6c</b><span>2026-12-06</span><span>board-route r10: page can post straight to the issues API when a write key is set</span></div>
 <div class="rev"><b>5bed6b6</b><span>2026-12-06</span><span>board-route r9: every comment on a block renders (snapshot was collapsing duplicates)</span></div>
 <div class="rev"><b>ec64527</b><span>2026-12-06</span><span>board-route r8: resolved notes styled as settled redlines</span></div>
-<div class="rev"><b>c063296</b><span>2026-12-06</span><span>board-route r7: title block tightening, doubt chips, voices truncation</span></div>
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=14;
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=15;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -364,9 +364,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
  });
  load();
 
- // one expanding step at a time: motion that answers a click, not decoration
- // steps are native <details>: they expand without JS
- });
+ // steps are native <details>: they expand without JS, nothing to wire
  var fill=q('#fill');
  if(fill) fill.addEventListener('click',function(){
    var on=document.body.classList.toggle('only-open');

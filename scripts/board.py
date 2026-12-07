@@ -583,9 +583,7 @@ JS = r"""
  });
  load();
 
- // one expanding step at a time: motion that answers a click, not decoration
- // steps are native <details>: they expand without JS
- });
+ // steps are native <details>: they expand without JS, nothing to wire
  var fill=q('#fill');
  if(fill) fill.addEventListener('click',function(){
    var on=document.body.classList.toggle('only-open');
@@ -716,6 +714,29 @@ def placement_for(slug: str):
         else:
             unplaced.append((c, moved))
     return blocks, cur, by_hash, placed, unplaced, cache
+
+
+def check_js(html_text: str, slug: str) -> None:
+    """A page whose script does not parse is worse than no page: nothing works and
+    publish still says live. Parse it with node before it can be written."""
+    m = re.search(r"<script>([\s\S]*?)</script>", html_text)
+    if not m:
+        return
+    tmp = os.path.join(ROOT, ".board-check.mjs")
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(m.group(1))
+    try:
+        r = subprocess.run(["node", "--check", tmp], capture_output=True, text=True)
+        if r.returncode != 0:
+            first = (r.stderr or "syntax error").strip().splitlines()
+            die(f"refusing to build {slug}: page JS does not parse — {first[-1] if first else '?'}")
+    except FileNotFoundError:
+        print("warn: node not found — page JS not syntax-checked", file=sys.stderr)
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
 
 
 def build(slug: str, quiet: bool = False, pending: str = "") -> str:
@@ -862,9 +883,11 @@ def build(slug: str, quiet: bool = False, pending: str = "") -> str:
     parts.append(f'<script>{js}</script></main></body></html>')
 
     out = out_path(slug)
+    html_text = "\n".join(parts) + "\n"
+    check_js(html_text, slug)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
-        f.write("\n".join(parts) + "\n")
+        f.write(html_text)
     if not quiet:
         print(f"built {os.path.relpath(out, ROOT)}  r{rev}  {len(blocks)} blocks  "
               f"{open_n} open comments  {len(orphans)} unplaced")
