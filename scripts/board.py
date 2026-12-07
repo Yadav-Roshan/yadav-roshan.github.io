@@ -426,9 +426,10 @@ border:0;color:inherit;font:inherit;min-height:44px}
 .step:hover{background:rgba(238,192,106,.06)}
 .step .n{font:500 .7rem/1 var(--mono);color:var(--gold)}
 .step b{display:block;font:400 1rem/1.3 var(--serif);color:var(--ink);margin-top:.25rem}
-.step .d{display:none;font:400 .82rem/1.5 var(--sans);color:var(--body);margin-top:.45rem}
-.step[aria-expanded="true"]{background:rgba(238,192,106,.1)}
-.step[aria-expanded="true"] .d{display:block}
+.step summary{list-style:none;cursor:pointer}
+.step summary::-webkit-details-marker{display:none}
+.step .d{display:block;font:400 .82rem/1.5 var(--sans);color:var(--body);margin:.45rem 0 .1rem}
+.step[open]{background:rgba(238,192,106,.1)}
 .step[aria-current="step"]{box-shadow:inset 0 -2px 0 var(--gold)}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 1.5rem}
 .fnode{border:1px solid var(--rule);background:rgba(4,10,22,.3);padding:.45rem .65rem;
@@ -583,12 +584,7 @@ JS = r"""
  load();
 
  // one expanding step at a time: motion that answers a click, not decoration
- qa('.step').forEach(function(st){
-   st.addEventListener('click',function(){
-     var was=st.getAttribute('aria-expanded')==='true';
-     qa('.step').forEach(function(o){o.setAttribute('aria-expanded','false');});
-     st.setAttribute('aria-expanded', was?'false':'true');
-   });
+ // steps are native <details>: they expand without JS
  });
  var fill=q('#fill');
  if(fill) fill.addEventListener('click',function(){
@@ -625,9 +621,11 @@ def render_steps(text: str) -> str:
     for i, line in enumerate(lines, 1):
         name, _, detail = line.partition("|")
         cur = ' aria-current="step"' if i == current else ""
-        out.append(f'<button class="step" type="button" aria-expanded="false"{cur}>'
-                   f'<span class="n">{i:02d}</span><b>{inline(name.strip())}</b>'
-                   f'<span class="d">{inline(detail.strip())}</span></button>')
+        op = " open" if i == current else ""
+        out.append(f'<details class="step"{op}{cur}>'
+                   f'<summary><span class="n">{i:02d}</span>'
+                   f'<b>{inline(name.strip())}</b></summary>'
+                   f'<span class="d">{inline(detail.strip())}</span></details>')
     out.append("</div>")
     return "".join(out)
 
@@ -720,7 +718,7 @@ def placement_for(slug: str):
     return blocks, cur, by_hash, placed, unplaced, cache
 
 
-def build(slug: str, quiet: bool = False) -> str:
+def build(slug: str, quiet: bool = False, pending: str = "") -> str:
     meta, body, raw = read_source(slug)
     blocks = number_blocks(parse_blocks(body))
     cache = read_cache(slug)
@@ -739,6 +737,8 @@ def build(slug: str, quiet: bool = False) -> str:
     except SystemExit:
         hist = ""
     hist_rows = [h.split("|", 2) for h in hist.splitlines() if h.strip()]
+    if pending:                     # the revision being built has no commit yet
+        hist_rows.insert(0, ["\u2014", time.strftime("%Y-%m-%d"), pending])
 
     open_n = sum(1 for c in cache.get("comments", []) if c["state"] == "open")
     open_bids = [c["bid"] for c in cache.get("comments", []) if c["state"] == "open"]
@@ -1024,9 +1024,9 @@ def cmd_publish(args):
         raw2 = re.sub(r"(?m)^rev:\s*\d+\s*$", f"rev: {rev}", raw, count=1)
         open(src_path(slug), "w", encoding="utf-8").write(raw2)
 
-    build(slug)
-    build_index()
     msg = args.message or f"board/{slug}: r{rev} ({len(opens)} open comments)"
+    build(slug, pending=msg)
+    build_index()
 
     # never carry another session's commits out with a board push
     sh(["git", "fetch", "-q", "origin"])

@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 13
+rev: 14
 status: open
 ---
 
@@ -19,7 +19,7 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 1. Open the board link on your phone.
 2. Tap `+` next to the paragraph you have a doubt about. Tap the `#b07` label itself to copy a link straight to that block.
 3. Type the doubt, hit "Post comment". GitHub opens with the title and body already filled in — one tap and it is in. The `board` label rides along when you have write access to the repo.
-4. It appears under that paragraph with your name on it. When the agent answers, it is marked settled with the revision and commit that changed it.
+4. It appears under that paragraph with your name on it. When the agent answers, it is marked settled, and the thread carries the answer plus the revision and commit it landed in.
 
 ## Why GitHub issues and not a comment widget
 
