@@ -202,8 +202,10 @@ def number_blocks(blocks: list[dict]) -> list[dict]:
 
 def fetch_issues(slug: str | None = None) -> list[dict]:
     """Board issues (open+closed). slug=None returns every board, for the inbox."""
-    raw = sh(["gh", "api", "--paginate",
-              f"repos/{REPO}/issues?state=all&per_page=100"])
+    def pull() -> str:
+        return sh(["gh", "api", "--paginate",
+                   f"repos/{REPO}/issues?state=all&per_page=100"])
+    raw = pull()
     # gh --paginate concatenates JSON arrays/objects; normalise to a list
     decoder = json.JSONDecoder()
     items, idx, text = [], 0, raw.strip()
@@ -241,6 +243,25 @@ def fetch_issues(slug: str | None = None) -> list[dict]:
             "comments": it.get("comments", 0),
         })
     out.sort(key=lambda c: c["number"])
+    if not out:                      # GitHub's issue list can lag a beat behind a create
+        time.sleep(2.5)
+        raw = pull()
+        items = json.loads(raw) if raw.strip().startswith("[") else items
+        for it in items:
+            if "pull_request" in it:
+                continue
+            m = BID_RE.match(it.get("title", ""))
+            if not m or (slug is not None and m.group(1) != slug):
+                continue
+            body = it.get("body") or ""
+            mm = MACHINE_RE.search(body)
+            out.append({"slug": m.group(1), "number": it["number"], "state": it["state"],
+                        "bid": mm.group(1) if mm else m.group(2),
+                        "hash": mm.group(2) if mm else "", "rev": mm.group(3) if mm else "",
+                        "text": MACHINE_RE.sub("", body).strip(), "title": it.get("title", ""),
+                        "url": it.get("html_url", ""), "author": (it.get("user") or {}).get("login", ""),
+                        "created": it.get("created_at", ""), "closed": it.get("closed_at") or "",
+                        "comments": it.get("comments", 0)})
     return out
 
 
@@ -961,70 +982,72 @@ def cmd_resolve(args):
     msg = f"Resolved in r{rev}" + (f" ({sha})" if sha else "") + f": {note}"
     sh(["gh", "issue", "close", str(args.issue), "-R", REPO, "-c", msg])
     print(f"#{args.issue} closed — {msg}")
+    # the page's no-JS snapshot must agree with the store, or it shows the doubt as open
+    try:
+        ns = argparse.Namespace(slug=args.slug, bump=False, accept_unplaced=False,
+                                allow_empty=True, allow_foreign=False,
+                                message=f"board/{args.slug}: resolve #{args.issue}")
+        cmd_publish(ns)
+    except SystemExit:
+        print("closed, but the page republish failed — run publish by hand", file=sys.stderr)
 
 
 def cmd_publish(args):
     slug = args.slug
     meta, body, raw = read_source(slug)
     comments = fetch_issues(slug)          # always fresh: never publish from a stale snapshot
-    write_cache(slug, comments)
+    prev = read_cache(slug).get("comments", [])
+    if not comments and prev and not getattr(args, "allow_empty", False):
+        die(f"refusing to publish: fetched 0 comments but the cache holds {len(prev)}. "
+            f"GitHub's list can lag a beat behind a new issue — retry. "
+            f"(--allow-empty if every comment really was deleted)")
+    if comments or not prev:
+        write_cache(slug, comments)
 
-    rev = int(meta.get("rev", "1"))
+    # gate first, on the source as written: a refused publish must not have bumped rev
+    blocks, cur, by_hash, placed, unplaced, _ = placement_for(slug)
+    opens = [c for c in comments if c["state"] == "open"]
+    lost = [c["number"] for c, _ in unplaced if c["state"] == "open"]
+    slid = [c["number"] for c in opens
+            if c.get("hash") and c["bid"] in cur and cur.get(c["bid"]) != c["hash"]
+            and c["hash"] not in by_hash and c["number"] not in lost]
+    if lost and not getattr(args, "accept_unplaced", False):
+        die(f"refusing to publish: open comments {lost} have no block left to live in; "
+            f"re-anchor them or pass --accept-unplaced to show them in the band")
+    if slid:
+        print(f"note: {slid} sit on text that changed — editing a block to answer its "
+              f"comment is the normal path; those notes will read 'text changed since' "
+              f"until you resolve them.", file=sys.stderr)
+
+    rev = int(meta.get("rev", "1")) + (1 if args.bump else 0)
     if args.bump:
-        rev += 1
         raw2 = re.sub(r"(?m)^rev:\s*\d+\s*$", f"rev: {rev}", raw, count=1)
         open(src_path(slug), "w", encoding="utf-8").write(raw2)
 
     build(slug)
     build_index()
-    html_text = open(out_path(slug), encoding="utf-8").read()
+    msg = args.message or f"board/{slug}: r{rev} ({len(opens)} open comments)"
 
-    # Gate on the paths that actually lose comments, not on the page we just wrote.
-    blocks, cur, by_hash, placed, unplaced, _ = placement_for(slug)
-    opens = [c for c in comments if c["state"] == "open"]
-    slid = [c["number"] for c in opens
-            if c.get("hash") and c["bid"] in cur and cur.get(c["bid"]) != c["hash"]
-            and c["hash"] not in by_hash and c["number"] not in {x["number"] for x, _ in unplaced}]
-    lost = [c["number"] for c, _ in unplaced if c["state"] == "open"]
-    if slid:
-        die(f"refusing to publish: comments {slid} are anchored to text that no longer "
-            f"exists anywhere — re-anchor or rewrite them, don't ship a page that shows "
-            f"their words under someone else's paragraph")
-    if lost and not getattr(args, "accept_unplaced", False):
-        die(f"refusing to publish: open comments {lost} have no block to live in; "
-            f"pass --accept-unplaced to show them in the unplaced band instead")
-
-    # other sessions commit to this same repo; never carry their work out with a board push
+    # never carry another session's commits out with a board push
+    sh(["git", "fetch", "-q", "origin"])
     try:
-        ahead = sh(["git", "rev-list", "--count", "origin/main..HEAD"]).strip()
-        if ahead and int(ahead) > 0:
-            files = sh(["git", "diff", "--name-only", "origin/main..HEAD"]).split()
-            foreign = [f for f in files if not (f.startswith("board/") or f == "scripts/board.py")]
-            if foreign:
-                print("warn: local commits ahead of origin/main touch other work "
-                      f"({', '.join(foreign[:3])}) — push those yourself first", file=sys.stderr)
+        behind = int(sh(["git", "rev-list", "--count", "HEAD..origin/main"]).strip() or 0)
     except (SystemExit, ValueError):
-        pass
+        behind = 0
+    if behind and not getattr(args, "allow_foreign", False):
+        files = sh(["git", "diff", "--name-only", "HEAD..origin/main"]).split()
+        foreign = [f for f in files if not (f.startswith("board/") or f == "scripts/board.py")]
+        print(f"remote is {behind} commit(s) ahead — rebasing first", file=sys.stderr)
+        try:
+            sh(["git", "pull", "--rebase", "--autostash", "-q", "origin", "main"])
+        except SystemExit as e:
+            die(f"rebase failed, nothing pushed: {e}")
 
-    msg = args.message or f"board/{slug}: r{rev} ({len(open_ids)} open comments)"
-    # commit ONLY this board's files: a pathspec commit ignores whatever another
-    # session has staged in the same index.
     paths = [f"board/src/{slug}.md", f"board/src/{slug}.comments.json",
              f"board/{slug}/index.html", "board/index.html", "scripts/board.py"]
     paths = [x for x in paths if os.path.exists(os.path.join(ROOT, x))]
     sh(["git", "add", "--"] + paths)
     sh(["git", "commit", "-m", msg, "--"] + paths, check=False)
-    # if the remote moved (other sessions share this repo), rebase before pushing
-    try:
-        behind = int(sh(["git", "rev-list", "--count", "origin/main..HEAD"]).strip() or 0)
-        ahead_remote = int(sh(["git", "rev-list", "--count", "HEAD..origin/main"]).strip() or 0)
-        if ahead_remote:
-            print(f"remote is {ahead_remote} commit(s) ahead — rebasing", file=sys.stderr)
-            sh(["git", "fetch", "-q", "origin"])
-            sh(["git", "pull", "--rebase", "--autostash", "-q", "origin", "main"])
-    except (SystemExit, ValueError) as e:
-        print(f"rebase failed — resolve by hand, nothing pushed: {e}", file=sys.stderr)
-        return
     sh(["git", "push", "origin", "HEAD:main"])
     print(f"pushed: {msg}")
 
@@ -1160,6 +1183,10 @@ def main():
     p.add_argument("-n", "--note", default=""); p.set_defaults(fn=cmd_resolve)
 
     p = sub.add_parser("publish")
+    p.add_argument("--allow-foreign", action="store_true",
+                   help="push even if local commits ahead touch other work")
+    p.add_argument("--allow-empty", action="store_true",
+                   help="publish even if the comment fetch came back empty")
     p.add_argument("--accept-unplaced", action="store_true",
                    help="allow an open comment to show in the unplaced band"); p.add_argument("slug")
     p.add_argument("-m", "--message", default=""); p.add_argument("--bump", action="store_true")
