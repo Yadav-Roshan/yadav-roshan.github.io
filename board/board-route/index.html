@@ -3,7 +3,7 @@
 <title>Sketch boards — how we plan together — board</title>
 <meta name="description" content="Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.">
 <meta name="robots" content="noindex,follow">
-<meta name="board-rev" content="15">
+<meta name="board-rev" content="16">
 <style>
 @font-face{font-family:"Instrument Serif";src:url("/assets/ins-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url("/assets/ins-i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -179,7 +179,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <header class="titleblock">
 <div class="tb-head"><h1>Sketch boards — how we plan together</h1></div>
 <dl class="tb-fields">
-<div><dt>rev</dt><dd>r15</dd></div>
+<div><dt>rev</dt><dd>r16</dd></div>
 <div><dt>status</dt><dd>open</dd></div>
 <div><dt>doubts</dt><dd class="">0 open </dd></div>
 <div><dt>voices</dt><dd class="voices">@Yadav-Roshan</dd></div>
@@ -213,32 +213,37 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <div class="blk" data-blk="b18"><div class="tgt" id="b18" data-b="b18" data-h="01ab2f4c"><a class="addr" href="#b18">#b18</a><p>Nothing to run and nothing to pay. GitHub Pages and issues are already free, and the whole tool is one Python file plus a markdown source per board. No database, no server, no token, nothing to rotate.</p><div class="cm" data-for="b18"></div></div></div>
 <div class="blk" data-blk="b19"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><a class="addr" href="#b19">#b19</a><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
 <div class="blk" data-blk="b20"><div class="tgt" id="b20" data-b="b20" data-h="e7bcb310"><a class="addr" href="#b20">#b20</a><h3>Posting — one tap on GitHub, nothing running anywhere</h3><div class="cm" data-for="b20"></div></div></div>
-<div class="blk" data-blk="b21"><div class="tgt" id="b21" data-b="b21" data-h="26165454"><a class="addr" href="#b21">#b21</a><p>Writing needs a GitHub identity, and that is the one thing a static page cannot fake without either a key visible to every visitor or a server always awake. So posting is: type, hit post, GitHub opens with the title, label and body already filled in, one tap. Everything else — reading comments, rendering them under the right block, resolving issues — needs no account and no service, because the issues API is public and CORS-open. No laptop process, no Worker, no token in the page.</p><div class="cm" data-for="b21"><div class="c done" data-at="2026-12-05T17:49:02Z"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
-<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><a class="addr" href="#b22">#b22</a><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c done" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
+<div class="blk" data-blk="b21"><div class="tgt" id="b21" data-b="b21" data-h="26165454"><a class="addr" href="#b21">#b21</a><p>Writing needs a GitHub identity, and that is the one thing a static page cannot fake without either a key visible to every visitor or a server always awake. So posting is: type, hit post, GitHub opens with the title, label and body already filled in, one tap. Everything else — reading comments, rendering them under the right block, resolving issues — needs no account and no service, because the issues API is public and CORS-open. No laptop process, no Worker, no token in the page.</p><div class="cm" data-for="b21"></div></div></div>
+<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><a class="addr" href="#b22">#b22</a><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"></div></div></div>
 <div class="blk" data-blk="b23"><div class="tgt" id="b23" data-b="b23" data-h="8356987d"><a class="addr" href="#b23">#b23</a><p>A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.</p><div class="cm" data-for="b23"></div></div></div>
-<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><a class="addr" href="#b24">#b24</a><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c done" data-at="2026-12-05T17:47:20Z"><div class="meta"><span>#5</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5" target="_blank" rel="noopener">github ↗</a></div><div class="txt">No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.</div></div><div class="c done" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
+<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><a class="addr" href="#b24">#b24</a><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c done" data-at="2026-12-05T17:47:20Z"><div class="meta"><span>#5</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5" target="_blank" rel="noopener">github ↗</a></div><div class="txt">No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.</div></div></div></div></div>
 <div class="blk" data-blk="b25"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><a class="addr" href="#b25">#b25</a><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author&#x27;s own say-so.</p><div class="cm" data-for="b25"></div></div></div>
 <div class="blk" data-blk="b26"><div class="tgt" id="b26" data-b="b26" data-h="2d180769"><a class="addr" href="#b26">#b26</a><h2>The lifecycle, in six states</h2><div class="cm" data-for="b26"></div></div></div>
 <div class="blk"><div class="steps"><details class="step"><summary><span class="n">01</span><b>Seed</b></summary><span class="d">A task becomes a board when a decision needs a second reader, or when we will come back to it. One project, one running board; the slug is fixed for life.</span></details><details class="step"><summary><span class="n">02</span><b>Draft</b></summary><span class="d">Written, not shared. Comments work, but nobody is invited yet.</span></details><details class="step" open aria-current="step"><summary><span class="n">03</span><b>Open</b></summary><span class="d">Link shared. Every comment becomes an issue; every answer becomes a new revision with a commit message naming the change.</span></details><details class="step"><summary><span class="n">04</span><b>Decided</b></summary><span class="d">Open questions turn into settled calls, each pointing at the issue that settled it. The gate is zero open comments, and it is not negotiable.</span></details><details class="step"><summary><span class="n">05</span><b>Shipped</b></summary><span class="d">The thing exists and the board links to it. Still commentable, because reality contradicts plans.</span></details><details class="step"><summary><span class="n">06</span><b>Archived</b></summary><span class="d">Dead or replaced by another board. The page stays reachable forever; never deleted, because a dead board is cheap and a rotted link is not.</span></details></div></div>
 <div class="blk" data-blk="b27"><div class="tgt" id="b27" data-b="b27" data-h="801ec2ac"><a class="addr" href="#b27">#b27</a><h2>Where the doubts have landed</h2><div class="cm" data-for="b27"></div></div></div>
-<div class="blk"><figure class="chart"><figcaption>comments per block, counted from the issue store at build time</figcaption><div class="crow"><span class="clab">Writing needs a GitHub identity, and that</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div><div class="crow"><span class="clab">One board per project — decided: running</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div><div class="crow"><span class="clab">Three roles — author, judge, logger</span><span class="cbar" style="--w:1.000"><i></i></span><span class="cval">2</span></div></figure></div>
+<div class="blk"><figure class="chart"><figcaption>comments per block, counted from the issue store at build time</figcaption><div class="crow"><span class="clab">Three roles — author, judge, logger</span><span class="cbar" style="--w:1.000"><i></i></span><span class="cval">1</span></div></figure></div>
 <div class="blk" data-blk="b28"><div class="tgt" id="b28" data-b="b28" data-h="e818fbd3"><a class="addr" href="#b28">#b28</a><h2>How a doubt travels</h2><div class="cm" data-for="b28"></div></div></div>
 <div class="blk"><div class="flow"><span class="fnode">tap + on a block</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">issue anchored to that block</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">author edits the markdown</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">judge reads the change cold</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">republish, checked live</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">issue closed with what changed</span></div></div>
 <div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><a class="addr" href="#b29">#b29</a><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
 <div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><a class="addr" href="#b30">#b30</a><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
+<section class="unplaced"><h2>Comments not anchored to a block</h2><p class="sub">The block these were written against is gone (rewritten or renumbered). Nothing was dropped — deal with these before shipping.</p>
+<div class="c done" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>b22</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div>
+<div class="c done" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>b24</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div>
+<div class="c done" data-at="2026-12-05T17:49:02Z"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>b21</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div>
+</section>
 <div class="foot" id="revisions"><div>revisions</div>
-<div class="rev"><b>—</b><span>2026-12-07</span><span>board-route r15: fix the stray closer that killed the page script; build now parses JS</span></div>
+<div class="rev"><b>—</b><span>2026-12-07</span><span>board-route r16: strict anchoring, band for vanished text, JS syntax gate</span></div>
+<div class="rev"><b>594d61a</b><span>2026-12-07</span><span>board-route r15: fix the stray closer that killed the page script; build now parses JS</span></div>
 <div class="rev"><b>2081ebd</b><span>2026-12-07</span><span>board-route r14: steps work without JS, revision list matches the title</span></div>
 <div class="rev"><b>889555d</b><span>2026-12-07</span><span>board-route r13: real title size, gutter clearance</span></div>
 <div class="rev"><b>91bd9b5</b><span>2026-12-07</span><span>board-route r12: hash-first anchors, paginated comments, scoped commits, real gate</span></div>
 <div class="rev"><b>778b37a</b><span>2026-12-06</span><span>board-route r11: no services, no tokens — posting is one tap on GitHub</span></div>
 <div class="rev"><b>9d7de6c</b><span>2026-12-06</span><span>board-route r10: page can post straight to the issues API when a write key is set</span></div>
 <div class="rev"><b>5bed6b6</b><span>2026-12-06</span><span>board-route r9: every comment on a block renders (snapshot was collapsing duplicates)</span></div>
-<div class="rev"><b>ec64527</b><span>2026-12-06</span><span>board-route r8: resolved notes styled as settled redlines</span></div>
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=15;
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=16;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -287,7 +292,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
    if(!t || !c.hash || bh(t)===c.hash) return {b:c.rawBid, moved:''};
    const cands=(hashmap()[c.hash]||[]).filter(x=>x!==c.rawBid);
    if(cands.length===1) return {b:cands[0], moved:c.rawBid};
-   return {b:c.rawBid, moved:''};
+   return {b:'', moved:c.rawBid};   // gone or ambiguous: the band, never a stranger
  }
  function fetchAll(url,acc){
    return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
@@ -311,7 +316,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
        const c={number:i.number,state:i.state,author:(i.user||{}).login||'',
          text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
          hash:mb?mb[2]:'',created:i.created_at,url:i.html_url,rawBid:rawBid};
-       const p2=place(c); c.bid=p2.b; c.moved=p2.moved;
+       const p2=place(c); c.bid=p2.b||('un'+c.number); c.moved=p2.moved;
        if(!q('.tgt[data-b="'+c.bid+'"]')) orphan(c.bid);
        renderOne(c,c.bid);
      });

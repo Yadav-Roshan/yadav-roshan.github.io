@@ -506,7 +506,7 @@ JS = r"""
    if(!t || !c.hash || bh(t)===c.hash) return {b:c.rawBid, moved:''};
    const cands=(hashmap()[c.hash]||[]).filter(x=>x!==c.rawBid);
    if(cands.length===1) return {b:cands[0], moved:c.rawBid};
-   return {b:c.rawBid, moved:''};
+   return {b:'', moved:c.rawBid};   // gone or ambiguous: the band, never a stranger
  }
  function fetchAll(url,acc){
    return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
@@ -530,7 +530,7 @@ JS = r"""
        const c={number:i.number,state:i.state,author:(i.user||{}).login||'',
          text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
          hash:mb?mb[2]:'',created:i.created_at,url:i.html_url,rawBid:rawBid};
-       const p2=place(c); c.bid=p2.b; c.moved=p2.moved;
+       const p2=place(c); c.bid=p2.b||('un'+c.number); c.moved=p2.moved;
        if(!q('.tgt[data-b="'+c.bid+'"]')) orphan(c.bid);
        renderOne(c,c.bid);
      });
@@ -705,14 +705,18 @@ def placement_for(slug: str):
     unplaced: list = []
     for c in cache.get("comments", []):
         tgt, moved = c["bid"], ""
-        if cur.get(tgt) != c.get("hash") and c.get("hash"):
-            cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]
-            if len(cands) == 1:
-                tgt, moved = cands[0], c["bid"]
-        if tgt in cur:
+        if c.get("hash"):
+            if cur.get(tgt) != c["hash"]:
+                # the text moved: follow it only if it is unmistakably one block
+                cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]
+                if len(cands) == 1:
+                    tgt, moved = cands[0], c["bid"]
+                else:
+                    tgt = ""          # gone or ambiguous: never sit under a stranger
+        if tgt and tgt in cur:
             placed.setdefault(tgt, []).append((c, moved))
         else:
-            unplaced.append((c, moved))
+            unplaced.append((c, moved or c["bid"]))
     return blocks, cur, by_hash, placed, unplaced, cache
 
 
@@ -794,22 +798,8 @@ def build(slug: str, quiet: bool = False, pending: str = "") -> str:
     if meta.get("sub"):
         parts.append(f'<p class="lede">{html.escape(meta["sub"])}</p>')
 
-    cur = {b["bid"]: b.get("hash", "") for b in blocks if b.get("bid")}
-    by_hash: dict[str, list] = {}
-    for _bid, _h in cur.items():
-        by_hash.setdefault(_h, []).append(_bid)
-    placed_map: dict[str, list] = {}
-    unplaced: list = []
-    for c in cache.get("comments", []):
-        tgt, moved = c["bid"], ""
-        if cur.get(tgt) != c.get("hash") and c.get("hash"):
-            cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]
-            if len(cands) == 1:          # unambiguous: exactly one block has that text
-                tgt, moved = cands[0], c["bid"]
-        if tgt in cur:
-            placed_map.setdefault(tgt, []).append((c, moved))
-        else:
-            unplaced.append((c, moved))
+    # one placement rule for build and publish — see placement_for()
+    _b, cur, by_hash, placed_map, unplaced, _c = placement_for(slug)
 
     for b in blocks:
         bid = b.get("bid")
@@ -1034,9 +1024,10 @@ def cmd_publish(args):
     slid = [c["number"] for c in opens
             if c.get("hash") and c["bid"] in cur and cur.get(c["bid"]) != c["hash"]
             and c["hash"] not in by_hash and c["number"] not in lost]
-    if lost and not getattr(args, "accept_unplaced", False):
-        die(f"refusing to publish: open comments {lost} have no block left to live in; "
-            f"re-anchor them or pass --accept-unplaced to show them in the band")
+    if lost:
+        print(f"note: open comments {lost} are in the not-anchored band — the block they "
+              f"were written on changed or went away. They are shown honestly, never under "
+              f"another paragraph. Resolve them or re-anchor the text.", file=sys.stderr)
     if slid:
         print(f"note: {slid} sit on text that changed — editing a block to answer its "
               f"comment is the normal path; those notes will read 'text changed since' "
