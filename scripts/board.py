@@ -294,7 +294,7 @@ a{color:var(--ink)}
 /* ---------- title block: a real drawing sheet header ---------- */
 .titleblock{border:1px solid var(--rule);background:linear-gradient(180deg,rgba(238,192,106,.055),rgba(11,27,51,.2));margin-bottom:1.5rem}
 .tb-head{padding:1.15rem 1.2rem .95rem;border-bottom:1px solid var(--rule)}
-.tb-head h1{font:400 clamp(1.9rem,1.2rem+2.6vw,2.95rem)/1.05 var(--serif);color:var(--ink);text-wrap:balance}
+.tb-head h1{font:400 clamp(1.9rem,1.2rem + 2.6vw,2.95rem)/1.05 var(--serif);color:var(--ink);text-wrap:balance}
 .tb-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2rem,1fr))}
 .tb-fields>div{padding:.6rem .85rem;border-right:1px solid rgba(239,233,218,.22);border-bottom:1px solid rgba(239,233,218,.22)}
 .tb-fields>div:last-child{border-right:0}
@@ -349,7 +349,7 @@ padding:.2rem .3rem;border:1px solid transparent}
 .addr.copied::after{content:" copied";font-size:.7em;opacity:.9;color:var(--gold)}
 .addr:hover::after,.tgt:hover .addr::after{opacity:.75}
 @media(min-width:760px){
- .tgt{padding-left:3.9rem}
+ .tgt{padding-left:3.9rem;min-height:2.9rem}
  .addr{position:absolute;left:0;top:.44rem}
  .cmbtn{position:absolute;left:2.2rem;top:.22rem;margin:0;min-height:26px;min-width:26px}
 }
