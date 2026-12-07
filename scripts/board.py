@@ -1095,10 +1095,9 @@ def build_index():
 .row .s{{display:block;font:400 .72rem/1.5 var(--mono);color:var(--mute)}}
 .row:hover .t{{color:var(--gold)}}
 </style></head><body><main class="sheet">
-<div class="chrome"><b>boards</b><span class="dot">·</span>plans, research and sketches, open for comment
-<span class="dot">·</span>{len(rows)} live</div>
+<div class="chrome"><b>boards</b><span>plans, research and sketches, open for comment</span><span>{len(rows)} live</span></div>
 {body}
-<div class="foot">comment store: GitHub issues · built {now_iso()}</div>
+<div class="foot"><span>comment store: GitHub issues</span><span>built {now_iso()}</span></div>
 </main></body></html>"""
     os.makedirs(BOARDS, exist_ok=True)
     open(os.path.join(BOARDS, "index.html"), "w", encoding="utf-8").write(page)
