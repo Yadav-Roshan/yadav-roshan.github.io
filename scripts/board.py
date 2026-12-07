@@ -41,6 +41,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARDS = os.path.join(ROOT, "board")
 SRC = os.path.join(BOARDS, "src")
 LABEL = "board"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) board-publish-check"
 BID_RE = re.compile(r"^board:([a-z0-9][a-z0-9-]*) › (b\d+)$")
 MACHINE_RE = re.compile(r"<!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*-->")
 
@@ -113,16 +114,16 @@ def read_source(slug: str) -> tuple[dict, str, str]:
 
 def inline(text: str) -> str:
     """Escape first, then a small, predictable inline subset."""
-    out = html.escape(text, quote=False)
+    out = html.escape(text, quote=True)
     out = re.sub(r"`([^`]+)`", r"<code>\1</code>", out)
     out = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", out)
     out = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<i>\1</i>", out)
 
     def link(m):
         label, url = m.group(1), m.group(2)
-        if not re.match(r"^(https?://|/|#)", url):
+        if not re.match(r"^(https?://|/|#)", url) or '"' in url or "<" in url:
             return label
-        return f'<a href="{url}">{label}</a>'
+        return f'<a href="{url}" rel="nofollow noopener">{label}</a>'
 
     out = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, out)
     return out
@@ -262,6 +263,9 @@ def read_cache(slug: str) -> dict:
 # --------------------------------------------------------------------------- #
 
 CSS = """
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* a plan is a drawing under review: blueprint sheet, redline margins */
 :root{--paper:#0B1B33;--paper2:#0E2140;--ink:#EFE9DA;--body:#D6D0C1;--mute:#8C96A8;
 --gold:#EEC06A;--red:#E4572E;--green:#7B9C77;
@@ -318,6 +322,7 @@ border:1px solid var(--rule);padding:.4rem .55rem;min-height:32px;cursor:pointer
 /* ---------- the document ---------- */
 .blk{position:relative}
 .tgt{position:relative}
+.tgt::after{content:"";display:block;clear:both}
 h2,h3,h4{color:var(--ink);font-family:var(--serif);font-weight:400;text-wrap:balance}
 h2{font-size:1.5rem;line-height:1.2;margin:2.7rem 0 .7rem}
 h3{font-size:1.16rem;line-height:1.3;margin:1.9rem 0 .55rem}
@@ -326,7 +331,7 @@ p{margin:0 0 1rem;max-width:66ch}
 b,strong{font-weight:600;color:var(--ink)}
 ul,ol{margin:0 0 1.1rem 1.15rem;max-width:64ch}
 li{margin:.28rem 0}
-li::marker{color:gold}
+li::marker{color:var(--gold)}
 .note{background:rgba(238,192,106,.07);border-top:1px solid rgba(238,192,106,.28);
 border-bottom:1px solid rgba(238,192,106,.28);padding:.75rem .9rem;margin:0 0 1.2rem;
 font:400 1.02rem/1.55 var(--serif);color:var(--ink);max-width:62ch}
@@ -341,14 +346,15 @@ pre code{background:0;padding:0;color:inherit;font-size:1em}
 padding:.2rem .3rem;border:1px solid transparent}
 .addr:hover,.tgt:hover .addr{color:var(--gold);border-color:rgba(238,192,106,.45);background:rgba(238,192,106,.07)}
 .addr::after{content:" \\2726";font-size:.7em;opacity:0}
+.addr.copied::after{content:" copied";font-size:.7em;opacity:.9;color:var(--gold)}
 .addr:hover::after,.tgt:hover .addr::after{opacity:.75}
 @media(min-width:760px){
  .tgt{padding-left:3.9rem}
  .addr{position:absolute;left:0;top:.44rem}
- .cmbtn{position:absolute;left:0;top:2.15rem;margin:0}
+ .cmbtn{position:absolute;left:2.2rem;top:.22rem;margin:0;min-height:26px;min-width:26px}
 }
 @media(max-width:759px){
- .cmbtn{float:right;margin:.2rem 0 .4rem .5rem}
+ .cmbtn{float:right;margin:0 0 .3rem .5rem}
 }
 
 /* comment affordance */
@@ -442,6 +448,7 @@ JS = r"""
    const m=el('div','meta');
    m.appendChild(el('span',null,'#'+c.number));
    if(c.author) m.appendChild(el('span','who','@'+c.author));
+   if(c.moved) m.appendChild(el('span','moved','moved from '+c.moved));
    m.appendChild(el('span',null,c.state==='open'?'open':'resolved'));
    m.appendChild(el('span',null,(c.created||'').slice(0,10)));
    const cur=qa('.tgt[data-b="'+block+'"]')[0];
@@ -466,37 +473,67 @@ JS = r"""
    });
  }
 
- function load(){
-   fetch(api,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
-     if(!r.ok) throw new Error('http '+r.status); return r.json();
-   }).then(list=>{
-     qa('.cm').forEach(n=>n.innerHTML='');
-     const seen={};
-     list.filter(i=>!i.pull_request&&(i.title||'').indexOf(PREFIX)===0).forEach(i=>{
-       const b=(i.title||'').slice(PREFIX.length).trim();
-       const mb=/\u003c!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*--\u003e/.exec(i.body||'');
-       seen[b]=1;
-       renderOne({number:i.number,state:i.state,author:(i.user||{}).login||'',
-         text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
-         hash:mb?mb[2]:'',created:i.created_at,url:i.html_url},b);
-     });
-     Object.keys(seen).forEach(b=>{ if(!q('.tgt[data-b="'+b+'"]')) orphan(b); });
-     mark(); q('.chrome .live') && (q('.chrome .live').textContent='live');
-   }).catch(e=>{ const s=q('.chrome .live'); if(s) s.textContent='snapshot (api: '+e.message+')'; });
+ function hashmap(){
+   const m={};
+   qa('.tgt').forEach(t=>{ const h=bh(t); if(h){ (m[h]=m[h]||[]).push(bid(t)); } });
+   return m;
  }
-
+ function place(c){
+   // hash first, position second: an insert above a block must not move the doubt
+   const t=qa('.tgt[data-b="'+c.rawBid+'"]')[0];
+   if(!t || !c.hash || bh(t)===c.hash) return {b:c.rawBid, moved:''};
+   const cands=(hashmap()[c.hash]||[]).filter(x=>x!==c.rawBid);
+   if(cands.length===1) return {b:cands[0], moved:c.rawBid};
+   return {b:c.rawBid, moved:''};
+ }
+ function fetchAll(url,acc){
+   return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
+     if(!r.ok) throw new Error('http '+r.status);
+     const next=(r.headers.get('link')||'').match(/<([^>]+)>;\s*rel="next"/);
+     return r.json().then(j=>{
+       const a=acc.concat(j);
+       return next ? fetchAll(next[1],a) : a;
+     });
+   });
+ }
+ function load(){
+   fetchAll(api,[]).then(list=>{
+     const mine=list.filter(i=>!i.pull_request&&(i.title||'').indexOf(PREFIX)===0);
+     if(!mine.length && q('.c')){ q('.chrome .live')&&(q('.chrome .live').textContent='snapshot'); return; }
+     qa('.cm').forEach(n=>n.innerHTML='');
+     qa('.c').forEach(n=>n.remove());
+     mine.forEach(i=>{
+       const rawBid=(i.title||'').slice(PREFIX.length).trim();
+       const mb=/\u003c!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*--\u003e/.exec(i.body||'');
+       const c={number:i.number,state:i.state,author:(i.user||{}).login||'',
+         text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
+         hash:mb?mb[2]:'',created:i.created_at,url:i.html_url,rawBid:rawBid};
+       const p2=place(c); c.bid=p2.b; c.moved=p2.moved;
+       if(!q('.tgt[data-b="'+c.bid+'"]')) orphan(c.bid);
+       renderOne(c,c.bid);
+     });
+     mark(); q('.chrome .live') && (q('.chrome .live').textContent='live '+mine.length+' notes');
+   }).catch(e=>{ const s=q('.chrome .live'); if(s) s.textContent='snapshot (api: '+e.message+')'; mark(); });
+ }
  function orphan(b){
    let host=q('.unplaced'); if(!host){host=el('section','unplaced');host.appendChild(el('h2',null,'Comments not anchored to a block'));
      q('.sheet').insertBefore(host,q('.foot'));}
    if(!q('.cm[data-for="'+b+'"]')){const n=el('div','cm');n.setAttribute('data-for',b);host.appendChild(n);}
  }
 
+ qa('.addr').forEach(a=>a.addEventListener('click',e=>{
+   e.preventDefault();
+   const id=a.textContent.replace('#','').trim();
+   const u=location.origin+location.pathname+'#'+id;
+   try{navigator.clipboard&&navigator.clipboard.writeText(u);}catch(err){}
+   a.classList.add('copied'); setTimeout(()=>a.classList.remove('copied'),1600);
+   history.replaceState(null,'','#'+id);
+ }));
  qa('.tgt').forEach(t=>{
    const b=bid(t);
-   const a=el('a','addr','#'+b); a.href='#'+b; a.setAttribute('aria-label','address '+b);
-   t.insertBefore(a,t.firstChild);
+   const a=t.querySelector('.addr');
    const btn=el('button','cmbtn','+'); btn.type='button'; btn.title='comment on '+b;
-   t.appendChild(btn);
+   if(a && a.nextSibling) t.insertBefore(btn,a.nextSibling); else t.insertBefore(btn,t.firstChild);
    const box=el('div','box');
    const ta=el('textarea'); ta.placeholder='your doubt about '+b+' \u2014 saved as a GitHub issue, opens in a new tab';
    const row=el('div','row');
@@ -619,19 +656,47 @@ def render_chart(text: str) -> str:
 VISUALS = {"steps": render_steps, "flow": render_flow, "chart": render_chart}
 
 
-def cm_html(c: dict, show_bid: bool = False) -> str:
+def cm_html(c: dict, show_bid: bool = False, cur_hash: str = "", moved: str = "") -> str:
     """One comment, escaped. Used for the baked snapshot and the unplaced band."""
     who = f'<span class="who">@{html.escape(c["author"])}</span>' if c.get("author") else ""
+    drift = ('<span class="drift">text changed since</span>'
+             if c["state"] == "open" and c.get("hash") and cur_hash and c["hash"] != cur_hash
+             else "")
+    moved_s = f'<span class="moved">moved from {html.escape(moved)}</span>' if moved else ""
     bid = f'<span>{html.escape(c["bid"])}</span>' if show_bid else ""
     state = "open" if c["state"] == "open" else "closed"
     cls = "open" if c["state"] == "open" else "done"
     return (
         f'<div class="c {cls}" data-at="{html.escape(c.get("created","") or "")}">'
         f'<div class="meta"><span>#{c["number"]}</span>{who}'
-        f'{bid}<span>{state}</span><span>{(c.get("created") or "")[:10]}</span>'
+        f'{moved_s}{drift}{bid}<span>{state}</span><span>{(c.get("created") or "")[:10]}</span>'
         f'<a href="{html.escape(c.get("url", ""))}" target="_blank" rel="noopener">github ↗</a>'
         f'</div><div class="txt">{html.escape(c.get("text", ""))}</div></div>'
     )
+
+
+def placement_for(slug: str):
+    """Same placement the page uses: hash first, position second."""
+    meta, body, raw = read_source(slug)
+    blocks = number_blocks(parse_blocks(body))
+    cur = {b["bid"]: b.get("hash", "") for b in blocks if b.get("bid")}
+    by_hash: dict[str, list] = {}
+    for _bid, _h in cur.items():
+        by_hash.setdefault(_h, []).append(_bid)
+    cache = read_cache(slug)
+    placed: dict[str, list] = {}
+    unplaced: list = []
+    for c in cache.get("comments", []):
+        tgt, moved = c["bid"], ""
+        if cur.get(tgt) != c.get("hash") and c.get("hash"):
+            cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]
+            if len(cands) == 1:
+                tgt, moved = cands[0], c["bid"]
+        if tgt in cur:
+            placed.setdefault(tgt, []).append((c, moved))
+        else:
+            unplaced.append((c, moved))
+    return blocks, cur, by_hash, placed, unplaced, cache
 
 
 def build(slug: str, quiet: bool = False) -> str:
@@ -666,6 +731,7 @@ def build(slug: str, quiet: bool = False) -> str:
 <title>{html.escape(title)} — board</title>
 <meta name="description" content="{html.escape(meta.get('sub',''))}">
 <meta name="robots" content="noindex,follow">
+<meta name="board-rev" content="{rev}">
 <style>{CSS}</style></head><body><main class="sheet">
 <header class="titleblock">
 <div class="tb-head"><h1>{html.escape(title)}</h1></div>
@@ -686,6 +752,23 @@ def build(slug: str, quiet: bool = False) -> str:
     if meta.get("sub"):
         parts.append(f'<p class="lede">{html.escape(meta["sub"])}</p>')
 
+    cur = {b["bid"]: b.get("hash", "") for b in blocks if b.get("bid")}
+    by_hash: dict[str, list] = {}
+    for _bid, _h in cur.items():
+        by_hash.setdefault(_h, []).append(_bid)
+    placed_map: dict[str, list] = {}
+    unplaced: list = []
+    for c in cache.get("comments", []):
+        tgt, moved = c["bid"], ""
+        if cur.get(tgt) != c.get("hash") and c.get("hash"):
+            cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]
+            if len(cands) == 1:          # unambiguous: exactly one block has that text
+                tgt, moved = cands[0], c["bid"]
+        if tgt in cur:
+            placed_map.setdefault(tgt, []).append((c, moved))
+        else:
+            unplaced.append((c, moved))
+
     for b in blocks:
         bid = b.get("bid")
         kind = b["kind"]
@@ -703,7 +786,16 @@ def build(slug: str, quiet: bool = False) -> str:
         elif kind == "code" and (b.get("lang") or "").split():
             lang_full = b["lang"].strip()
             lang_key, _, mods = lang_full.partition(" ")
-            if lang_key in VISUALS:
+            if lang_key == "chart" and mods.startswith("comments"):
+                # counted from the issue store at build time — never hand-typed
+                rows = []
+                for _bid, _items in sorted(placed_map.items()):
+                    lab = next((x["raw"][:42] for x in blocks if x.get("bid") == _bid), _bid)
+                    rows.append(f"{lab} | {len(_items)}")
+                body_txt = ("bar | comments per block, counted from the issue store at build time\n"
+                            + "\n".join(rows)) if rows else ""
+                inner = VISUALS["chart"](body_txt) if body_txt else ""
+            elif lang_key in VISUALS:
                 body_txt = b["text"]
                 if mods and lang_key in ("steps", "chart"):
                     body_txt = mods + "\n" + body_txt
@@ -715,18 +807,20 @@ def build(slug: str, quiet: bool = False) -> str:
         else:
             inner = ""
         if bid:
-            baked = snap.get(bid, [])
-            baked_html = "".join(cm_html(c) for c in sorted(baked, key=lambda x: x["number"]))
-            cls = "blk has-open" if any(c["state"] == "open" for c in baked) else "blk"
+            items = placed_map.get(bid, [])
+            ch = cur.get(bid, "")
+            baked_html = "".join(cm_html(c, cur_hash=ch, moved=mv)
+                                  for c, mv in sorted(items, key=lambda x: x[0]["number"]))
+            cls = "blk has-open" if any(c["state"] == "open" for c, _ in items) else "blk"
             parts.append(f'<div class="{cls}" data-blk="{bid}"><div class="tgt" id="{bid}" '
-                         f'data-b="{bid}" data-h="{b.get("hash","")}">{inner}'
+                         f'data-b="{bid}" data-h="{ch}">'
+                         f'<a class="addr" href="#{bid}">#{bid}</a>{inner}'
                          f'<div class="cm" data-for="{bid}">{baked_html}</div></div></div>')
         else:
             parts.append(f'<div class="blk">{inner}</div>')
 
     # comments whose block vanished stay visible instead of being dropped
-    placed = {b["bid"] for b in blocks if b.get("bid")}
-    orphans = [c for c in cache.get("comments", []) if c["bid"] not in placed]
+    orphans = [c for c, _mv in unplaced]
     if orphans:
         parts.append('<section class="unplaced"><h2>Comments not anchored to a block</h2>'
                      '<p class="sub">The block these were written against is gone (rewritten or '
@@ -842,10 +936,31 @@ def cmd_comments(args):
 
 
 def cmd_resolve(args):
-    note = args.note or "Addressed."
-    sh(["gh", "issue", "comment", str(args.issue), "-R", REPO, "-b", note])
-    sh(["gh", "issue", "close", str(args.issue), "-R", REPO, "-c", "resolved in this revision"])
-    print(f"#{args.issue} closed — {note}")
+    """Close one issue, with a note naming the revision and commit.
+    Refuses an issue that isn't this board's, so a stray number can't close someone else's."""
+    try:
+        info = json.loads(sh(["gh", "issue", "view", str(args.issue), "-R", REPO,
+                              "--json", "title,state"]))
+    except Exception as e:
+        sys.exit(f"cannot read issue #{args.issue}: {e}")
+    m = BID_RE.match(info.get("title", ""))
+    if not m or m.group(1) != args.slug:
+        sys.exit(f"#{args.issue} is '{info.get('title')}' — not a comment on {args.slug}")
+    if info.get("state") == "CLOSED":
+        print(f"#{args.issue} already closed")
+        return
+    note = (args.note or "").strip()
+    if not note:
+        sys.exit("resolve needs -n: one line naming what changed")
+    meta, _, _ = read_source(args.slug)
+    rev = meta.get("rev", "?")
+    try:
+        sha = sh(["git", "rev-parse", "--short", "HEAD"]).strip()
+    except SystemExit:
+        sha = ""
+    msg = f"Resolved in r{rev}" + (f" ({sha})" if sha else "") + f": {note}"
+    sh(["gh", "issue", "close", str(args.issue), "-R", REPO, "-c", msg])
+    print(f"#{args.issue} closed — {msg}")
 
 
 def cmd_publish(args):
@@ -864,12 +979,20 @@ def cmd_publish(args):
     build_index()
     html_text = open(out_path(slug), encoding="utf-8").read()
 
-    # conservation gate: every open comment must be rendered somewhere on the page
-    open_ids = {c["number"] for c in comments if c["state"] == "open"}
-    lost = [n for n in open_ids if f"#{n}<" not in html_text and f">#{n}</span>" not in html_text]
-    if lost:
-        die(f"refusing to publish: open comments {lost} are not rendered "
-            f"(would silently drop them)")
+    # Gate on the paths that actually lose comments, not on the page we just wrote.
+    blocks, cur, by_hash, placed, unplaced, _ = placement_for(slug)
+    opens = [c for c in comments if c["state"] == "open"]
+    slid = [c["number"] for c in opens
+            if c.get("hash") and c["bid"] in cur and cur.get(c["bid"]) != c["hash"]
+            and c["hash"] not in by_hash and c["number"] not in {x["number"] for x, _ in unplaced}]
+    lost = [c["number"] for c, _ in unplaced if c["state"] == "open"]
+    if slid:
+        die(f"refusing to publish: comments {slid} are anchored to text that no longer "
+            f"exists anywhere — re-anchor or rewrite them, don't ship a page that shows "
+            f"their words under someone else's paragraph")
+    if lost and not getattr(args, "accept_unplaced", False):
+        die(f"refusing to publish: open comments {lost} have no block to live in; "
+            f"pass --accept-unplaced to show them in the unplaced band instead")
 
     # other sessions commit to this same repo; never carry their work out with a board push
     try:
@@ -884,26 +1007,61 @@ def cmd_publish(args):
         pass
 
     msg = args.message or f"board/{slug}: r{rev} ({len(open_ids)} open comments)"
-    sh(["git", "add", "--", "board", "scripts/board.py"])
-    sh(["git", "commit", "-m", msg], check=False)
+    # commit ONLY this board's files: a pathspec commit ignores whatever another
+    # session has staged in the same index.
+    paths = [f"board/src/{slug}.md", f"board/src/{slug}.comments.json",
+             f"board/{slug}/index.html", "board/index.html", "scripts/board.py"]
+    paths = [x for x in paths if os.path.exists(os.path.join(ROOT, x))]
+    sh(["git", "add", "--"] + paths)
+    sh(["git", "commit", "-m", msg, "--"] + paths, check=False)
+    # if the remote moved (other sessions share this repo), rebase before pushing
+    try:
+        behind = int(sh(["git", "rev-list", "--count", "origin/main..HEAD"]).strip() or 0)
+        ahead_remote = int(sh(["git", "rev-list", "--count", "HEAD..origin/main"]).strip() or 0)
+        if ahead_remote:
+            print(f"remote is {ahead_remote} commit(s) ahead — rebasing", file=sys.stderr)
+            sh(["git", "fetch", "-q", "origin"])
+            sh(["git", "pull", "--rebase", "--autostash", "-q", "origin", "main"])
+    except (SystemExit, ValueError) as e:
+        print(f"rebase failed — resolve by hand, nothing pushed: {e}", file=sys.stderr)
+        return
     sh(["git", "push", "origin", "HEAD:main"])
     print(f"pushed: {msg}")
 
+    # Verify against raw.githubusercontent first: it has no CDN cache, so it tells the
+    # truth about what was pushed. Then wait for the Pages URL to catch up.
+    rel = f"board/{slug}/index.html"
+    raw_url = f"https://raw.githubusercontent.com/{REPO}/main/{rel}"
     url = page_url(slug)
+    marker = f'name="board-rev" content="{rev}"'
     deadline = time.time() + 300
+    raw_ok = False
     while time.time() < deadline:
-        try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) board-publish-check",
-                "Cache-Control": "no-cache"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                page = r.read().decode("utf-8", "replace")
-            if f"<b>r{rev}</b>" in page and slug in page:
-                print(f"live ✓ {url}  r{rev}")
-                return
-            last = f"page up but stale (wanted r{rev})"
-        except Exception as e:
-            last = f"{type(e).__name__}: {e}"
+        if not raw_ok:
+            try:
+                req = urllib.request.Request(raw_url, headers={"User-Agent": UA,
+                                                              "Cache-Control": "no-cache"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    page = r.read().decode("utf-8", "replace")
+                if marker in page:
+                    raw_ok = True
+                    print(f"pushed ✓ {raw_url}  r{rev}")
+                else:
+                    last = f"raw still at an older rev (wanted r{rev})"
+            except Exception as e:
+                last = f"raw: {type(e).__name__}"
+        if raw_ok:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                                          "Cache-Control": "no-cache"})
+                with urllib.request.urlopen(req, timeout=15) as r:
+                    page = r.read().decode("utf-8", "replace")
+                if marker in page:
+                    print(f"live ✓ {url}  r{rev}")
+                    return
+                last = f"CDN still serving an older rev (raw is r{rev}; up to 10 min)"
+            except Exception as e:
+                last = f"site: {type(e).__name__}"
         time.sleep(8)
     print(f"pushed but not live yet: {url} — last check: {last}", file=sys.stderr)
 
@@ -922,8 +1080,11 @@ def build_index():
             voices = len({c.get("author") for c in cache.get("comments", []) if c.get("author")})
             rows.append(
                 f'<a class="row" href="{slug}/"><span class="t">{html.escape(meta.get("title", slug))}</span>'
-                f'<span class="s">{html.escape(meta.get("status",""))} · r{html.escape(meta.get("rev","?"))} '
-                f'· {open_n} open · {voices} voices · {html.escape(meta.get("date",""))}</span></a>')
+                f'<span class="s"><span>{html.escape(meta.get("status",""))}</span>'
+                f'<span>r{html.escape(meta.get("rev","?"))}</span>'
+                f'<span class="o">{open_n} open</span>'
+                f'<span>{voices} voices</span>'
+                f'<span>{html.escape(meta.get("date",""))}</span></span></a>')
     body = "\n".join(rows) or '<p class="sub">No boards yet.</p>'
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -999,7 +1160,9 @@ def main():
     p = sub.add_parser("resolve"); p.add_argument("slug"); p.add_argument("issue", type=int)
     p.add_argument("-n", "--note", default=""); p.set_defaults(fn=cmd_resolve)
 
-    p = sub.add_parser("publish"); p.add_argument("slug")
+    p = sub.add_parser("publish")
+    p.add_argument("--accept-unplaced", action="store_true",
+                   help="allow an open comment to show in the unplaced band"); p.add_argument("slug")
     p.add_argument("-m", "--message", default=""); p.add_argument("--bump", action="store_true")
     p.set_defaults(fn=cmd_publish)
 

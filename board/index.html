@@ -2,6 +2,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>boards · yadavroshan.com.np</title><meta name="robots" content="noindex">
 <style>
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* a plan is a drawing under review: blueprint sheet, redline margins */
 :root{--paper:#0B1B33;--paper2:#0E2140;--ink:#EFE9DA;--body:#D6D0C1;--mute:#8C96A8;
 --gold:#EEC06A;--red:#E4572E;--green:#7B9C77;
@@ -58,6 +61,7 @@ border:1px solid var(--rule);padding:.4rem .55rem;min-height:32px;cursor:pointer
 /* ---------- the document ---------- */
 .blk{position:relative}
 .tgt{position:relative}
+.tgt::after{content:"";display:block;clear:both}
 h2,h3,h4{color:var(--ink);font-family:var(--serif);font-weight:400;text-wrap:balance}
 h2{font-size:1.5rem;line-height:1.2;margin:2.7rem 0 .7rem}
 h3{font-size:1.16rem;line-height:1.3;margin:1.9rem 0 .55rem}
@@ -66,7 +70,7 @@ p{margin:0 0 1rem;max-width:66ch}
 b,strong{font-weight:600;color:var(--ink)}
 ul,ol{margin:0 0 1.1rem 1.15rem;max-width:64ch}
 li{margin:.28rem 0}
-li::marker{color:gold}
+li::marker{color:var(--gold)}
 .note{background:rgba(238,192,106,.07);border-top:1px solid rgba(238,192,106,.28);
 border-bottom:1px solid rgba(238,192,106,.28);padding:.75rem .9rem;margin:0 0 1.2rem;
 font:400 1.02rem/1.55 var(--serif);color:var(--ink);max-width:62ch}
@@ -81,14 +85,15 @@ pre code{background:0;padding:0;color:inherit;font-size:1em}
 padding:.2rem .3rem;border:1px solid transparent}
 .addr:hover,.tgt:hover .addr{color:var(--gold);border-color:rgba(238,192,106,.45);background:rgba(238,192,106,.07)}
 .addr::after{content:" \2726";font-size:.7em;opacity:0}
+.addr.copied::after{content:" copied";font-size:.7em;opacity:.9;color:var(--gold)}
 .addr:hover::after,.tgt:hover .addr::after{opacity:.75}
 @media(min-width:760px){
  .tgt{padding-left:3.9rem}
  .addr{position:absolute;left:0;top:.44rem}
- .cmbtn{position:absolute;left:0;top:2.15rem;margin:0}
+ .cmbtn{position:absolute;left:2.2rem;top:.22rem;margin:0;min-height:26px;min-width:26px}
 }
 @media(max-width:759px){
- .cmbtn{float:right;margin:.2rem 0 .4rem .5rem}
+ .cmbtn{float:right;margin:0 0 .3rem .5rem}
 }
 
 /* comment affordance */
@@ -174,6 +179,6 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 </style></head><body><main class="sheet">
 <div class="chrome"><b>boards</b><span class="dot">·</span>plans, research and sketches, open for comment
 <span class="dot">·</span>1 live</div>
-<a class="row" href="board-route/"><span class="t">Sketch boards — how we plan together</span><span class="s">open · r11 · 0 open · 1 voices · 2026-12-05</span></a>
-<div class="foot">comment store: GitHub issues · built 2026-12-07 05:45 UTC</div>
+<a class="row" href="board-route/"><span class="t">Sketch boards — how we plan together</span><span class="s"><span>open</span><span>r12</span><span class="o">0 open</span><span>1 voices</span><span>2026-12-05</span></span></a>
+<div class="foot">comment store: GitHub issues · built 2026-12-07 06:10 UTC</div>
 </main></body></html>

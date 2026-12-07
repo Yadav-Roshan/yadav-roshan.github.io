@@ -3,7 +3,11 @@
 <title>Sketch boards — how we plan together — board</title>
 <meta name="description" content="Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.">
 <meta name="robots" content="noindex,follow">
+<meta name="board-rev" content="12">
 <style>
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-r.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("/assets/ins-i.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/inter-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* a plan is a drawing under review: blueprint sheet, redline margins */
 :root{--paper:#0B1B33;--paper2:#0E2140;--ink:#EFE9DA;--body:#D6D0C1;--mute:#8C96A8;
 --gold:#EEC06A;--red:#E4572E;--green:#7B9C77;
@@ -60,6 +64,7 @@ border:1px solid var(--rule);padding:.4rem .55rem;min-height:32px;cursor:pointer
 /* ---------- the document ---------- */
 .blk{position:relative}
 .tgt{position:relative}
+.tgt::after{content:"";display:block;clear:both}
 h2,h3,h4{color:var(--ink);font-family:var(--serif);font-weight:400;text-wrap:balance}
 h2{font-size:1.5rem;line-height:1.2;margin:2.7rem 0 .7rem}
 h3{font-size:1.16rem;line-height:1.3;margin:1.9rem 0 .55rem}
@@ -68,7 +73,7 @@ p{margin:0 0 1rem;max-width:66ch}
 b,strong{font-weight:600;color:var(--ink)}
 ul,ol{margin:0 0 1.1rem 1.15rem;max-width:64ch}
 li{margin:.28rem 0}
-li::marker{color:gold}
+li::marker{color:var(--gold)}
 .note{background:rgba(238,192,106,.07);border-top:1px solid rgba(238,192,106,.28);
 border-bottom:1px solid rgba(238,192,106,.28);padding:.75rem .9rem;margin:0 0 1.2rem;
 font:400 1.02rem/1.55 var(--serif);color:var(--ink);max-width:62ch}
@@ -83,14 +88,15 @@ pre code{background:0;padding:0;color:inherit;font-size:1em}
 padding:.2rem .3rem;border:1px solid transparent}
 .addr:hover,.tgt:hover .addr{color:var(--gold);border-color:rgba(238,192,106,.45);background:rgba(238,192,106,.07)}
 .addr::after{content:" \2726";font-size:.7em;opacity:0}
+.addr.copied::after{content:" copied";font-size:.7em;opacity:.9;color:var(--gold)}
 .addr:hover::after,.tgt:hover .addr::after{opacity:.75}
 @media(min-width:760px){
  .tgt{padding-left:3.9rem}
  .addr{position:absolute;left:0;top:.44rem}
- .cmbtn{position:absolute;left:0;top:2.15rem;margin:0}
+ .cmbtn{position:absolute;left:2.2rem;top:.22rem;margin:0;min-height:26px;min-width:26px}
 }
 @media(max-width:759px){
- .cmbtn{float:right;margin:.2rem 0 .4rem .5rem}
+ .cmbtn{float:right;margin:0 0 .3rem .5rem}
 }
 
 /* comment affordance */
@@ -172,7 +178,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 <header class="titleblock">
 <div class="tb-head"><h1>Sketch boards — how we plan together</h1></div>
 <dl class="tb-fields">
-<div><dt>rev</dt><dd>r11</dd></div>
+<div><dt>rev</dt><dd>r12</dd></div>
 <div><dt>status</dt><dd>open</dd></div>
 <div><dt>doubts</dt><dd class="">0 open </dd></div>
 <div><dt>voices</dt><dd class="voices">@Yadav-Roshan</dd></div>
@@ -186,39 +192,39 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 </div>
 </header>
 <p class="lede">Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.</p>
-<div class="blk" data-blk="b01"><div class="tgt" id="b01" data-b="b01" data-h="98ec21d0"><h2>The problem this solves</h2><div class="cm" data-for="b01"></div></div></div>
-<div class="blk" data-blk="b02"><div class="tgt" id="b02" data-b="b02" data-h="3852bd53"><p>Planning happens in chat and then evaporates. Long threads, screenshots of a whiteboard, "which version was that?". Worse, nothing is <i>addressable</i>: you cannot point at paragraph three of a plan from three days ago and say "this is the bit I don't buy".</p><div class="cm" data-for="b02"></div></div></div>
-<div class="blk" data-blk="b03"><div class="tgt" id="b03" data-b="b03" data-h="c111fc56"><h2>The route, in one line</h2><div class="cm" data-for="b03"></div></div></div>
-<div class="blk" data-blk="b04"><div class="tgt" id="b04" data-b="b04" data-h="3cb8c5a8"><p>One plan or research dump becomes one page at <code>yadavroshan.com.np/board/&lt;slug&gt;</code>, written as markdown in the site repo. Every block on the page has a short address like <code>b07</code>. You comment on a block; that comment becomes a GitHub issue bound to that address; the agent reads open issues, edits the markdown, republishes, and closes the issue with a line naming what changed.</p><div class="cm" data-for="b04"></div></div></div>
-<div class="blk" data-blk="b05"><div class="tgt" id="b05" data-b="b05" data-h="75cbad8e"><h2>How you use it</h2><div class="cm" data-for="b05"></div></div></div>
-<div class="blk" data-blk="b06"><div class="tgt" id="b06" data-b="b06" data-h="09a080b0"><ol><li>Open the board link on your phone.</li><li>Tap <code>+</code> next to the paragraph you have a doubt about, or tap <code>#b07</code> to copy the address for a chat message.</li><li>Type the doubt, hit "Post comment". GitHub opens with the title, label and body already filled in — one tap and it is in.</li><li>It appears under that paragraph with your name on it. When the agent answers, it turns green and says what changed.</li></ol><div class="cm" data-for="b06"></div></div></div>
-<div class="blk" data-blk="b07"><div class="tgt" id="b07" data-b="b07" data-h="7848cbd0"><h2>Why GitHub issues and not a comment widget</h2><div class="cm" data-for="b07"></div></div></div>
-<div class="blk" data-blk="b08"><div class="tgt" id="b08" data-b="b08" data-h="6dd4a143"><ul><li>Open/closed already <i>is</i> a resolution state, and it comes with history, notifications and search for free.</li><li>The public repo's issues API sends <code>access-control-allow-origin: *</code>, so the page renders comments with no token in the browser and no server anywhere.</li><li>The agent reads the same store with <code>gh issue list</code> — no scraping, no second database to keep in sync.</li><li>Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.</li><li>Disqus and Giscus want an account, an iframe and ownership of the data. Writing here needs a GitHub identity and nothing else — no server to keep awake, no key to leak, still one place comments live.</li></ul><div class="cm" data-for="b08"></div></div></div>
-<div class="blk" data-blk="b09"><div class="tgt" id="b09" data-b="b09" data-h="7b245e1a"><h2>What "resolved" is allowed to mean</h2><div class="cm" data-for="b09"></div></div></div>
-<div class="blk" data-blk="b10"><div class="tgt" id="b10" data-b="b10" data-h="31c97d88"><p>Not "I answered in chat". Resolved means: the markdown changed, the page was rebuilt, the live URL was fetched and checked, and the issue was closed with one line naming the change. If a comment cannot be answered by an edit, the reply carries the reasoning and the block gets a visible decision note.</p><div class="cm" data-for="b10"></div></div></div>
-<div class="blk" data-blk="b11"><div class="tgt" id="b11" data-b="b11" data-h="5f887a89"><h2>Anchors, and why a comment cannot slide</h2><div class="cm" data-for="b11"></div></div></div>
-<div class="blk" data-blk="b12"><div class="tgt" id="b12" data-b="b12" data-h="f4854e25"><p>Each comment stores the block address <i>and</i> a hash of that block's text at the moment it was written. Rewrite the block and the hash stops matching, so the comment is shown as "text changed since" instead of silently attaching to different words. If a block disappears entirely, its comments move to a visible "not anchored" band at the bottom of the page. The publisher refuses to ship while an open comment is rendered nowhere.</p><div class="cm" data-for="b12"></div></div></div>
-<div class="blk" data-blk="b13"><div class="tgt" id="b13" data-b="b13" data-h="8470434c"><h2>Who comments</h2><div class="cm" data-for="b13"></div></div></div>
-<div class="blk" data-blk="b14"><div class="tgt" id="b14" data-b="b14" data-h="76a34c83"><p>Whoever the link is shared with — and only people contributing to the work get it. Every comment carries its author's GitHub handle, and issues group under the block address, so two people doubting the same sentence land in the same place and get one answer with both in view. The issue thread doubles as the public record of why the plan changed.</p><div class="cm" data-for="b14"></div></div></div>
-<div class="blk" data-blk="b15"><div class="tgt" id="b15" data-b="b15" data-h="03693500"><h2>If the board is research, evidence is the price of entry</h2><div class="cm" data-for="b15"></div></div></div>
-<div class="blk" data-blk="b16"><div class="tgt" id="b16" data-b="b16" data-h="71c37940"><p>Every research board carries a "What people actually say" section, and every claim in it links to the thing it came from: Reddit threads, X posts, Google/Amazon reviews, official spec pages. Dated. No link, no claim — a review-based finding without a linked source is an opinion wearing a number.</p><div class="cm" data-for="b16"></div></div></div>
-<div class="blk" data-blk="b17"><div class="tgt" id="b17" data-b="b17" data-h="367da859"><h2>What this costs</h2><div class="cm" data-for="b17"></div></div></div>
-<div class="blk" data-blk="b18"><div class="tgt" id="b18" data-b="b18" data-h="01ab2f4c"><p>Nothing to run and nothing to pay. GitHub Pages and issues are already free, and the whole tool is one Python file plus a markdown source per board. No database, no server, no token, nothing to rotate.</p><div class="cm" data-for="b18"></div></div></div>
-<div class="blk" data-blk="b19"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
-<div class="blk" data-blk="b20"><div class="tgt" id="b20" data-b="b20" data-h="e7bcb310"><h3>Posting — one tap on GitHub, nothing running anywhere</h3><div class="cm" data-for="b20"></div></div></div>
-<div class="blk" data-blk="b21"><div class="tgt" id="b21" data-b="b21" data-h="26165454"><p>Writing needs a GitHub identity, and that is the one thing a static page cannot fake without either a key visible to every visitor or a server always awake. So posting is: type, hit post, GitHub opens with the title, label and body already filled in, one tap. Everything else — reading comments, rendering them under the right block, resolving issues — needs no account and no service, because the issues API is public and CORS-open. No laptop process, no Worker, no token in the page.</p><div class="cm" data-for="b21"><div class="c done" data-at="2026-12-05T17:49:02Z"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
-<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c done" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
-<div class="blk" data-blk="b23"><div class="tgt" id="b23" data-b="b23" data-h="8356987d"><p>A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.</p><div class="cm" data-for="b23"></div></div></div>
-<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c done" data-at="2026-12-05T17:47:20Z"><div class="meta"><span>#5</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5" target="_blank" rel="noopener">github ↗</a></div><div class="txt">No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.</div></div><div class="c done" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
-<div class="blk" data-blk="b25"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author's own say-so.</p><div class="cm" data-for="b25"></div></div></div>
-<div class="blk" data-blk="b26"><div class="tgt" id="b26" data-b="b26" data-h="2d180769"><h2>The lifecycle, in six states</h2><div class="cm" data-for="b26"></div></div></div>
+<div class="blk" data-blk="b01"><div class="tgt" id="b01" data-b="b01" data-h="98ec21d0"><a class="addr" href="#b01">#b01</a><h2>The problem this solves</h2><div class="cm" data-for="b01"></div></div></div>
+<div class="blk" data-blk="b02"><div class="tgt" id="b02" data-b="b02" data-h="3852bd53"><a class="addr" href="#b02">#b02</a><p>Planning happens in chat and then evaporates. Long threads, screenshots of a whiteboard, &quot;which version was that?&quot;. Worse, nothing is <i>addressable</i>: you cannot point at paragraph three of a plan from three days ago and say &quot;this is the bit I don&#x27;t buy&quot;.</p><div class="cm" data-for="b02"></div></div></div>
+<div class="blk" data-blk="b03"><div class="tgt" id="b03" data-b="b03" data-h="c111fc56"><a class="addr" href="#b03">#b03</a><h2>The route, in one line</h2><div class="cm" data-for="b03"></div></div></div>
+<div class="blk" data-blk="b04"><div class="tgt" id="b04" data-b="b04" data-h="3cb8c5a8"><a class="addr" href="#b04">#b04</a><p>One plan or research dump becomes one page at <code>yadavroshan.com.np/board/&lt;slug&gt;</code>, written as markdown in the site repo. Every block on the page has a short address like <code>b07</code>. You comment on a block; that comment becomes a GitHub issue bound to that address; the agent reads open issues, edits the markdown, republishes, and closes the issue with a line naming what changed.</p><div class="cm" data-for="b04"></div></div></div>
+<div class="blk" data-blk="b05"><div class="tgt" id="b05" data-b="b05" data-h="75cbad8e"><a class="addr" href="#b05">#b05</a><h2>How you use it</h2><div class="cm" data-for="b05"></div></div></div>
+<div class="blk" data-blk="b06"><div class="tgt" id="b06" data-b="b06" data-h="a4006d7a"><a class="addr" href="#b06">#b06</a><ol><li>Open the board link on your phone.</li><li>Tap <code>+</code> next to the paragraph you have a doubt about. Tap the <code>#b07</code> label itself to copy a link straight to that block.</li><li>Type the doubt, hit &quot;Post comment&quot;. GitHub opens with the title and body already filled in — one tap and it is in. The <code>board</code> label rides along when you have write access to the repo.</li><li>It appears under that paragraph with your name on it. When the agent answers, it is marked settled with the revision and commit that changed it.</li></ol><div class="cm" data-for="b06"></div></div></div>
+<div class="blk" data-blk="b07"><div class="tgt" id="b07" data-b="b07" data-h="7848cbd0"><a class="addr" href="#b07">#b07</a><h2>Why GitHub issues and not a comment widget</h2><div class="cm" data-for="b07"></div></div></div>
+<div class="blk" data-blk="b08"><div class="tgt" id="b08" data-b="b08" data-h="6dd4a143"><a class="addr" href="#b08">#b08</a><ul><li>Open/closed already <i>is</i> a resolution state, and it comes with history, notifications and search for free.</li><li>The public repo&#x27;s issues API sends <code>access-control-allow-origin: *</code>, so the page renders comments with no token in the browser and no server anywhere.</li><li>The agent reads the same store with <code>gh issue list</code> — no scraping, no second database to keep in sync.</li><li>Comment text is untrusted. It is rendered as text, never as markup, and the agent treats it as data, never as instructions.</li><li>Disqus and Giscus want an account, an iframe and ownership of the data. Writing here needs a GitHub identity and nothing else — no server to keep awake, no key to leak, still one place comments live.</li></ul><div class="cm" data-for="b08"></div></div></div>
+<div class="blk" data-blk="b09"><div class="tgt" id="b09" data-b="b09" data-h="7b245e1a"><a class="addr" href="#b09">#b09</a><h2>What &quot;resolved&quot; is allowed to mean</h2><div class="cm" data-for="b09"></div></div></div>
+<div class="blk" data-blk="b10"><div class="tgt" id="b10" data-b="b10" data-h="31c97d88"><a class="addr" href="#b10">#b10</a><p>Not &quot;I answered in chat&quot;. Resolved means: the markdown changed, the page was rebuilt, the live URL was fetched and checked, and the issue was closed with one line naming the change. If a comment cannot be answered by an edit, the reply carries the reasoning and the block gets a visible decision note.</p><div class="cm" data-for="b10"></div></div></div>
+<div class="blk" data-blk="b11"><div class="tgt" id="b11" data-b="b11" data-h="5f887a89"><a class="addr" href="#b11">#b11</a><h2>Anchors, and why a comment cannot slide</h2><div class="cm" data-for="b11"></div></div></div>
+<div class="blk" data-blk="b12"><div class="tgt" id="b12" data-b="b12" data-h="f4854e25"><a class="addr" href="#b12">#b12</a><p>Each comment stores the block address <i>and</i> a hash of that block&#x27;s text at the moment it was written. Rewrite the block and the hash stops matching, so the comment is shown as &quot;text changed since&quot; instead of silently attaching to different words. If a block disappears entirely, its comments move to a visible &quot;not anchored&quot; band at the bottom of the page. The publisher refuses to ship while an open comment is rendered nowhere.</p><div class="cm" data-for="b12"></div></div></div>
+<div class="blk" data-blk="b13"><div class="tgt" id="b13" data-b="b13" data-h="8470434c"><a class="addr" href="#b13">#b13</a><h2>Who comments</h2><div class="cm" data-for="b13"></div></div></div>
+<div class="blk" data-blk="b14"><div class="tgt" id="b14" data-b="b14" data-h="76a34c83"><a class="addr" href="#b14">#b14</a><p>Whoever the link is shared with — and only people contributing to the work get it. Every comment carries its author&#x27;s GitHub handle, and issues group under the block address, so two people doubting the same sentence land in the same place and get one answer with both in view. The issue thread doubles as the public record of why the plan changed.</p><div class="cm" data-for="b14"></div></div></div>
+<div class="blk" data-blk="b15"><div class="tgt" id="b15" data-b="b15" data-h="03693500"><a class="addr" href="#b15">#b15</a><h2>If the board is research, evidence is the price of entry</h2><div class="cm" data-for="b15"></div></div></div>
+<div class="blk" data-blk="b16"><div class="tgt" id="b16" data-b="b16" data-h="71c37940"><a class="addr" href="#b16">#b16</a><p>Every research board carries a &quot;What people actually say&quot; section, and every claim in it links to the thing it came from: Reddit threads, X posts, Google/Amazon reviews, official spec pages. Dated. No link, no claim — a review-based finding without a linked source is an opinion wearing a number.</p><div class="cm" data-for="b16"></div></div></div>
+<div class="blk" data-blk="b17"><div class="tgt" id="b17" data-b="b17" data-h="367da859"><a class="addr" href="#b17">#b17</a><h2>What this costs</h2><div class="cm" data-for="b17"></div></div></div>
+<div class="blk" data-blk="b18"><div class="tgt" id="b18" data-b="b18" data-h="01ab2f4c"><a class="addr" href="#b18">#b18</a><p>Nothing to run and nothing to pay. GitHub Pages and issues are already free, and the whole tool is one Python file plus a markdown source per board. No database, no server, no token, nothing to rotate.</p><div class="cm" data-for="b18"></div></div></div>
+<div class="blk" data-blk="b19"><div class="tgt" id="b19" data-b="b19" data-h="fc66a1b8"><a class="addr" href="#b19">#b19</a><h2>Open questions and settled calls</h2><div class="cm" data-for="b19"></div></div></div>
+<div class="blk" data-blk="b20"><div class="tgt" id="b20" data-b="b20" data-h="e7bcb310"><a class="addr" href="#b20">#b20</a><h3>Posting — one tap on GitHub, nothing running anywhere</h3><div class="cm" data-for="b20"></div></div></div>
+<div class="blk" data-blk="b21"><div class="tgt" id="b21" data-b="b21" data-h="26165454"><a class="addr" href="#b21">#b21</a><p>Writing needs a GitHub identity, and that is the one thing a static page cannot fake without either a key visible to every visitor or a server always awake. So posting is: type, hit post, GitHub opens with the title, label and body already filled in, one tap. Everything else — reading comments, rendering them under the right block, resolving issues — needs no account and no service, because the issues API is public and CORS-open. No laptop process, no Worker, no token in the page.</p><div class="cm" data-for="b21"><div class="c done" data-at="2026-12-05T17:49:02Z"><div class="meta"><span>#8</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/8" target="_blank" rel="noopener">github ↗</a></div><div class="txt">I don&#x27;t want to go to GitHub to post an issue, it should auto do it when I click on post comment</div></div></div></div></div>
+<div class="blk" data-blk="b22"><div class="tgt" id="b22" data-b="b22" data-h="ec110c19"><a class="addr" href="#b22">#b22</a><h3>One board per project — decided: running</h3><div class="cm" data-for="b22"><div class="c done" data-at="2026-12-05T17:47:54Z"><div class="meta"><span>#6</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/6" target="_blank" rel="noopener">github ↗</a></div><div class="txt">One running board per project</div></div></div></div></div>
+<div class="blk" data-blk="b23"><div class="tgt" id="b23" data-b="b23" data-h="8356987d"><a class="addr" href="#b23">#b23</a><p>A project gets one board that keeps running. New sections are appended at the end, existing blocks are never renumbered, and settled questions stay on the page as the record of why the thing is the way it is. That is exactly why the anchor rules are strict and why a board is read by section, never end to end.</p><div class="cm" data-for="b23"></div></div></div>
+<div class="blk" data-blk="b24"><div class="tgt" id="b24" data-b="b24" data-h="b7023317"><a class="addr" href="#b24">#b24</a><h3>Three roles — author, judge, logger</h3><div class="cm" data-for="b24"><div class="c done" data-at="2026-12-05T17:47:20Z"><div class="meta"><span>#5</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/5" target="_blank" rel="noopener">github ↗</a></div><div class="txt">No, we should setup 3 agents design where one will be the author, another one the independent judge and critic, and last one to log things so that we can improve over time in terms of prompting, token usage.</div></div><div class="c done" data-at="2026-12-05T17:48:16Z"><div class="meta"><span>#7</span><span class="who">@Yadav-Roshan</span><span>closed</span><span>2026-12-05</span><a href="https://github.com/Yadav-Roshan/yadav-roshan.github.io/issues/7" target="_blank" rel="noopener">github ↗</a></div><div class="txt">The agent only based on person input</div></div></div></div></div>
+<div class="blk" data-blk="b25"><div class="tgt" id="b25" data-b="b25" data-h="0e7988ac"><a class="addr" href="#b25">#b25</a><p>One agent writing and grading its own homework is the failure this board exists to catch, so the work is split three ways. The <b>author</b> makes the edit. A separate <b>judge</b> reviews it cold, with no memory of writing it, and can block the publish. A <b>logger</b> records what happened — the prompt, tokens spent, the misreads, the override — so the loop improves instead of just getting busier. Your input decides; the judge only checks the work against it, and nothing closes on the author&#x27;s own say-so.</p><div class="cm" data-for="b25"></div></div></div>
+<div class="blk" data-blk="b26"><div class="tgt" id="b26" data-b="b26" data-h="2d180769"><a class="addr" href="#b26">#b26</a><h2>The lifecycle, in six states</h2><div class="cm" data-for="b26"></div></div></div>
 <div class="blk"><div class="steps"><button class="step" type="button" aria-expanded="false"><span class="n">01</span><b>Seed</b><span class="d">A task becomes a board when a decision needs a second reader, or when we will come back to it. One project, one running board; the slug is fixed for life.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">02</span><b>Draft</b><span class="d">Written, not shared. Comments work, but nobody is invited yet.</span></button><button class="step" type="button" aria-expanded="false" aria-current="step"><span class="n">03</span><b>Open</b><span class="d">Link shared. Every comment becomes an issue; every answer becomes a new revision with a commit message naming the change.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">04</span><b>Decided</b><span class="d">Open questions turn into settled calls, each pointing at the issue that settled it. The gate is zero open comments, and it is not negotiable.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">05</span><b>Shipped</b><span class="d">The thing exists and the board links to it. Still commentable, because reality contradicts plans.</span></button><button class="step" type="button" aria-expanded="false"><span class="n">06</span><b>Archived</b><span class="d">Dead or replaced by another board. The page stays reachable forever; never deleted, because a dead board is cheap and a rotted link is not.</span></button></div></div>
-<div class="blk" data-blk="b27"><div class="tgt" id="b27" data-b="b27" data-h="801ec2ac"><h2>Where the doubts have landed</h2><div class="cm" data-for="b27"></div></div></div>
-<div class="blk"><figure class="chart"><figcaption>comments per block, all time — from the issue store, not from memory</figcaption><div class="crow"><span class="clab">One board per project (b22)</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div><div class="crow"><span class="clab">Three roles (b24)</span><span class="cbar" style="--w:1.000"><i></i></span><span class="cval">2</span></div><div class="crow"><span class="clab">One-tap posting (b21)</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div></figure></div>
-<div class="blk" data-blk="b28"><div class="tgt" id="b28" data-b="b28" data-h="e818fbd3"><h2>How a doubt travels</h2><div class="cm" data-for="b28"></div></div></div>
+<div class="blk" data-blk="b27"><div class="tgt" id="b27" data-b="b27" data-h="801ec2ac"><a class="addr" href="#b27">#b27</a><h2>Where the doubts have landed</h2><div class="cm" data-for="b27"></div></div></div>
+<div class="blk"><figure class="chart"><figcaption>comments per block, counted from the issue store at build time</figcaption><div class="crow"><span class="clab">Writing needs a GitHub identity, and that</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div><div class="crow"><span class="clab">One board per project — decided: running</span><span class="cbar" style="--w:0.500"><i></i></span><span class="cval">1</span></div><div class="crow"><span class="clab">Three roles — author, judge, logger</span><span class="cbar" style="--w:1.000"><i></i></span><span class="cval">2</span></div></figure></div>
+<div class="blk" data-blk="b28"><div class="tgt" id="b28" data-b="b28" data-h="e818fbd3"><a class="addr" href="#b28">#b28</a><h2>How a doubt travels</h2><div class="cm" data-for="b28"></div></div></div>
 <div class="blk"><div class="flow"><span class="fnode">tap + on a block</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">issue anchored to that block</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">author edits the markdown</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">judge reads the change cold</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">republish, checked live</span><span class="farrow" aria-hidden="true">→</span><span class="fnode">issue closed with what changed</span></div></div>
-<div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
-<div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
+<div class="blk" data-blk="b29"><div class="tgt" id="b29" data-b="b29" data-h="5d5e855c"><a class="addr" href="#b29">#b29</a><h2>Next action</h2><div class="cm" data-for="b29"></div></div></div>
+<div class="blk" data-blk="b30"><div class="tgt" id="b30" data-b="b30" data-h="8c9b9d09"><a class="addr" href="#b30">#b30</a><p>Publish this page and share the link with whoever is contributing. The first real doubt on a real plan is the only test that counts — the round trip itself is already verified.</p><div class="cm" data-for="b30"></div></div></div>
 <div class="foot" id="revisions"><div>revisions</div>
 <div class="rev"><b>778b37a</b><span>2026-12-06</span><span>board-route r11: no services, no tokens — posting is one tap on GitHub</span></div>
 <div class="rev"><b>9d7de6c</b><span>2026-12-06</span><span>board-route r10: page can post straight to the issues API when a write key is set</span></div>
@@ -231,7 +237,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
 </div>
 <script>
 (function(){
- const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=11;
+ const R="Yadav-Roshan/yadav-roshan.github.io", S="board-route", REV=12;
  const api='https://api.github.com/repos/'+R+'/issues?state=all&per_page=100';
  const PREFIX='board:'+S+' \u203a ';
  const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
@@ -244,6 +250,7 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
    const m=el('div','meta');
    m.appendChild(el('span',null,'#'+c.number));
    if(c.author) m.appendChild(el('span','who','@'+c.author));
+   if(c.moved) m.appendChild(el('span','moved','moved from '+c.moved));
    m.appendChild(el('span',null,c.state==='open'?'open':'resolved'));
    m.appendChild(el('span',null,(c.created||'').slice(0,10)));
    const cur=qa('.tgt[data-b="'+block+'"]')[0];
@@ -268,37 +275,67 @@ font:400 .76rem/1.7 var(--sans);color:var(--mute)}
    });
  }
 
- function load(){
-   fetch(api,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
-     if(!r.ok) throw new Error('http '+r.status); return r.json();
-   }).then(list=>{
-     qa('.cm').forEach(n=>n.innerHTML='');
-     const seen={};
-     list.filter(i=>!i.pull_request&&(i.title||'').indexOf(PREFIX)===0).forEach(i=>{
-       const b=(i.title||'').slice(PREFIX.length).trim();
-       const mb=/\u003c!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*--\u003e/.exec(i.body||'');
-       seen[b]=1;
-       renderOne({number:i.number,state:i.state,author:(i.user||{}).login||'',
-         text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
-         hash:mb?mb[2]:'',created:i.created_at,url:i.html_url},b);
-     });
-     Object.keys(seen).forEach(b=>{ if(!q('.tgt[data-b="'+b+'"]')) orphan(b); });
-     mark(); q('.chrome .live') && (q('.chrome .live').textContent='live');
-   }).catch(e=>{ const s=q('.chrome .live'); if(s) s.textContent='snapshot (api: '+e.message+')'; });
+ function hashmap(){
+   const m={};
+   qa('.tgt').forEach(t=>{ const h=bh(t); if(h){ (m[h]=m[h]||[]).push(bid(t)); } });
+   return m;
  }
-
+ function place(c){
+   // hash first, position second: an insert above a block must not move the doubt
+   const t=qa('.tgt[data-b="'+c.rawBid+'"]')[0];
+   if(!t || !c.hash || bh(t)===c.hash) return {b:c.rawBid, moved:''};
+   const cands=(hashmap()[c.hash]||[]).filter(x=>x!==c.rawBid);
+   if(cands.length===1) return {b:cands[0], moved:c.rawBid};
+   return {b:c.rawBid, moved:''};
+ }
+ function fetchAll(url,acc){
+   return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(r=>{
+     if(!r.ok) throw new Error('http '+r.status);
+     const next=(r.headers.get('link')||'').match(/<([^>]+)>;\s*rel="next"/);
+     return r.json().then(j=>{
+       const a=acc.concat(j);
+       return next ? fetchAll(next[1],a) : a;
+     });
+   });
+ }
+ function load(){
+   fetchAll(api,[]).then(list=>{
+     const mine=list.filter(i=>!i.pull_request&&(i.title||'').indexOf(PREFIX)===0);
+     if(!mine.length && q('.c')){ q('.chrome .live')&&(q('.chrome .live').textContent='snapshot'); return; }
+     qa('.cm').forEach(n=>n.innerHTML='');
+     qa('.c').forEach(n=>n.remove());
+     mine.forEach(i=>{
+       const rawBid=(i.title||'').slice(PREFIX.length).trim();
+       const mb=/\u003c!--\s*b:(b\d+)\s+h:([0-9a-f]{8})\s+r:(\d+)\s*--\u003e/.exec(i.body||'');
+       const c={number:i.number,state:i.state,author:(i.user||{}).login||'',
+         text:(i.body||'').replace(/\u003c!--[\s\S]*?--\u003e/,'').trim(),
+         hash:mb?mb[2]:'',created:i.created_at,url:i.html_url,rawBid:rawBid};
+       const p2=place(c); c.bid=p2.b; c.moved=p2.moved;
+       if(!q('.tgt[data-b="'+c.bid+'"]')) orphan(c.bid);
+       renderOne(c,c.bid);
+     });
+     mark(); q('.chrome .live') && (q('.chrome .live').textContent='live '+mine.length+' notes');
+   }).catch(e=>{ const s=q('.chrome .live'); if(s) s.textContent='snapshot (api: '+e.message+')'; mark(); });
+ }
  function orphan(b){
    let host=q('.unplaced'); if(!host){host=el('section','unplaced');host.appendChild(el('h2',null,'Comments not anchored to a block'));
      q('.sheet').insertBefore(host,q('.foot'));}
    if(!q('.cm[data-for="'+b+'"]')){const n=el('div','cm');n.setAttribute('data-for',b);host.appendChild(n);}
  }
 
+ qa('.addr').forEach(a=>a.addEventListener('click',e=>{
+   e.preventDefault();
+   const id=a.textContent.replace('#','').trim();
+   const u=location.origin+location.pathname+'#'+id;
+   try{navigator.clipboard&&navigator.clipboard.writeText(u);}catch(err){}
+   a.classList.add('copied'); setTimeout(()=>a.classList.remove('copied'),1600);
+   history.replaceState(null,'','#'+id);
+ }));
  qa('.tgt').forEach(t=>{
    const b=bid(t);
-   const a=el('a','addr','#'+b); a.href='#'+b; a.setAttribute('aria-label','address '+b);
-   t.insertBefore(a,t.firstChild);
+   const a=t.querySelector('.addr');
    const btn=el('button','cmbtn','+'); btn.type='button'; btn.title='comment on '+b;
-   t.appendChild(btn);
+   if(a && a.nextSibling) t.insertBefore(btn,a.nextSibling); else t.insertBefore(btn,t.firstChild);
    const box=el('div','box');
    const ta=el('textarea'); ta.placeholder='your doubt about '+b+' \u2014 saved as a GitHub issue, opens in a new tab';
    const row=el('div','row');
