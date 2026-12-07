@@ -1,23 +1,18 @@
 {
- "generated": "2026-12-03T09:22:24+05:30",
+ "generated": "2026-12-07T17:21:24+05:30",
  "username": "yadavroshan",
  "profile_url": "https://hevy.com/user/yadavroshan",
  "workouts": 93,
- "workouts_hevy": 95,
- "not_exported": 2,
- "hours": 158.9,
- "volume_kg": 751348,
+ "workouts_hevy": 96,
+ "not_exported": 3,
+ "hours": 158.6,
+ "volume_kg": 742998,
  "median_minutes": 102,
- "last7": 2,
- "last28": 8,
+ "last7": 1,
+ "last28": 5,
  "first_seen": "2026-06-06",
  "history_through": "2026-11-27",
  "weeks": [
-  {
-   "start": "2026-09-13",
-   "hours": 10.2,
-   "seconds": 36824
-  },
   {
    "start": "2026-09-20",
    "hours": 9.8,
@@ -70,30 +65,35 @@
   },
   {
    "start": "2026-11-29",
-   "hours": 5.1,
-   "seconds": 18349
+   "hours": 6.8,
+   "seconds": 24396
+  },
+  {
+   "start": "2026-12-06",
+   "hours": 0.0,
+   "seconds": 0
   }
  ],
- "peak_week_hours": 10.2,
- "week_streak": 2,
+ "peak_week_hours": 9.8,
+ "week_streak": 0,
  "last_session": {
-  "date": "2026-12-02",
-  "when": "2026-12-02 19:40:00+05:30",
-  "name": "Legs - Wednesday",
-  "note": "Fun session. But I can do better.",
-  "exercises": 9,
-  "sets": 15,
-  "volume": 14380.0,
-  "seconds": 6965,
-  "short_id": "pKMTxIjb2gX"
+  "date": "2026-12-04",
+  "when": "2026-12-04 19:40:48+05:30",
+  "name": "Chest",
+  "note": "Strength declining, diet not enough. Weight constant fat around the belly",
+  "exercises": 11,
+  "sets": 20,
+  "volume": 6030.0,
+  "seconds": 6047,
+  "short_id": "QyHvtNMAW7L"
  },
  "recent": [
   {
-   "date": "2026-12-02",
-   "name": "Legs - Wednesday",
-   "sets": 15,
-   "volume": 14380.0,
-   "note": "Fun session. But I can do better."
+   "date": "2026-12-04",
+   "name": "Chest",
+   "sets": 20,
+   "volume": 6030.0,
+   "note": "Strength declining, diet not enough. Weight constant fat around the belly"
   },
   {
    "date": "2026-11-27",
@@ -176,7 +176,7 @@
  "split": [
   {
    "name": "Legs - Wednesday",
-   "count": 15
+   "count": 14
   },
   {
    "name": "Back - Monday",
@@ -196,7 +196,7 @@
   },
   {
    "name": "Chest",
-   "count": 4
+   "count": 5
   }
  ],
  "bests": [
