@@ -72,6 +72,7 @@
   .contact a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;
     font:500 .95rem/1 var(--sans);color:var(--body);text-decoration:none;border-bottom:1px solid transparent}
   .contact a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+  .contact .resume{color:var(--ink);font-weight:600}
   .ico{width:15px;height:15px;display:inline-block;opacity:.85}
 
   /* nav: an index row of words, no chrome */
@@ -178,6 +179,9 @@
 
   /* ---------- phones ---------- */
   @media (max-width:760px){
+    /* 44px targets where the dense lists collapse into one column */
+    .paper{padding:.2rem 0}
+    .paper a,.edu h3 a{display:inline-flex;align-items:center;min-height:44px}
     .sheet{max-width:none;width:auto;margin:0 .5rem 2.6rem}
     .wrap{gap:.45rem}
     .mast,section,footer{padding:1.15rem 1rem 1.3rem}
@@ -204,10 +208,10 @@
     <p class="dateline">AI/ML engineer in Pune, two years in. From Janakpur, Nepal.</p>
 
     <p class="contact">
+      <a class="resume" href="assets/Roshan-Kumar-Yadav-Resume.pdf">Résumé (PDF)</a>
       <a class="mail" href="mailto:roshan.yadav.dev@gmail.com"><img class="ico" src="brands/gmail.svg" alt="" width="15" height="15">roshan.yadav.dev@gmail.com</a>
       <a href="https://github.com/Yadav-Roshan" target="_blank" rel="me noopener"><img class="ico" src="brands/github.svg" alt="" width="15" height="15">GitHub</a>
       <a href="https://www.linkedin.com/in/yadavroshan276" target="_blank" rel="me noopener"><img class="ico" src="brands/linkedin.svg" alt="" width="15" height="15">LinkedIn</a>
-      <a href="assets/Roshan-Kumar-Yadav-Resume.pdf">Résumé (PDF)</a>
     </p>
 
     <nav class="nav" aria-label="Sections">
@@ -226,22 +230,22 @@
       <div>
         <div class="co-head">
           <h3>KSMS Technologies Solutions</h3>
-          <span class="org"><img class="brand brand--co" src="brands/bharatforge.webp" alt="Bharat Forge" width="490" height="137">for <a href="https://www.bharatforge.com/" target="_blank" rel="noopener">Bharat Forge Ltd.</a>, Pune</span>
+          <span class="org"><img class="brand brand--co" src="brands/bharatforge-sm.webp" alt="Bharat Forge" width="140" height="39">for <a href="https://www.bharatforge.com/" target="_blank" rel="noopener">Bharat Forge Ltd.</a>, Pune</span>
         </div>
         <ol class="roles">
           <li>
             <div class="role-head"><h4>AI/ML Engineer</h4><span class="when">Aug 2025 – now</span></div>
             <ul class="bullets">
-              <li>Multi-camera inspection across <b>300+ RTSP streams</b> — rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
+              <li>Multi-camera inspection across <b>300+ RTSP streams</b>, rebuilt to run on the hardware already on the floor, at <b>~100× lower cost per stream</b>.</li>
               <li>Wrote the <b>DFQ converter</b> that pulls quality data out of a closed format into statistical analysis; used weekly, kept about <b>₹25 lakh</b> of scrap from shipping.</li>
-              <li>A <b>VLM agent</b> over live cameras: natural-language questions, cross-camera reasoning, short-term memory. On-prem stack — Ollama, llama.cpp, TensorRT, FastAPI, Redis, FFmpeg — with Azure AD roles.</li>
+              <li>A <b>VLM agent</b> over live cameras: natural-language questions, cross-camera reasoning, short-term memory. On-prem stack: Ollama, llama.cpp, TensorRT, FastAPI, Redis, FFmpeg, with Azure AD roles.</li>
               <li>Owned architecture through rollout: prototyping, secure on-prem deployment, and Prometheus/Loki/Grafana monitoring for GPU and database health.</li>
             </ul>
           </li>
           <li>
             <div class="role-head"><h4>AI/ML Intern</h4><span class="when">Aug 2024 – Jul 2025</span></div>
             <ul class="bullets">
-              <li>Industrial IoT pipelines — compressing historical telemetry to free server resources — and the first prototype of the operator helmet assistant.</li>
+              <li>Industrial IoT pipelines that compress historical telemetry to free server resources, and the first prototype of the operator helmet assistant.</li>
             </ul>
           </li>
         </ol>
@@ -254,16 +258,16 @@
       <div class="lab"><h2>Selected work</h2></div>
       <div>
         <div class="proj">
-          <div class="proj-h"><h3>Wearable assistant for the operator</h3><span class="where">Pi 4, on-device speech</span><span class="when">2025 – 26</span></div>
-          <p>Raspberry Pi 4 wearable — Hindi, Marathi and English speech on the device, intent routing, RAG over SOPs, TimescaleDB telemetry, k3s across units.</p>
+          <div class="proj-h"><h3>Operator helmet assistant</h3><span class="where">Pi 4, on-device speech</span><span class="when">2025 – 26</span></div>
+          <p>Raspberry Pi 4 wearable: Hindi, Marathi and English speech on the device, intent routing, RAG over SOPs, TimescaleDB telemetry, k3s across units.</p>
         </div>
         <div class="proj">
-          <div class="proj-h"><h3>IoT to Lakehouse platform</h3><span class="where">ThingWorx → Iceberg</span><span class="when">2025</span></div>
-          <p>Architecture consultant — ingestion through NiFi into MinIO and Iceberg, Spark for analytics and ML.</p>
+          <div class="proj-h"><h3>Lakehouse platform</h3><span class="where">ThingWorx → Iceberg</span><span class="when">2025</span></div>
+          <p>Architecture consultant: ingestion through NiFi into MinIO and Iceberg, Spark for analytics and ML.</p>
         </div>
         <div class="proj">
           <div class="proj-h"><h3>Indoor positioning from Wi-Fi</h3><span class="where">Symbiosis Centre for Applied AI</span><span class="when">2023 – 25</span></div>
-          <p>Led four people on RSSI fingerprinting — weighted k-NN with trilateration — to <b>2.32 m</b> accuracy indoors.</p>
+          <p>Led four people on RSSI fingerprinting (weighted k-NN with trilateration) to <b>2.32 m</b> accuracy indoors.</p>
         </div>
         <p class="codeline">
           Code:
@@ -299,7 +303,7 @@
 
         <p class="sub-lab">Education</p>
         <div class="edu">
-          <img class="brand brand--plate" src="brands/symbiosis.png" alt="Symbiosis Institute of Technology" width="922" height="146">
+          <img class="brand brand--plate" src="brands/symbiosis-sm.png" alt="Symbiosis Institute of Technology" width="220" height="35" loading="lazy">
           <h3><a href="https://www.sitpune.edu.in/" target="_blank" rel="noopener">Symbiosis Institute of Technology</a></h3>
           <span class="when">Jul 2025</span>
           <span class="deg">B.Tech, AI &amp; ML, CGPA 9.26, full merit scholarship</span>
@@ -349,12 +353,16 @@
       <div>
         <div class="pages">
           <a class="pagecard" href="pages/cubing/">
-            <h3>From scrambled to solved</h3>
-            <p>Ten steps from the white cross to a solved cube — every algorithm drawn from its own before-state, with progress you keep in this browser.</p>
+            <h3>Rubik's cube guide</h3>
+            <p>Ten steps from the white cross to a solved cube, every algorithm drawn from its own before-state, with progress you keep in this browser.</p>
           </a>
           <a class="pagecard" href="pages/movies/">
-            <h3>What I watch</h3>
-            <p>Pulled from my Letterboxd — four pinned favourites, the eleven I have rated five, and the notes I left the night I watched.</p>
+            <h3>Film log</h3>
+            <p>Pulled from my Letterboxd: four pinned favourites, the eleven I have rated five, and the notes I left the night I watched.</p>
+          </a>
+          <a class="pagecard" href="pages/hackathons/">
+            <h3>Hackathons</h3>
+            <p>Scenario exercises answered as an advisory panel: who gets moved first, four ways a flood response fails, and the numbers each plan runs on.</p>
           </a>
         </div>
       </div>
@@ -362,8 +370,8 @@
   </section>
 
   <footer>
-    <p><b>Colophon.</b> Set in Instrument Serif and Inter. The sky behind this page is Janakpur at night, drawn in code — the temple, the stupa, the pagodas and Everest on the horizon. No tracking, no cookies, no framework.</p>
-    <p class="fly">Hand-written HTML, CSS and canvas. No build step, no dependencies.</p>
+    <p><b>Colophon.</b> Set in Instrument Serif and Inter. The sky behind this page is Janakpur at night: the temple, the stupa, the pagodas and Everest on the horizon. No tracking, no cookies, no framework.</p>
+    <p class="fly">Hand-written HTML, CSS and canvas, with no build step or dependencies.</p>
   </footer>
 
 </div>

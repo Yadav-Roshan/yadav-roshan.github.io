@@ -2,3 +2,4 @@ live.html
 *.log
 __pycache__/
 *.pyc
+.taste-skill/

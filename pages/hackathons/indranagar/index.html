@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indranagar flood &middot; Round 1 answer set &middot; Roshan Kumar Yadav</title>
+<meta name="description" content="Round 1 answer set for a fictional flood scenario: how 40,000 displaced people get moved in order, the four ways the response fails, one family's journey, and the next 72 hours.">
+<link rel="canonical" href="https://yadavroshan.com.np/pages/hackathons/indranagar/">
+<meta name="theme-color" content="#08102a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Indranagar flood &middot; Round 1 answer set">
+<meta property="og:description" content="40,000 displaced, four committees, 72 hours of rain. The mechanisms we would defend, and the ones we cut.">
+<meta property="og:url" content="https://yadavroshan.com.np/pages/hackathons/indranagar/">
+<meta property="og:image" content="https://yadavroshan.com.np/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/ins-r.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Instrument Serif";src:url(../../../assets/ins-r.woff2) format("woff2");font-display:swap}
+  @font-face{font-family:Inter;src:url(../../../assets/inter-latin.woff2) format("woff2");font-weight:100 700;font-display:swap}
+  :root{--pad:clamp(1.15rem,.6rem + 2.6vw,2.6rem);--bg:#08102a;--card:rgba(14,26,67,.92);
+    --ink:#eef3fb;--body:#c3cfe2;--mute:#9db0c9;--accent:#fff;
+    --rule:rgba(233,238,250,.12);--serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  html{background:var(--bg);-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--body);font:400 1.0625rem/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+  #skywrap{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+  #sky{display:block;width:100%;height:100%;image-rendering:pixelated}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  .wrap{position:relative;z-index:2;max-width:66rem;margin:0 auto;padding:clamp(1rem,3vw,2.2rem) var(--pad) clamp(2rem,6vw,4rem)}
+  .card{background:var(--card);border:1px solid rgba(215,226,255,.18);border-radius:12px;
+    padding:clamp(1.5rem,2.6vw,2.1rem) clamp(1.25rem,3.2vw,2.2rem) clamp(1.6rem,2.8vw,2.3rem);margin:0 0 1.35rem}
+  .kicker{font:600 .72rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);
+    display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .kicker .sep{opacity:.45}
+  .kicker .back{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;color:var(--ink);
+    background:rgba(233,238,250,.12);border:1px solid rgba(233,238,250,.5);border-radius:999px;
+    padding:.42rem .7rem;letter-spacing:.08em;min-height:44px}
+  .kicker .back:hover{background:rgba(233,238,250,.22);color:#fff}
+  h1{font:400 clamp(2.15rem,1.4rem + 2.7vw,3.15rem)/1.05 var(--serif);letter-spacing:-.012em;color:var(--ink);margin:.6rem 0 .5rem}
+  h2{font:400 1.5rem/1.15 var(--serif);color:var(--ink);margin:0 0 .55rem}
+  h3{font:600 .95rem/1.4 var(--sans);color:var(--ink);margin:0}
+  .lede{max-width:60ch;color:var(--body);margin:0 0 .9rem;font-size:clamp(1.06rem,.99rem + .28vw,1.16rem);line-height:1.62;text-wrap:pretty}
+  .lede b{color:var(--ink);font-weight:600}
+  p{margin:0 0 .85rem}
+  p:last-child{margin-bottom:0}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1.2rem 0 0;padding:1.05rem 0 0;border-top:1px solid var(--rule)}
+  .stats div{display:flex;flex-direction:column;gap:.2rem}
+  .stats b{font:400 1.55rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+  .stats span{font:600 .64rem/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  @media (min-width:640px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .lines{list-style:none;margin:0;padding:0}
+  .lines li{padding:.85rem 0;border-top:1px solid var(--rule)}
+  .lines li:first-child{border-top:0;padding-top:.2rem}
+  .lines .lb{display:block;font:600 .68rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:.3rem}
+  .lines .tx{color:var(--body)}
+  .lines .tx b{color:var(--ink);font-weight:600}
+  .warn{margin:1.1rem 0 0;padding:.85rem 0 .85rem 1rem;border-left:2px solid rgba(233,238,250,.45);color:var(--body)}
+  .warn b{color:var(--ink);font-weight:600}
+  .warn p{font-size:.98rem}
+  .src{font-size:.86rem;line-height:1.65;color:var(--mute)}
+  .src a{color:var(--mute)}
+  .src a:hover{color:#fff}
+  .back-foot{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;text-decoration:none;font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .back-foot:hover{color:#fff}
+  @media (max-width:560px){
+    .card{border-radius:0;border-left:0;border-right:0;margin-bottom:8px;
+      padding:1.15rem clamp(1rem,4.5vw,1.4rem) 1.3rem}
+    .wrap{padding:0 0 1.5rem}
+    .kicker .back{min-height:40px}
+  }
+</style>
+</head>
+<body>
+<div id="skywrap"><canvas id="sky" aria-hidden="true"></canvas></div>
+<main class="wrap">
+
+  <header class="card">
+    <p class="kicker">
+      <a class="back" href="../../../">&larr; Roshan Kumar Yadav</a>
+      <span class="sep">/</span><span><a href="../" style="text-decoration:none;color:inherit">Hackathons</a></span>
+    </p>
+    <h1>Indranagar</h1>
+    <p class="lede">A fictional district of 1.2 million, cut in half on day three of cyclone rain. <b>40,000 people displaced into 25 camps</b>, an unknown number stranded, the main referral hospital full, and 72 more hours of rain forecast. Round 1 asked one advisory panel four questions. This is the answer we would defend.</p>
+    <div class="stats">
+      <div><b>40,000</b><span>displaced</span></div>
+      <div><b>25</b><span>relief camps</span></div>
+      <div><b>1,600</b><span>people per camp</span></div>
+      <div><b>72 h</b><span>rain forecast</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>What the answer runs on</h2>
+    <p>Every mechanism below names an owner, a threshold and a record, because the brief rewards planning and prioritisation over vocabulary. These are the numbers it is planned against &mdash; the national floor in NDMA&rsquo;s <em>Guidelines on Minimum Standards of Relief</em>, with Sphere&rsquo;s higher international target kept as the standard we are short of rather than the one we pretend to meet.</p>
+    <div class="stats">
+      <div><b>54</b><span>toilets per camp, 1:30</span></div>
+      <div><b>4,800 L</b><span>drinking water a day</span></div>
+      <div><b>28,800 L</b><span>total water a day</span></div>
+      <div><b>5,600 m&sup2;</b><span>covered shelter</span></div>
+    </div>
+    <p class="src" style="margin-top:1rem">At 1,600 people per camp. Across the district: 1,334 toilets, 720,000 litres a day, 3.84 million kcal of food. Sphere would want 80 toilets per camp, 20 people to a latrine and 15 litres a person &mdash; say that out loud as the gap, not as the plan.</p>
+  </section>
+
+  <section class="card">
+    <h2>1 &middot; Who moves first</h2>
+    <p>A painted plywood board at every launch point, three columns &mdash; <b>HOURS, DAYS, SAFE</b> &mdash; backfilled with the overnight queue before first light and re-scored hourly by a named board marshal and a counter-marshal. Boats load by reading down the HOURS column, never above the seat count chalked on the hull, and a swap ticket lets a red tag take a green tag&rsquo;s seat one for one. At 18:00 the board freezes into a written night plan, because re-ranking a queue by torchlight is how a child gets lost.</p>
+    <ul class="lines">
+      <li><span class="lb">Hours</span><p class="tx">A child under five who cannot drink, anyone being carried, a snakebite inside six hours, audible laboured breathing.</p></li>
+      <li><span class="lb">Days</span><p class="tx">Mobile but frail, a chronic prescription that has run out, an elderly person alone, a pregnancy at term.</p></li>
+      <li><span class="lb">Safe</span><p class="tx">Can hold another 24 to 48 hours where they are.</p></li>
+    </ul>
+    <div class="warn">
+      <p><b>The part worth defending is what goes wrong.</b> Within two hours every family learns that the word HOURS is what gets a seat, and the board turns into rationing by claim wearing clinical clothing. So HOURS is granted on a sign, never a statement: every tag is countersigned, unproven claims go to a separate CLAIMED strip with no seat attached, and the marshal reads the HOURS list and the next ten names aloud every hour so the queue audits the board itself.</p>
+    </div>
+    <p style="margin-top:1rem">Arrival is where most plans quietly fail. Every passenger leaves with a torn stub, the coxswain radios a 30-second manifest twenty minutes out, and the receiving camp runs a mirror board with a ten-bed HOURS bay held empty before the boat lands &mdash; otherwise the boarding order is re-decided at the gate by whoever is loudest.</p>
+  </section>
+
+  <section class="card">
+    <h2>2 &middot; Four ways this fails</h2>
+    <p>Each committee speaks four fixed numbers every six hours even when nothing has changed, and line one is that committee&rsquo;s named catastrophic failure. A keeper at H+45, a deputy at H+75, and at H+90 the committee is declared SILENT on the district board with a runner sent out &mdash; inside a single shift. A missing line enters the board as its worst plausible value, not as unknown: no chlorine reading means the camp is assumed unchlorinated and tankers are held.</p>
+    <ul class="lines">
+      <li><span class="lb">Relief &amp; Rescue &middot; red at two boats overdue</span><p class="tx">Boats past their declared return time. An overloaded or disabled boat gets found at dusk instead of at four in the afternoon.</p></li>
+      <li><span class="lb">Camp network &middot; red at any token unaccounted, two windows running</span><p class="tx">Gate tokens issued against tokens accounted as returned, in camp, or at a named receiving camp &mdash; the family that vanishes between one gate and the next.</p></li>
+      <li><span class="lb">Water &amp; Sanitation &middot; red below 0.5 mg/L, or untested for 12 h</span><p class="tx">Free residual chlorine at the point of use. The water is fine until suddenly it is not, and the diarrhoea arrives before the lab result does.</p></li>
+      <li><span class="lb">Health &middot; red at any referral bedless for two hours</span><p class="tx">Referrals with no named receiving bed and clinician. Patients circulate while the hospital reports itself full with beds unassigned.</p></li>
+    </ul>
+    <div class="warn">
+      <p><b>Why anyone reports red.</b> A published red-release menu: R&amp;R red pre-authorises a shore-search party, water red a tanker and a test kit, health red an ambulance slot and a bed, camp red a protection officer. Committees cannot get those resources any other way, so honesty is the shortest route to help. The opposite failure &mdash; the competent-looking green &mdash; is caught by a one-in-ten echo test with a single grounding question: what is the chlorine number, and who tested it?</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 &middot; The family of five</h2>
+    <p>Two adults, a young child with diarrhoea, a grandfather whose prescription has run out. Each committee&rsquo;s job, and the seam where the family drops.</p>
+    <ul class="lines">
+      <li><span class="lb">Found</span><p class="tx">A returning sweep boat calls in an address and a landmark, and one seat per outbound trip is reserved for that strip. Without it the family is never on any list, because rescue lists begin at the water and they are on a roof.</p></li>
+      <li><span class="lb">Boarded</span><p class="tx">The child is tagged HOURS at the board, the grandfather DAYS. Stub torn, one copy to the family, one clipped to the board.</p></li>
+      <li><span class="lb">Landed</span><p class="tx">Manifest radioed ahead, mirror board at the gate, ten-bed bay already empty. Camp network registers the household as one token, not five lines.</p></li>
+      <li><span class="lb">Treated</span><p class="tx">Health starts ORS and writes the grandfather&rsquo;s next dose and who holds the strip. The medicine line stays open until both exist.</p></li>
+      <li><span class="lb">The structural fix</span><p class="tx">The child&rsquo;s diarrhoea line cannot be closed until a Water &amp; Sanitation signature confirms that household&rsquo;s water point was tested. That single precondition stops sanitation from waiting on a clinical signal that arrives days late.</p></li>
+      <li><span class="lb">Closed</span><p class="tx">No case closes until four stamps exist. A float team of eight, owned by no committee, is activated by any red tag and carries the sheet to closure &mdash; because a case spanning rescue, camp and health has no owner by design, so the owner is assigned by trigger instead of by org chart.</p></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4 &middot; The next 72 hours</h2>
+    <p>Run the national compliance ladder as the spine, because a real district would: <b>first three days</b> basic norms to the extent possible, <b>days four to ten</b> most norms, <b>day eleven onward</b> all of them. That gives a 72-hour plan something to be measured against other than good intentions.</p>
+    <ul class="lines">
+      <li><span class="lb">Before the next band of rain</span><p class="tx">One guarded intake per camp, a trained keeper whose only job that shift is the treated water point, logging every container against a tally and fencing untreated sources inside the perimeter. Paint a flood line half a metre up the camp wall: at that line the register, the medicine chest and the ORS stock move uphill first, carrying the same token numbers, so identity and prescriptions survive the move.</p></li>
+      <li><span class="lb">Days of cover, on the wall</span><p class="tx">A burn-down bar per camp recalculated at the 18:00 headcount &mdash; water, ORS, food, chlorine. Shortest bar gets resupplied first, and any camp down to 24 hours of water moves to a pre-scouted high-ground site before the rain arrives. The relocation is a trigger pull, not a debate held in the weather.</p></li>
+      <li><span class="lb">The outbreak signal</span><p class="tx">Three numbers from every camp by 18:00 &mdash; new diarrhoea, new fever, ORS sachets used &mdash; through five sector hubs that own five camps each, with the denominators fixed at registration so &ldquo;doubling&rdquo; has a defined base at ten at night.</p></li>
+      <li><span class="lb">The trigger</span><p class="tx">A camp&rsquo;s new cases double in 24 hours <em>and</em> clear a floor of five, and a water-plus-health pair is inside that camp within 12 hours with ORS, a chlorine residual test and turbidity, acting before anyone approves anything. The floor matters: on a base of two cases, doubling fires on arithmetic noise and eats the response capacity you need on day five.</p></li>
+      <li><span class="lb">Silence</span><p class="tx">Recorded as unknown, never as zero. One missed evening, the buddy camp relays the slip; two, a two-person team goes in with a day of ORS and a water block; three, the camp joins the evacuation assessment &mdash; a camp that cannot report is a camp that cannot ask for help.</p></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Cut on purpose</h2>
+    <p>Four ideas that looked good and did not survive, kept here because a panel that cannot name what it killed is not a panel.</p>
+    <ul class="lines">
+      <li><span class="lb">One unique family ID</span><p class="tx">Generated independently in four of five design frames &mdash; and in every other submission. Kept as plumbing under question three, never as the headline.</p></li>
+      <li><span class="lb">A committee scoreboard that pays the worst performer</span><p class="tx">It pays a committee to look worse than it is, so the board fills with strategic under-reporting and stops meaning anything.</p></li>
+      <li><span class="lb">Publishing the go-list</span><p class="tx">Unmanageable at 40,000 and it turns the ramp into a crush. Publish the <em>stay</em> list with an expiry instead &mdash; a short list that re-checks itself.</p></li>
+      <li><span class="lb">Waiting for laboratory confirmation</span><p class="tx">The 72-hour window closes before the result arrives. Act on the count, confirm afterwards.</p></li>
+    </ul>
+  </section>
+
+  <footer class="card">
+    <p class="src">Numbers checked against <a href="https://nidm.gov.in/PDF/pubs/NDMA/19.pdf" target="_blank" rel="noopener">NDMA&rsquo;s Guidelines on Minimum Standards of Relief</a> and the <a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener">Sphere Handbook</a>&rsquo;s water and sanitation chapter; the surveillance shape follows WHO&rsquo;s early-warning alert and response approach. The district, the committees and the family are fictional &mdash; the arithmetic is not. The sky behind this page is the same Janakpur night as the rest of the site.</p>
+    <a class="back-foot" href="../">&larr; all hackathon entries</a>
+  </footer>
+
+</main>
+<script src="../../../assets/crayon.js"></script>
+<script src="../../../assets/sky.js"></script>
+<script>
+  var c = document.getElementById('sky');
+  if (c && window.PixelSky) PixelSky.mount(c, { seed: 20261201, dim: [0.22, 0.06] });
+</script>
+</body>
+</html>
