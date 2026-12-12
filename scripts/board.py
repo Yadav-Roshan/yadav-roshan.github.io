@@ -705,7 +705,8 @@ def placement_for(slug: str):
     unplaced: list = []
     for c in cache.get("comments", []):
         tgt, moved = c["bid"], ""
-        if c.get("hash"):
+        # strict is for live doubts: a settled note is a record of where it was asked
+        if c.get("hash") and c.get("state") != "closed":
             if cur.get(tgt) != c["hash"]:
                 # the text moved: follow it only if it is unmistakably one block
                 cands = [x for x in by_hash.get(c["hash"], []) if x != tgt]

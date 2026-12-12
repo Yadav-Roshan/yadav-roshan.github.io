@@ -2,7 +2,7 @@
 title: Sketch boards — how we plan together
 sub: Every plan, research dump and design sketch becomes one page you can comment on. This board is the route itself; it is also the first test of it.
 date: 2026-12-05
-rev: 16
+rev: 17
 status: open
 ---
 
@@ -20,6 +20,14 @@ One plan or research dump becomes one page at `yadavroshan.com.np/board/<slug>`,
 2. Tap `+` next to the paragraph you have a doubt about. Tap the `#b07` label itself to copy a link straight to that block.
 3. Type the doubt, hit "Post comment". GitHub opens with the title and body already filled in — one tap and it is in. The `board` label rides along when you have write access to the repo.
 4. It appears under that paragraph with your name on it. When the agent answers, it is marked settled, and the thread carries the answer plus the revision and commit it landed in.
+
+## Before the first plan — diverge first
+
+A board's first draft is the most expensive place to be conventional: everything after it is review of a frame nobody questioned. So the first plan on a new board starts with the `adhd` divergence pass — five isolated frames run in parallel, scored on novelty, viability and fit, then the top three deepened. Only then does the markdown get written.
+
+The board carries the evidence: a **Frames considered** section above the plan, listing the shortlist with its scores, the pick marked ★, and the traps that were rejected with the cost that killed them. It is the part a reviewer cannot reconstruct from the final plan, and the part most worth arguing with.
+
+Not every board earns this. A decision does — architecture, schema, naming, positioning, "which approach". A record does not: status, logs, itineraries, or answering comments on a frame already chosen.
 
 ## Why GitHub issues and not a comment widget
 
