@@ -62,6 +62,22 @@
   .warn b{color:var(--ink);font-weight:600}
   .warn p{font-size:.98rem}
   .src{font-size:.86rem;line-height:1.65;color:var(--mute)}
+  .srcline{font-size:.86rem;line-height:1.6;color:var(--mute);margin:.9rem 0 0}
+  .srcline a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+  .srcline a:hover{color:#fff}
+  .refs{list-style:none;margin:0 0 1.4rem;padding:0}
+  .refs:last-child{margin-bottom:0}
+  .refs li{padding:.95rem 0 0;margin-top:.95rem;border-top:1px solid var(--rule)}
+  .refs li:first-child{border-top:0;margin-top:0;padding-top:.2rem}
+  .refs .t{display:block;font:600 .99rem/1.45 var(--sans);color:var(--ink)}
+  .refs .t a{text-decoration:none;border-bottom:1px solid rgba(233,238,250,.55)}
+  .refs .t a::after{content:"\2197";font-size:.74em;margin-left:.3rem;opacity:.75;vertical-align:.05em}
+  .refs .t a:hover{border-bottom-color:#fff;color:#fff}
+  .refs .m{display:block;font:600 .66rem/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:.34rem 0 .3rem}
+  .refs .d{font-size:.94rem;line-height:1.6;color:var(--body);margin:0}
+  .refs .d b{color:var(--ink);font-weight:600}
+  .grp{font:400 1.3rem/1.2 var(--serif);color:var(--ink);margin:.4rem 0 .2rem}
+  .grp:not(:first-of-type){margin-top:1.7rem;padding-top:1.2rem;border-top:1px solid rgba(233,238,250,.22)}
   .src a{color:var(--mute)}
   .src a:hover{color:#fff}
   .back-foot{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;text-decoration:none;font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -103,6 +119,7 @@
       <div><b>5,600 m&sup2;</b><span>covered shelter</span></div>
     </div>
     <p class="src" style="margin-top:1rem">At 1,600 people per camp. Across the district: 1,334 toilets, 720,000 litres a day, 3.84 million kcal of food. Sphere would want 80 toilets per camp, 20 people to a latrine and 15 litres a person &mdash; say that out loud as the gap, not as the plan.</p>
+    <p class="srcline">Both benchmarks are linked under <a href="#sources">Sources &amp; resources</a>. The per-camp totals are my arithmetic on 1,600 people &mdash; every figure on this page traces back to one of those documents.</p>
   </section>
 
   <section class="card">
@@ -169,8 +186,84 @@
     </ul>
   </section>
 
+  <section class="card" id="sources">
+    <h2>Sources &amp; resources</h2>
+    <p>Everything the answer leans on, and what each one actually gave it. The first two are the ones to read if you only read two.</p>
+
+    <h3 class="grp">Relief standards</h3>
+    <ul class="refs">
+      <li>
+        <span class="t"><a href="https://ndma.gov.in/sites/default/files/PDF/Guidelines/guideline-on-minimum-standard-of-relief.pdf" target="_blank" rel="noopener">Guidelines on Minimum Standards of Relief</a></span>
+        <span class="m">NDMA, India &middot; Feb 2016 &middot; PDF, 3 MB</span>
+        <p class="d">The legal floor used throughout. <b>3 litres of drinking water per person a day</b>, one toilet per 30 people, 3.5 m&sup2; of covered space, 2,400 kcal, latrines 30 m from any water source &mdash; and the <b>3-day / 4&ndash;10-day / 11-day staged ladder</b> that the 72-hour plan is built on.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener">The Sphere Handbook</a></span>
+        <span class="m">Sphere Association &middot; 2018 edition &middot; handbook</span>
+        <p class="d">The higher international target, kept as the gap rather than the claim: <b>15 litres per person</b>, 20 people to a latrine, 250 people per tap, a water point inside 500 m, a 15-minute queue, and <b>0.5 mg/L free chlorine at the tap</b> with turbidity under 5 NTU during an outbreak.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://ndma.gov.in/sites/default/files/PDF/Guidelines/EOC_Guidelines_Oct_2024.pdf" target="_blank" rel="noopener">Emergency Operations Centres in Disaster Management</a></span>
+        <span class="m">NDMA &middot; October 2024 &middot; PDF</span>
+        <p class="d">The shape of the district tally and its sector hubs: who sits in the EOC, who owns a number, and how a report that stops arriving becomes an escalation instead of silence.</p>
+      </li>
+    </ul>
+
+    <h3 class="grp">Water, sanitation and outbreak control</h3>
+    <ul class="refs">
+      <li>
+        <span class="t"><a href="https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-how-much-water-is-needed.pdf" target="_blank" rel="noopener">How much water is needed in emergencies</a></span>
+        <span class="m">WHO &middot; Technical Note 09 &middot; PDF</span>
+        <p class="d">The quantities behind the 28,800 litres: drinking, cooking, hygiene, hospital and cholera-centre use, so the resupply number is a calculation rather than a guess.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://iris.who.int/server/api/core/bitstreams/4c834e71-83d6-48f5-9524-973e35221a56/content" target="_blank" rel="noopener">Acute diarrhoeal diseases in complex emergencies</a></span>
+        <span class="m">WHO &middot; technical guidance &middot; PDF</span>
+        <p class="d">Why water supply is the first objective in a camp, and how a diarrhoea outbreak is read before a laboratory confirms anything &mdash; the reasoning under the under-five tally.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://www.gtfcc.org/wp-content/uploads/2020/05/gtfcc-cholera-outbreak-response-field-manual-2024.pdf" target="_blank" rel="noopener">Cholera outbreak response field manual</a></span>
+        <span class="m">Global Task Force on Cholera Control &middot; 2024 &middot; PDF</span>
+        <p class="d">The trigger-and-respond loop, ORS saturation, and case-area targeted response &mdash; the pattern the pre-authorised twelve-hour visit is built from.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://migrantcentres.iom.int/en/toolkit/management-migrant-centres/standards-assistance-and-minimum-requirements" target="_blank" rel="noopener">Standards of assistance and minimum requirements</a></span>
+        <span class="m">IOM &middot; Migrant Centres toolkit &middot; reference table</span>
+        <p class="d">The clearest side-by-side of the ratios in one screen: toilets, showers, litres and square metres, with Sphere interpreted per facility.</p>
+      </li>
+    </ul>
+
+    <h3 class="grp">Triage and movement</h3>
+    <ul class="refs">
+      <li>
+        <span class="t"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6390156/" target="_blank" rel="noopener">Triage systems in mass casualty incidents and disasters</a></span>
+        <span class="m">review study &middot; PMC &middot; 2018</span>
+        <p class="d">The colour-coded triage families, and why a boarding order sorts on time-to-harm rather than severity of injury &mdash; the <b>HOURS&nbsp;/&nbsp;DAYS&nbsp;/&nbsp;SAFE</b> columns are that principle in plain words.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://www.who.int/publications/b/71393" target="_blank" rel="noopener">Medical evacuation in emergencies</a></span>
+        <span class="m">WHO &middot; publication</span>
+        <p class="d">Standard procedures for moving patients, and the reason a receiving bed has to be named before a referral leaves &mdash; the Health tripwire.</p>
+      </li>
+      <li>
+        <span class="t"><a href="https://www.ahrq.gov/research/shuttered/hospevac4.html" target="_blank" rel="noopener">Hospital evacuation decision guide</a></span>
+        <span class="m">AHRQ &middot; decision guide</span>
+        <p class="d">Sequencing when a facility evacuates, which is the same problem as a district hospital at capacity deciding what it can still take.</p>
+      </li>
+    </ul>
+
+    <h3 class="grp">Surveillance</h3>
+    <ul class="refs">
+      <li>
+        <span class="t"><a href="https://www.who.int/emergencies/surveillance/early-warning-alert-and-response-system-ewars" target="_blank" rel="noopener">Early Warning, Alert and Response System (EWARS)</a></span>
+        <span class="m">WHO &middot; emergencies programme</span>
+        <p class="d">Indicator-based syndromic surveillance with pre-agreed alert thresholds, built for exactly this setting &mdash; a district with degraded comms and no laboratory. The four-line card and the doubling rule are a paper version of it.</p>
+      </li>
+    </ul>
+  </section>
+
   <footer class="card">
-    <p class="src">Numbers checked against <a href="https://nidm.gov.in/PDF/pubs/NDMA/19.pdf" target="_blank" rel="noopener">NDMA&rsquo;s Guidelines on Minimum Standards of Relief</a> and the <a href="https://spherestandards.org/handbook/" target="_blank" rel="noopener">Sphere Handbook</a>&rsquo;s water and sanitation chapter; the surveillance shape follows WHO&rsquo;s early-warning alert and response approach. The district, the committees and the family are fictional &mdash; the arithmetic is not. The sky behind this page is the same Janakpur night as the rest of the site.</p>
+    <p class="src">The district, the committees and the family are fictional. The arithmetic is mine, run at 1,600 people per camp, and it is the part I would defend. The sky behind this page is the same Janakpur night as the rest of the site.</p>
     <a class="back-foot" href="../">&larr; all hackathon entries</a>
   </footer>
 
