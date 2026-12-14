@@ -1,23 +1,18 @@
 {
- "generated": "2026-12-07T17:21:24+05:30",
+ "generated": "2026-12-14T23:17:51+05:30",
  "username": "yadavroshan",
  "profile_url": "https://hevy.com/user/yadavroshan",
  "workouts": 93,
- "workouts_hevy": 96,
- "not_exported": 3,
- "hours": 158.6,
- "volume_kg": 742998,
+ "workouts_hevy": 102,
+ "not_exported": 9,
+ "hours": 158.5,
+ "volume_kg": 744742,
  "median_minutes": 102,
  "last7": 1,
  "last28": 5,
  "first_seen": "2026-06-06",
  "history_through": "2026-11-27",
  "weeks": [
-  {
-   "start": "2026-09-20",
-   "hours": 9.8,
-   "seconds": 35270
-  },
   {
    "start": "2026-09-27",
    "hours": 0.0,
@@ -70,30 +65,35 @@
   },
   {
    "start": "2026-12-06",
-   "hours": 0.0,
-   "seconds": 0
+   "hours": 8.9,
+   "seconds": 31902
+  },
+  {
+   "start": "2026-12-13",
+   "hours": 1.6,
+   "seconds": 5797
   }
  ],
- "peak_week_hours": 9.8,
- "week_streak": 0,
+ "peak_week_hours": 8.9,
+ "week_streak": 4,
  "last_session": {
-  "date": "2026-12-04",
-  "when": "2026-12-04 19:40:48+05:30",
-  "name": "Chest",
-  "note": "Strength declining, diet not enough. Weight constant fat around the belly",
-  "exercises": 11,
-  "sets": 20,
-  "volume": 6030.0,
-  "seconds": 6047,
-  "short_id": "QyHvtNMAW7L"
+  "date": "2026-12-14",
+  "when": "2026-12-14 20:02:21+05:30",
+  "name": "Shoulder",
+  "note": "",
+  "exercises": 8,
+  "sets": 26,
+  "volume": 7775.0,
+  "seconds": 5797,
+  "short_id": "eY74SeENqDo"
  },
  "recent": [
   {
-   "date": "2026-12-04",
-   "name": "Chest",
-   "sets": 20,
-   "volume": 6030.0,
-   "note": "Strength declining, diet not enough. Weight constant fat around the belly"
+   "date": "2026-12-14",
+   "name": "Shoulder",
+   "sets": 26,
+   "volume": 7775.0,
+   "note": ""
   },
   {
    "date": "2026-11-27",
@@ -196,7 +196,7 @@
   },
   {
    "name": "Chest",
-   "count": 5
+   "count": 4
   }
  ],
  "bests": [
