@@ -1,23 +1,18 @@
 {
- "generated": "2026-12-14T23:17:51+05:30",
+ "generated": "2026-12-21T14:49:48+05:30",
  "username": "yadavroshan",
  "profile_url": "https://hevy.com/user/yadavroshan",
  "workouts": 93,
- "workouts_hevy": 102,
- "not_exported": 9,
- "hours": 158.5,
- "volume_kg": 744742,
+ "workouts_hevy": 106,
+ "not_exported": 13,
+ "hours": 157.8,
+ "volume_kg": 747806,
  "median_minutes": 102,
  "last7": 1,
- "last28": 5,
+ "last28": 4,
  "first_seen": "2026-06-06",
  "history_through": "2026-11-27",
  "weeks": [
-  {
-   "start": "2026-09-27",
-   "hours": 0.0,
-   "seconds": 0
-  },
   {
    "start": "2026-10-04",
    "hours": 0.0,
@@ -70,29 +65,34 @@
   },
   {
    "start": "2026-12-13",
-   "hours": 1.6,
-   "seconds": 5797
+   "hours": 7.4,
+   "seconds": 26783
+  },
+  {
+   "start": "2026-12-20",
+   "hours": 0.0,
+   "seconds": 0
   }
  ],
  "peak_week_hours": 8.9,
- "week_streak": 4,
+ "week_streak": 0,
  "last_session": {
-  "date": "2026-12-14",
-  "when": "2026-12-14 20:02:21+05:30",
-  "name": "Shoulder",
+  "date": "2026-12-18",
+  "when": "2026-12-18 20:15:18+05:30",
+  "name": "Back",
   "note": "",
   "exercises": 8,
-  "sets": 26,
-  "volume": 7775.0,
-  "seconds": 5797,
-  "short_id": "eY74SeENqDo"
+  "sets": 21,
+  "volume": 10838.0,
+  "seconds": 3297,
+  "short_id": "cUYzsh1vjTc"
  },
  "recent": [
   {
-   "date": "2026-12-14",
-   "name": "Shoulder",
-   "sets": 26,
-   "volume": 7775.0,
+   "date": "2026-12-18",
+   "name": "Back",
+   "sets": 21,
+   "volume": 10838.0,
    "note": ""
   },
   {
